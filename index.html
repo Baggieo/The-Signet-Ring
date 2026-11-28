@@ -49,7 +49,6 @@
   </script>
 
   <style>
-    /* Custom scrollbar & institutional polish */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -82,35 +81,15 @@
 </head>
 <body class="bg-bgBase text-slate-200 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col relative overflow-x-hidden">
 
-  <!-- Full-Screen Welcome Landing Page (Exact Unmodified Image + Clickable Logo Crest) -->
-  <div id="welcomeLandingPage" class="fixed inset-0 z-50 bg-[#0b0e14] flex flex-col items-center justify-end overflow-hidden transition-opacity duration-500">
-    <!-- Exact Unmodified Background Image (automatically checks common repo filenames + saved cover) -->
+  <!-- Full-Screen Welcome Landing Page -->
+  <div id="welcomeLandingPage" class="fixed inset-0 z-50 bg-[#0d1015] flex flex-col items-center justify-end overflow-hidden transition-opacity duration-500">
+    <!-- Clean Cover Image (Loads watermarked_img_2677716020203387961.jpg / cover.jpg directly) -->
     <img
       id="welcomeHeroImg"
-      src="./Gemini_Generated_Image_yoc7mqyoc7mqyoc7_2.jpg"
+      src="./watermarked_img_2677716020203387961.jpg"
       alt="THE SIGNET RING — Gold & BTC Trading"
       class="absolute inset-0 w-full h-full object-cover object-center select-none"
     />
-
-    <!-- Clean Helper Shown Only When Image File Is Not Found in Current Preview Environment -->
-    <div id="welcomeMissingImgNotice" class="hidden relative z-10 my-auto max-w-md mx-4 p-6 rounded-2xl bg-[#151a23]/95 border border-[#D4AF37]/40 text-center shadow-2xl backdrop-blur-md">
-      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-amber-500/15 border border-[#D4AF37]/50 flex items-center justify-center text-[#FBBF24]">
-        <i data-lucide="image" class="w-6 h-6"></i>
-      </div>
-      <h2 class="font-serifDisplay text-base font-bold tracking-wider uppercase text-[#FBBF24]">Upload Your Cover Photo</h2>
-      <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-        To show your exact cover image here right now, select your <code class="font-mono text-amber-300">.jpg</code> file below—or upload <code class="font-mono text-amber-300">cover.jpg</code> alongside <code class="font-mono text-amber-300">index.html</code> in your GitHub repository.
-      </p>
-      <input id="welcomeCoverFileInput" type="file" accept="image/*" class="hidden" />
-      <button
-        id="selectWelcomeCoverBtn"
-        type="button"
-        class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-bgElevated hover:bg-slate-700 text-amber-300 border border-[#D4AF37]/50 text-xs font-semibold transition cursor-pointer"
-      >
-        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-        <span>Select Exact Cover Image (.jpg)</span>
-      </button>
-    </div>
 
     <!-- Clickable Gold Crest Emblem (Clicking enters the Journal) -->
     <div class="relative z-10 pb-8 sm:pb-12 px-4 flex flex-col items-center">
@@ -190,10 +169,10 @@
     </svg>
   </div>
 
-  <!-- Toast Notification Container (No native alert/confirm) -->
+  <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Confirmation Dialog Modal (Custom replacement for confirm()) -->
+  <!-- Confirmation Dialog Modal -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="bg-bgCard border border-borderSubtle rounded-xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-start gap-3">
@@ -245,7 +224,6 @@
       <div class="flex flex-wrap items-center justify-between gap-3 py-2.5">
         <!-- Brand -->
         <div class="flex items-center gap-3.5">
-          <!-- Bespoke Inline Gold Crest Emblem matching The Signet Ring Gold & BTC Trading Logo -->
           <div class="w-12 h-12 rounded-full overflow-hidden border border-amber-400/70 shadow-lg shadow-amber-500/25 ring-1 ring-amber-300/30 bg-[#0b0e14] flex items-center justify-center shrink-0 signet-crest-glow">
             <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Signet Ring Gold & BTC Trading Logo">
               <defs>
@@ -270,14 +248,10 @@
                 <path id="bottomArcText" d="M 30,115 A 72,72 0 0,0 170,115" />
               </defs>
 
-              <!-- Outer Dark Medallion Disc -->
               <circle cx="100" cy="100" r="98" fill="#0d1118" />
-
-              <!-- Outer & Inner Engraved Gold Rings -->
               <circle cx="100" cy="100" r="91" fill="none" stroke="url(#crestGold)" stroke-width="1.6" opacity="0.85" />
               <circle cx="100" cy="100" r="64" fill="none" stroke="url(#crestGold)" stroke-width="2.2" />
 
-              <!-- Curved Serif Brand Text -->
               <text fill="url(#crestGold)" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="bold" letter-spacing="3.2">
                 <textPath href="#topArcText" startOffset="50%" text-anchor="middle">THE SIGNET RING</textPath>
               </text>
@@ -285,30 +259,23 @@
                 <textPath href="#bottomArcText" startOffset="50%" text-anchor="middle">GOLD &amp; BTC TRADING</textPath>
               </text>
 
-              <!-- Decorative Side Dots -->
               <circle cx="24" cy="112" r="2.3" fill="url(#crestGold)" />
               <circle cx="176" cy="112" r="2.3" fill="url(#crestGold)" />
 
-              <!-- Sculpted Signet Ring Band & Shoulders -->
               <path d="M 65,78 C 52,92 50,118 62,130 C 74,142 112,138 134,118 C 146,107 148,89 135,78 L 128,86 C 136,94 134,106 124,114 C 107,128 77,131 69,122 C 62,115 63,97 73,86 Z" fill="url(#crestGoldDark)" stroke="url(#crestGold)" stroke-width="1.4" />
-              <!-- Inner Band Highlight -->
               <path d="M 67,125 C 79,136 113,132 133,113 C 142,104 143,92 136,83" fill="none" stroke="#FFF3B0" stroke-width="1.3" opacity="0.7" />
 
-              <!-- Round Signet Bezel Face -->
               <circle cx="101" cy="87" r="32" fill="url(#bezelSurface)" stroke="#FFF3B0" stroke-width="1.8" />
               <circle cx="101" cy="87" r="28.5" fill="none" stroke="#5C3D08" stroke-width="1.2" opacity="0.75" />
 
-              <!-- Engraved Bitcoin Symbol inside Bezel -->
               <g transform="translate(101, 84) rotate(-8)">
                 <text x="0" y="10" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="33" fill="#2A1C04" opacity="0.9">₿</text>
               </g>
 
-              <!-- Tiny Gold Ingot Bar beneath Bitcoin inside Bezel -->
               <polygon points="94,106 105,103 110,106 99,110" fill="#FFF3B0" stroke="#422B05" stroke-width="0.9" />
               <polygon points="94,106 99,110 99,113 94,109" fill="#8C6214" stroke="#422B05" stroke-width="0.9" />
               <polygon points="99,110 110,106 110,109 99,113" fill="#B8860B" stroke="#422B05" stroke-width="0.9" />
 
-              <!-- Bottom Filigree Flourish -->
               <path d="M 82,147 Q 92,142 100,148 Q 108,142 118,147" fill="none" stroke="url(#crestGold)" stroke-width="1.6" stroke-linecap="round" />
               <circle cx="100" cy="144" r="1.6" fill="url(#crestGold)" />
             </svg>
@@ -389,7 +356,6 @@
             <label for="startingCapitalInput" class="text-xs text-slate-400">Account Base ($):</label>
             <input id="startingCapitalInput" type="number" step="1000" value="50000" class="w-28 bg-bgElevated border border-borderSubtle text-xs font-mono text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500" />
           </div>
-          <!-- Cloud Sync Status Pill -->
           <button type="button" id="cloudStatusPill" class="flex items-center gap-2 pl-2 border-l border-borderSubtle text-xs hover:text-amber-300 transition cursor-pointer" title="Click to manage Cross-Device Vault Login">
             <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="cloudStatusText" class="font-mono text-slate-300 underline decoration-dotted underline-offset-4">Connecting Cloud Sync...</span>
@@ -408,9 +374,8 @@
         </div>
       </div>
 
-      <!-- KPI Cards Grid (5 Institutional Metrics) -->
+      <!-- KPI Cards Grid -->
       <div class="shrink-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <!-- Net P&L -->
         <div class="bg-bgCard border border-borderSubtle rounded-xl p-3 flex flex-col justify-between hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Net Realized P&L</span>
@@ -427,7 +392,6 @@
           </div>
         </div>
 
-        <!-- Win Rate -->
         <div class="bg-bgCard border border-borderSubtle rounded-xl p-3 flex flex-col justify-between hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Win Rate</span>
@@ -443,7 +407,6 @@
           </div>
         </div>
 
-        <!-- Profit Factor -->
         <div class="bg-bgCard border border-borderSubtle rounded-xl p-3 flex flex-col justify-between hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Profit Factor</span>
@@ -457,7 +420,6 @@
           </div>
         </div>
 
-        <!-- Average R-Multiple & Avg Win/Loss -->
         <div class="bg-bgCard border border-borderSubtle rounded-xl p-3 flex flex-col justify-between hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Expectancy / Avg R</span>
@@ -471,7 +433,6 @@
           </div>
         </div>
 
-        <!-- Max Drawdown -->
         <div class="bg-bgCard border border-borderSubtle rounded-xl p-3 flex flex-col justify-between hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Max Drawdown</span>
@@ -486,9 +447,8 @@
         </div>
       </div>
 
-      <!-- Unified Analytics & Calendar Row (Fills remaining viewport height cleanly) -->
+      <!-- Unified Analytics & Calendar Row -->
       <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
-        <!-- Net P&L Progression Chart -->
         <div class="lg:col-span-5 bg-bgCard border border-borderSubtle rounded-xl p-3.5 flex flex-col min-h-[240px]">
           <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 mb-2">
             <div>
@@ -501,7 +461,6 @@
           </div>
         </div>
 
-        <!-- Daily Net P&L Bar Chart -->
         <div class="lg:col-span-3 bg-bgCard border border-borderSubtle rounded-xl p-3.5 flex flex-col min-h-[240px]">
           <div class="shrink-0 mb-2">
             <h2 class="text-sm font-semibold text-white">Daily Net P&L Distribution</h2>
@@ -512,7 +471,6 @@
           </div>
         </div>
 
-        <!-- Monthly P&L Calendar Heatmap -->
         <div class="lg:col-span-4 bg-bgCard border border-borderSubtle rounded-xl p-3.5 flex flex-col min-h-[240px]">
           <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 mb-2">
             <div>
@@ -530,7 +488,6 @@
             </div>
           </div>
 
-          <!-- Month Summary Strip -->
           <div class="shrink-0 grid grid-cols-3 gap-2 mb-2 bg-bgBase/70 border border-borderSubtle rounded-lg px-2.5 py-1.5">
             <div>
               <span class="text-[10px] text-slate-400 block">Monthly Net</span>
@@ -546,7 +503,6 @@
             </div>
           </div>
 
-          <!-- Calendar Weekday Headers -->
           <div class="shrink-0 grid grid-cols-7 gap-1 text-center text-[10px] font-mono uppercase text-slate-400 mb-1">
             <div>Sun</div>
             <div>Mon</div>
@@ -557,7 +513,6 @@
             <div>Sat</div>
           </div>
 
-          <!-- Calendar Grid -->
           <div id="calendarGrid" class="grid grid-cols-7 gap-1 flex-1 min-h-0"></div>
         </div>
       </div>
@@ -567,7 +522,6 @@
     <!-- ==================== TAB 2: TRADE LOG ==================== -->
     <section id="tab-log" class="tab-panel hidden flex-1 overflow-y-auto space-y-5 pr-1">
 
-      <!-- Active Date Filter Banner (shown when clicked from calendar) -->
       <div id="dateFilterBanner" class="hidden items-center justify-between bg-blue-500/10 border border-blue-500/30 rounded-xl px-4 py-2.5">
         <div class="flex items-center gap-2 text-sm text-blue-300">
           <i data-lucide="calendar-check" class="w-4 h-4"></i>
@@ -578,16 +532,13 @@
         </button>
       </div>
 
-      <!-- Search & Filter Controls -->
       <div class="bg-bgCard border border-borderSubtle rounded-xl p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-          <!-- Search -->
           <div class="lg:col-span-2 relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
             <input id="logSearchInput" type="text" placeholder="Search ticker, notes, setup, emotion..." class="w-full bg-bgElevated border border-borderSubtle rounded-lg pl-9 pr-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" />
           </div>
 
-          <!-- Asset Class -->
           <select id="logAssetFilter" class="bg-bgElevated border border-borderSubtle rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-blue-500">
             <option value="ALL">All Assets</option>
             <option value="Stocks">Stocks</option>
@@ -597,14 +548,12 @@
             <option value="Options">Options</option>
           </select>
 
-          <!-- Direction -->
           <select id="logDirectionFilter" class="bg-bgElevated border border-borderSubtle rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-blue-500">
             <option value="ALL">All Directions</option>
             <option value="Long">Long</option>
             <option value="Short">Short</option>
           </select>
 
-          <!-- Outcome -->
           <select id="logOutcomeFilter" class="bg-bgElevated border border-borderSubtle rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-blue-500">
             <option value="ALL">All Outcomes</option>
             <option value="WIN">Winners (&gt; $0)</option>
@@ -612,7 +561,6 @@
             <option value="BE">Breakeven ($0)</option>
           </select>
 
-          <!-- Strategy -->
           <select id="logStrategyFilter" class="bg-bgElevated border border-borderSubtle rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-blue-500">
             <option value="ALL">All Strategies</option>
           </select>
@@ -624,7 +572,6 @@
         </div>
       </div>
 
-      <!-- Trades Table -->
       <div class="bg-bgCard border border-borderSubtle rounded-xl overflow-hidden shadow-xl">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -653,9 +600,7 @@
                 <th class="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody id="tradeTableBody" class="divide-y divide-borderSubtle text-sm">
-              <!-- Populated dynamically -->
-            </tbody>
+            <tbody id="tradeTableBody" class="divide-y divide-borderSubtle text-sm"></tbody>
           </table>
         </div>
       </div>
@@ -665,18 +610,14 @@
     <!-- ==================== TAB 3: STRATEGY & PSYCHOLOGY ==================== -->
     <section id="tab-psychology" class="tab-panel hidden flex-1 overflow-y-auto space-y-6 pr-1">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Emotional State & Mistake Impact -->
         <div class="bg-bgCard border border-borderSubtle rounded-xl p-5">
           <div class="mb-4">
             <h2 class="text-base font-semibold text-white">Behavioral & Emotional Edge Analysis</h2>
             <p class="text-xs text-slate-400">Quantifying the dollar cost of FOMO, revenge trading, and discipline</p>
           </div>
-          <div id="emotionAnalysisList" class="space-y-3">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="emotionAnalysisList" class="space-y-3"></div>
         </div>
 
-        <!-- Asset Class & Direction Matrix -->
         <div class="bg-bgCard border border-borderSubtle rounded-xl p-5 space-y-6">
           <div>
             <h2 class="text-base font-semibold text-white">Asset Class Performance</h2>
@@ -692,7 +633,6 @@
         </div>
       </div>
 
-      <!-- Recent Trade Thesis & Post-Mortem Feed -->
       <div class="bg-bgCard border border-borderSubtle rounded-xl p-5">
         <div class="flex items-center justify-between mb-4">
           <div>
@@ -700,16 +640,13 @@
             <p class="text-xs text-slate-400">Chronological journal entries, setups, and lessons learned</p>
           </div>
         </div>
-        <div id="notesFeedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="notesFeedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
     </section>
 
     <!-- ==================== TAB 4: IMPORT / EXPORT ==================== -->
     <section id="tab-data" class="tab-panel hidden flex-1 overflow-y-auto space-y-6 pr-1">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Export Card -->
         <div class="bg-bgCard border border-borderSubtle rounded-xl p-6 flex flex-col justify-between">
           <div>
             <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-profit flex items-center justify-center mb-4">
@@ -732,7 +669,6 @@
           </div>
         </div>
 
-        <!-- Import Card -->
         <div class="bg-bgCard border border-borderSubtle rounded-xl p-6 flex flex-col justify-between">
           <div>
             <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4">
@@ -763,7 +699,6 @@
         </div>
       </div>
 
-      <!-- Storage Status Banner -->
       <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
         <div class="flex items-center gap-2">
           <span id="dataTabSyncDot" class="w-2 h-2 rounded-full bg-profit animate-pulse"></span>
@@ -776,7 +711,6 @@
         </div>
       </div>
 
-      <!-- Optional Custom Cloud Config Card (For External Hosting e.g. GitHub Pages) -->
       <div class="bg-bgCard border border-borderSubtle rounded-xl p-6 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -787,13 +721,12 @@
               <h3 class="text-base font-semibold text-white">Cross-Device Cloud Sync &amp; Private Account</h3>
             </div>
             <p class="text-xs text-slate-400 mt-1">
-              Your trades, Signet Seals, and chart screenshots automatically sync in real time. If you host this file on your own domain (such as GitHub Pages), paste your web app cloud config JSON below and sign in with your email &amp; password so both your phone and laptop share the exact same private vault.
+              Sign in with your email &amp; password on all your laptops and phone so every device shares the exact same private vault in real time.
             </p>
           </div>
           <span id="authModeBadge" class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/15 text-profit border border-emerald-500/30">Cloud Ready</span>
         </div>
 
-        <!-- Email / Password Sign-In for Cross-Device Vault -->
         <div id="emailAuthBox" class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-borderSubtle">
           <div class="md:col-span-4">
             <label class="block text-[11px] font-medium text-slate-400 mb-1">Private Desk Email</label>
@@ -816,10 +749,9 @@
           </div>
         </div>
 
-        <!-- External Hosting Cloud Config -->
         <details class="pt-2 border-t border-borderSubtle text-xs">
           <summary class="cursor-pointer font-medium text-slate-300 hover:text-amber-300 transition select-none">
-            Hosting on GitHub Pages? Paste your personal Web App Cloud Config JSON here
+            Override Web App Cloud Config JSON (Optional)
           </summary>
           <div class="mt-3 space-y-2.5">
             <textarea id="customCloudConfigInput" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full bg-bgElevated border border-borderSubtle rounded-lg p-3 font-mono text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
@@ -827,7 +759,6 @@
               <button id="saveCustomCloudConfigBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition">
                 Connect &amp; Reload Cloud Sync
               </button>
-              <span class="text-[11px] text-slate-500">Creates a free personal cloud backend at console.firebase.google.com</span>
             </div>
           </div>
         </details>
@@ -858,7 +789,6 @@
   <!-- ==================== TRADE ENTRY / EDIT MODAL ==================== -->
   <div id="tradeModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
     <div class="bg-bgCard border border-borderSubtle rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-auto">
-      <!-- Modal Header -->
       <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle bg-bgElevated/50">
         <div class="flex items-center gap-2.5">
           <div class="p-2 rounded-lg bg-blue-500/15 text-blue-400">
@@ -874,7 +804,6 @@
         </button>
       </div>
 
-      <!-- Real-Time Live Telemetry Strip -->
       <div class="grid grid-cols-3 gap-3 px-6 py-3 bg-bgBase border-b border-borderSubtle">
         <div>
           <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Live Net P&L</span>
@@ -890,11 +819,9 @@
         </div>
       </div>
 
-      <!-- Trade Form -->
       <form id="tradeForm" class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
         <input type="hidden" id="tradeIdField" />
 
-        <!-- Row 1: Date, Symbol, Asset Class, Direction -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Date & Time *</label>
@@ -924,7 +851,6 @@
           </div>
         </div>
 
-        <!-- Row 2: Entry Price, Exit Price, Quantity, Stop Loss, Fees -->
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Entry Price *</label>
@@ -948,7 +874,6 @@
           </div>
         </div>
 
-        <!-- Row 3: Strategy Tag, Emotional State, Rating -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Setup / Strategy Tag</label>
@@ -991,13 +916,11 @@
           </div>
         </div>
 
-        <!-- Row 4: Thesis & Post-Trade Notes -->
         <div>
           <label class="block text-xs font-medium text-slate-300 mb-1.5">Trade Thesis, Catalysts & Post-Trade Review</label>
           <textarea id="fieldNotes" rows="3" placeholder="Document HTF market structure, entry trigger, risk management plan, and post-trade observations..." class="w-full bg-bgElevated border border-borderSubtle rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"></textarea>
         </div>
 
-        <!-- Row 5: Chart Screenshot Attachment -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label class="block text-xs font-medium text-slate-300">Chart Execution Screenshot</label>
@@ -1026,7 +949,6 @@
           </div>
         </div>
 
-        <!-- Modal Footer Actions -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-borderSubtle">
           <button type="button" id="deleteFromModalBtn" class="hidden flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -1045,7 +967,7 @@
     </div>
   </div>
 
-  <!-- ==================== APPLICATION SCRIPT (CLOUD SYNC ENABLED) ==================== -->
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
     import {
@@ -1071,7 +993,6 @@
     (function () {
       'use strict';
 
-      // -------------------- CLOUD & STATE CONFIGURATION --------------------
       const CUSTOM_CONFIG_STORAGE_KEY = 'signet_ring_custom_firebase_config_v1';
       const DEFAULT_EMBEDDED_FIREBASE_CONFIG = {
         apiKey: "AIzaSyArH2affwo0VMiZUwOGx8qeQyE0fB05fZ4",
@@ -1090,7 +1011,6 @@
       let currentUser = null;
       let unsubscribeTrades = null;
       let unsubscribeSettings = null;
-      let cloudConnected = false;
 
       let state = {
         trades: [],
@@ -1099,7 +1019,7 @@
         dashAsset: 'ALL',
         dashTime: 'ALL',
         calYear: 2026,
-        calMonth: 10, // 0-indexed: 10 = November
+        calMonth: 10,
         logSearch: '',
         logAsset: 'ALL',
         logDirection: 'ALL',
@@ -1115,7 +1035,6 @@
         },
       };
 
-      // -------------------- SEED SAMPLE TRADES --------------------
       const SAMPLE_TRADES = [
         {
           id: 'trd_1001',
@@ -1353,7 +1272,6 @@
         }
       ];
 
-      // -------------------- CALCULATIONS & HELPERS --------------------
       function calculateTradeMetrics(trade) {
         const entry = Number(trade.entryPrice) || 0;
         const exit = Number(trade.exitPrice) || 0;
@@ -1377,12 +1295,7 @@
           }
         }
 
-        return {
-          grossPnl,
-          netPnl,
-          returnPct,
-          rMultiple,
-        };
+        return { grossPnl, netPnl, returnPct, rMultiple };
       }
 
       function computePortfolioStats(trades, baseCapital) {
@@ -1426,9 +1339,7 @@
           }
 
           const currentEquity = baseCapital + runningPnl;
-          if (currentEquity > peakEquity) {
-            peakEquity = currentEquity;
-          }
+          if (currentEquity > peakEquity) peakEquity = currentEquity;
           const dd = peakEquity - currentEquity;
           if (dd > maxDrawdown) {
             maxDrawdown = dd;
@@ -1491,9 +1402,7 @@
         const num = Number(val) || 0;
         const sign = num > 0 ? '+' : num < 0 ? '-' : '';
         const abs = Math.abs(num);
-        if (abs >= 1000) {
-          return `${sign}$${(abs / 1000).toFixed(1)}k`;
-        }
+        if (abs >= 1000) return `${sign}$${(abs / 1000).toFixed(1)}k`;
         return `${sign}$${abs.toFixed(0)}`;
       }
 
@@ -1551,7 +1460,7 @@
         };
       }
 
-      // -------------------- CLOUD INITIALIZATION & REAL-TIME SYNC --------------------
+      // -------------------- CLOUD INITIALIZATION & SYNC --------------------
       function resolveFirebaseConfig() {
         if (typeof __firebase_config !== 'undefined' && __firebase_config) {
           try {
@@ -1594,11 +1503,9 @@
           dataDot.className = 'w-2 h-2 rounded-full ' + (statusType === 'synced' ? 'bg-profit' : 'bg-amber-400');
           dataLabel.textContent = statusType === 'synced'
             ? 'Real-Time Cloud Vault Active — Trades & screenshots sync across your devices.'
-            : 'Local Fallback Mode — Connect Cloud Auth to sync across devices.';
+            : 'Local Fallback Mode — Sign in with Email & Password to sync across devices.';
         }
-        if (uidDisplay) {
-          uidDisplay.textContent = currentUser ? currentUser.uid : 'local-only';
-        }
+        if (uidDisplay) uidDisplay.textContent = currentUser ? currentUser.uid : 'local-only';
         if (authBadge) {
           if (currentUser && currentUser.email) {
             authBadge.textContent = `Vault: ${currentUser.email}`;
@@ -1766,7 +1673,6 @@
           firebaseApp = initializeApp(config);
           auth = getAuth(firebaseApp);
           db = getFirestore(firebaseApp);
-          cloudConnected = true;
 
           onAuthStateChanged(auth, (user) => {
             currentUser = user;
@@ -1775,7 +1681,7 @@
               updateCloudStatusUI('synced', label);
               attachUserCloudListeners(user);
             } else {
-              updateCloudStatusUI('offline', 'Sign In for Cloud Sync');
+              updateCloudStatusUI('offline', 'Tap to Sign In (Sync Devices)');
               loadLocalFallback();
             }
           });
@@ -1818,7 +1724,6 @@
         const filtered = getFilteredDashboardTrades();
         const stats = computePortfolioStats(filtered, state.startingCapital);
 
-        // KPI Updates
         const netPnlEl = document.getElementById('kpiNetPnl');
         netPnlEl.textContent = formatCurrency(stats.netPnl, true);
         netPnlEl.className = `text-xl font-bold font-mono tabular-nums ${
@@ -1852,7 +1757,6 @@
         document.getElementById('kpiMaxDD').textContent = `-$${stats.maxDrawdown.toFixed(2)}`;
         document.getElementById('kpiMaxDDPct').textContent = `${stats.maxDrawdownPct.toFixed(2)}% peak-to-trough`;
 
-        // Sample toggle visibility
         const clearBtn = document.getElementById('clearSampleBtn');
         const restoreBtn = document.getElementById('restoreSampleBtn');
         if (state.trades.length === 0) {
@@ -1870,7 +1774,6 @@
       function renderCharts(filteredTrades, stats) {
         if (typeof Chart === 'undefined') return;
 
-        // 1. P&L Progression Line Chart
         const eqCtx = document.getElementById('equityChart');
         if (eqCtx) {
           if (state.charts.equity) state.charts.equity.destroy();
@@ -1936,7 +1839,6 @@
           });
         }
 
-        // 2. Daily Net P&L Distribution Bar Chart
         const dailyCtx = document.getElementById('dailyPnlChart');
         if (dailyCtx) {
           if (state.charts.daily) state.charts.daily.destroy();
@@ -2115,7 +2017,6 @@
         const tbody = document.getElementById('tradeTableBody');
         if (!tbody) return;
 
-        // Date filter banner
         const banner = document.getElementById('dateFilterBanner');
         if (state.logDateFilter) {
           banner.classList.remove('hidden');
@@ -2146,15 +2047,9 @@
 
         filtered.sort((a, b) => {
           const dir = state.sortDir === 'asc' ? 1 : -1;
-          if (state.sortField === 'date') {
-            return (new Date(a.date) - new Date(b.date)) * dir;
-          }
-          if (state.sortField === 'symbol') {
-            return (a.symbol || '').localeCompare(b.symbol || '') * dir;
-          }
-          if (state.sortField === 'netPnl') {
-            return (calculateTradeMetrics(a).netPnl - calculateTradeMetrics(b).netPnl) * dir;
-          }
+          if (state.sortField === 'date') return (new Date(a.date) - new Date(b.date)) * dir;
+          if (state.sortField === 'symbol') return (a.symbol || '').localeCompare(b.symbol || '') * dir;
+          if (state.sortField === 'netPnl') return (calculateTradeMetrics(a).netPnl - calculateTradeMetrics(b).netPnl) * dir;
           if (state.sortField === 'rMultiple') {
             const rA = calculateTradeMetrics(a).rMultiple ?? -999;
             const rB = calculateTradeMetrics(b).rMultiple ?? -999;
@@ -2286,7 +2181,6 @@
         const notesFeed = document.getElementById('notesFeedGrid');
         if (!emotionList || !assetList || !dirGrid || !notesFeed) return;
 
-        // 1. Behavioral & Emotional Analysis
         const emotionMap = {};
         state.trades.forEach((t) => {
           const tag = t.emotion || 'Disciplined';
@@ -2318,7 +2212,6 @@
               })
               .join('');
 
-        // 2. Asset Class Performance
         const assetMap = {};
         state.trades.forEach((t) => {
           const ac = t.assetClass || 'Stocks';
@@ -2347,7 +2240,6 @@
               })
               .join('');
 
-        // 3. Long vs Short Bias
         const dirs = ['Long', 'Short'];
         dirGrid.innerHTML = dirs
           .map((d) => {
@@ -2368,7 +2260,6 @@
           })
           .join('');
 
-        // 4. Notes & Chart Review Feed
         const sortedNotes = [...state.trades].sort((a, b) => new Date(b.date) - new Date(a.date));
         notesFeed.innerHTML = sortedNotes.length === 0
           ? '<p class="text-xs text-slate-500 col-span-full">No execution notes recorded yet.</p>'
@@ -2610,7 +2501,6 @@
         );
       }
 
-      // -------------------- IMPORT / EXPORT HANDLERS --------------------
       function exportToCsv() {
         if (state.trades.length === 0) {
           showToast('No trades available to export.', 'error');
@@ -2711,7 +2601,6 @@
         reader.readAsText(file);
       }
 
-      // -------------------- NAVIGATION & GLOBAL RENDER --------------------
       function switchTab(tabKey) {
         state.activeTab = tabKey;
         document.querySelectorAll('.tab-panel').forEach((panel) => {
@@ -2747,69 +2636,27 @@
 
       // -------------------- EVENT LISTENERS --------------------
       function bindEvents() {
-        // Welcome Landing Page (Clickable Logo Crest, "Cover" button & exact image loader)
         const welcomeOverlay = document.getElementById('welcomeLandingPage');
         const enterJournalBtn = document.getElementById('enterJournalBtn');
         const openWelcomeCoverBtn = document.getElementById('openWelcomeCoverBtn');
         const welcomeHeroImg = document.getElementById('welcomeHeroImg');
-        const welcomeMissingNotice = document.getElementById('welcomeMissingImgNotice');
-        const selectWelcomeCoverBtn = document.getElementById('selectWelcomeCoverBtn');
-        const welcomeCoverFileInput = document.getElementById('welcomeCoverFileInput');
 
         if (welcomeHeroImg) {
           const candidatePaths = [
-            './Gemini_Generated_Image_yoc7mqyoc7mqyoc7_2.jpg',
-            './Gemini_Generated_Image_yoc7mqyoc7mqyoc7.jpg',
+            './watermarked_img_2677716020203387961.jpg',
             './cover.jpg',
             './cover.png',
             './welcome.jpg'
           ];
           let pathIdx = 0;
-
-          const savedCover = localStorage.getItem('signet_ring_exact_cover_v1');
-          if (savedCover) {
-            welcomeHeroImg.src = savedCover;
-          } else {
-            welcomeHeroImg.src = candidatePaths[0];
-          }
-
-          welcomeHeroImg.addEventListener('load', () => {
-            welcomeHeroImg.classList.remove('hidden');
-            if (welcomeMissingNotice) welcomeMissingNotice.classList.add('hidden');
-          });
-
+          welcomeHeroImg.src = candidatePaths[0];
           welcomeHeroImg.addEventListener('error', () => {
             pathIdx++;
             if (pathIdx < candidatePaths.length) {
               welcomeHeroImg.src = candidatePaths[pathIdx];
             } else {
               welcomeHeroImg.classList.add('hidden');
-              if (welcomeMissingNotice) welcomeMissingNotice.classList.remove('hidden');
             }
-          });
-        }
-
-        if (selectWelcomeCoverBtn && welcomeCoverFileInput) {
-          selectWelcomeCoverBtn.addEventListener('click', () => welcomeCoverFileInput.click());
-          welcomeCoverFileInput.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-              const dataUrl = ev.target.result;
-              if (welcomeHeroImg) {
-                welcomeHeroImg.src = dataUrl;
-                welcomeHeroImg.classList.remove('hidden');
-              }
-              if (welcomeMissingNotice) welcomeMissingNotice.classList.add('hidden');
-              try {
-                localStorage.setItem('signet_ring_exact_cover_v1', dataUrl);
-              } catch (err) {
-                console.warn('Could not cache cover in localStorage:', err);
-              }
-              showToast('Exact cover image applied!', 'success');
-            };
-            reader.readAsDataURL(file);
           });
         }
 
@@ -2831,12 +2678,10 @@
           });
         }
 
-        // Navigation tabs
         document.querySelectorAll('.nav-tab').forEach((btn) => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
-        // Cloud Status Pill quick navigation to Import / Export login
         const cloudStatusPill = document.getElementById('cloudStatusPill');
         if (cloudStatusPill) {
           cloudStatusPill.addEventListener('click', () => {
@@ -2846,7 +2691,6 @@
           });
         }
 
-        // Dashboard scope & account base
         document.getElementById('dashAssetFilter').addEventListener('change', (e) => {
           state.dashAsset = e.target.value;
           renderDashboard();
@@ -2863,7 +2707,6 @@
           showToast('Account base updated.', 'success');
         });
 
-        // Calendar month navigation
         document.getElementById('calPrevMonth').addEventListener('click', () => {
           state.calMonth--;
           if (state.calMonth < 0) {
@@ -2881,7 +2724,6 @@
           renderCalendar(getFilteredDashboardTrades());
         });
 
-        // Clear / Restore sample trades
         document.getElementById('clearSampleBtn').addEventListener('click', () => {
           showConfirmDialog(
             'Clear All Trades?',
@@ -2906,7 +2748,6 @@
           showToast('Sample institutional trades loaded.', 'success');
         });
 
-        // Trade Log filters & sorting
         document.getElementById('logSearchInput').addEventListener('input', (e) => {
           state.logSearch = e.target.value;
           renderTradeLog();
@@ -2959,7 +2800,6 @@
           });
         });
 
-        // Delegated actions on Trade Table & Notes Feed
         document.body.addEventListener('click', async (e) => {
           const btn = e.target.closest('[data-action]');
           if (!btn) return;
@@ -2987,7 +2827,6 @@
           }
         });
 
-        // Trade Modal open/close & live inputs
         document.getElementById('openNewTradeBtn').addEventListener('click', () => openTradeModal(null));
         document.getElementById('closeTradeModalBtn').addEventListener('click', closeTradeModal);
         document.getElementById('cancelModalBtn').addEventListener('click', closeTradeModal);
@@ -3007,7 +2846,6 @@
           document.getElementById(id).addEventListener('input', updateModalLiveTelemetry);
         });
 
-        // Screenshot upload, drag-drop & paste
         const fileInput = document.getElementById('fieldScreenshotInput');
         const dropzone = document.getElementById('screenshotDropzone');
 
@@ -3053,13 +2891,11 @@
           }
         });
 
-        // Lightbox close
         document.getElementById('closeLightboxBtn').addEventListener('click', closeScreenshotLightbox);
         document.getElementById('lightboxModal').addEventListener('click', (e) => {
           if (e.target.id === 'lightboxModal') closeScreenshotLightbox();
         });
 
-        // Form Submit (Create / Update Trade)
         document.getElementById('tradeForm').addEventListener('submit', async (e) => {
           e.preventDefault();
           const existingId = document.getElementById('tradeIdField').value;
@@ -3099,7 +2935,6 @@
           );
         });
 
-        // Import / Export buttons
         document.getElementById('exportCsvBtn').addEventListener('click', exportToCsv);
         document.getElementById('exportJsonBtn').addEventListener('click', exportToJson);
         document.getElementById('triggerImportBtn').addEventListener('click', () => {
@@ -3112,7 +2947,6 @@
           }
         });
 
-        // Cross-device Email / Password Auth
         document.getElementById('emailSignInBtn').addEventListener('click', async () => {
           if (!auth) {
             showToast('Cloud authentication is not initialized.', 'error');
@@ -3165,7 +2999,6 @@
           }
         });
 
-        // Custom Cloud Config Save
         document.getElementById('saveCustomCloudConfigBtn').addEventListener('click', () => {
           const raw = document.getElementById('customCloudConfigInput').value.trim();
           if (!raw) {
@@ -3186,7 +3019,6 @@
         });
       }
 
-      // -------------------- BOOTSTRAP APPLICATION --------------------
       window.addEventListener('DOMContentLoaded', () => {
         if (window.lucide) lucide.createIcons();
         bindEvents();
