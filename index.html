@@ -381,7 +381,7 @@
           <div>
             <div class="flex items-center gap-2.5">
               <span class="font-serifDisplay font-bold uppercase tracking-[0.14em] text-lg sm:text-xl bg-gradient-to-r from-[#FFF3B0] via-[#FBBF24] to-[#D4AF37] bg-clip-text text-transparent drop-shadow-[0_1px_8px_rgba(251,191,36,0.25)]">THE SIGNET RING</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-[#FBBF24] border border-[#D4AF37]/30">Baggieo Joel James</span>
+              <span id="headerTraderBadge" class="text-[11px] font-mono font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-amber-500/15 text-[#FBBF24] border border-[#D4AF37]/30">TRADER</span>
             </div>
             <p class="font-serifEditorial italic font-semibold tracking-wide text-sm text-slate-400 hidden sm:block mt-0.5">Let the manipulation finish. Then strike.</p>
           </div>
@@ -872,7 +872,7 @@
         </svg>
         <span class="font-serifDisplay tracking-wider text-amber-300/90 font-semibold">THE SIGNET RING</span>
         <span class="text-slate-600">•</span>
-        <span>Private Desk of <strong class="text-slate-200 font-medium">Baggieo Joel James</strong></span>
+        <span>Private Desk of <strong id="footerTraderName" class="text-slate-200 font-medium">TRADER</strong></span>
       </div>
       <div class="font-serifEditorial italic text-xs tracking-wide text-slate-400">
         "Let the manipulation finish. Then strike."
@@ -1585,6 +1585,15 @@
         const uidDisplay = document.getElementById('syncUserIdDisplay');
         const authBadge = document.getElementById('authModeBadge');
         const signOutBtn = document.getElementById('emailSignOutBtn');
+        const headerTraderBadge = document.getElementById('headerTraderBadge');
+        const footerTraderName = document.getElementById('footerTraderName');
+
+        const traderHandle = (currentUser && currentUser.email)
+          ? currentUser.email.split('@')[0].toUpperCase()
+          : 'TRADER';
+
+        if (headerTraderBadge) headerTraderBadge.textContent = traderHandle;
+        if (footerTraderName) footerTraderName.textContent = traderHandle;
 
         if (dot && text) {
           dot.className = 'w-2 h-2 rounded-full ' + (
@@ -2643,9 +2652,12 @@
       }
 
       function exportToJson() {
+        const traderHandle = (currentUser && currentUser.email)
+          ? currentUser.email.split('@')[0].toUpperCase()
+          : 'TRADER';
         const payload = {
           brand: 'THE SIGNET RING',
-          trader: 'Baggieo Joel James',
+          trader: traderHandle,
           exportedAt: new Date().toISOString(),
           startingCapital: state.startingCapital,
           trades: state.trades,
@@ -2762,23 +2774,6 @@
           });
         }
 
-        const enterDashboardWorkspace = () => {
-          if (welcomePasscodeInput) welcomePasscodeInput.value = '';
-          if (welcomePasscodeForm) {
-            welcomePasscodeForm.classList.add('hidden');
-            welcomePasscodeForm.classList.remove('flex');
-          }
-          if (welcomeVaultAuthCard) {
-            welcomeVaultAuthCard.classList.add('hidden');
-          }
-          if (welcomeOverlay) {
-            welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
-            setTimeout(() => {
-              welcomeOverlay.classList.add('hidden');
-            }, 500);
-          }
-        };
-
         if (enterJournalBtn && welcomePasscodeForm && welcomePasscodeInput) {
           enterJournalBtn.addEventListener('click', () => {
             if (welcomeVaultAuthCard && !welcomeVaultAuthCard.classList.contains('hidden')) {
@@ -2865,7 +2860,7 @@
             }
             try {
               await signInWithEmailAndPassword(auth, email, pass);
-              showToast(`Welcome back, ${email}`, 'success');
+              showToast(`Welcome back, ${email.split('@')[0].toUpperCase()}`, 'success');
               enterDashboardFromWelcome();
             } catch (err) {
               showToast(`Sign in error: ${err.message}`, 'error');
@@ -2891,7 +2886,7 @@
                 localStorage.setItem(`signet_seeded_${cred.user.uid}`, 'true');
                 await batchSyncTradesToCloud(state.trades, false);
               }
-              showToast(`Vault account created for ${email}!`, 'success');
+              showToast(`Vault account created for ${email.split('@')[0].toUpperCase()}!`, 'success');
               enterDashboardFromWelcome();
             } catch (err) {
               showToast(`Account creation error: ${err.message}`, 'error');
@@ -3205,7 +3200,7 @@
           }
           try {
             await signInWithEmailAndPassword(auth, email, pass);
-            showToast(`Signed in to cloud vault as ${email}`, 'success');
+            showToast(`Signed in to cloud vault as ${email.split('@')[0].toUpperCase()}`, 'success');
           } catch (err) {
             showToast(`Sign in error: ${err.message}`, 'error');
           }
@@ -3228,7 +3223,7 @@
               localStorage.setItem(`signet_seeded_${cred.user.uid}`, 'true');
               await batchSyncTradesToCloud(state.trades, false);
             }
-            showToast(`Vault account created for ${email}!`, 'success');
+            showToast(`Vault account created for ${email.split('@')[0].toUpperCase()}!`, 'success');
           } catch (err) {
             showToast(`Account creation error: ${err.message}`, 'error');
           }
