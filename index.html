@@ -82,6 +82,103 @@
 </head>
 <body class="bg-bgBase text-slate-200 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col relative overflow-x-hidden">
 
+  <!-- Full-Screen Welcome Landing Page (Exact Unmodified Image + Clickable Logo Crest) -->
+  <div id="welcomeLandingPage" class="fixed inset-0 z-50 bg-[#0b0e14] flex flex-col items-center justify-end overflow-hidden transition-opacity duration-500">
+    <!-- Exact Unmodified Background Image (automatically checks common repo filenames + saved cover) -->
+    <img
+      id="welcomeHeroImg"
+      src="./Gemini_Generated_Image_yoc7mqyoc7mqyoc7_2.jpg"
+      alt="THE SIGNET RING — Gold & BTC Trading"
+      class="absolute inset-0 w-full h-full object-cover object-center select-none"
+    />
+
+    <!-- Clean Helper Shown Only When Image File Is Not Found in Current Preview Environment -->
+    <div id="welcomeMissingImgNotice" class="hidden relative z-10 my-auto max-w-md mx-4 p-6 rounded-2xl bg-[#151a23]/95 border border-[#D4AF37]/40 text-center shadow-2xl backdrop-blur-md">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-amber-500/15 border border-[#D4AF37]/50 flex items-center justify-center text-[#FBBF24]">
+        <i data-lucide="image" class="w-6 h-6"></i>
+      </div>
+      <h2 class="font-serifDisplay text-base font-bold tracking-wider uppercase text-[#FBBF24]">Upload Your Cover Photo</h2>
+      <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+        To show your exact cover image here right now, select your <code class="font-mono text-amber-300">.jpg</code> file below—or upload <code class="font-mono text-amber-300">cover.jpg</code> alongside <code class="font-mono text-amber-300">index.html</code> in your GitHub repository.
+      </p>
+      <input id="welcomeCoverFileInput" type="file" accept="image/*" class="hidden" />
+      <button
+        id="selectWelcomeCoverBtn"
+        type="button"
+        class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-bgElevated hover:bg-slate-700 text-amber-300 border border-[#D4AF37]/50 text-xs font-semibold transition cursor-pointer"
+      >
+        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+        <span>Select Exact Cover Image (.jpg)</span>
+      </button>
+    </div>
+
+    <!-- Clickable Gold Crest Emblem (Clicking enters the Journal) -->
+    <div class="relative z-10 pb-8 sm:pb-12 px-4 flex flex-col items-center">
+      <button
+        id="enterJournalBtn"
+        type="button"
+        aria-label="Enter The Signet Ring Journal"
+        title="Enter Journal"
+        class="group relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#D4AF37]/90 hover:border-[#FFF3B0] bg-[#0b0e14]/90 shadow-[0_14px_40px_rgba(0,0,0,0.9)] ring-2 ring-amber-400/25 hover:ring-amber-300/60 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer signet-crest-glow"
+      >
+        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="welcomeCrestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF3B0" />
+              <stop offset="30%" stop-color="#FBBF24" />
+              <stop offset="65%" stop-color="#D4AF37" />
+              <stop offset="100%" stop-color="#8C6214" />
+            </linearGradient>
+            <linearGradient id="welcomeCrestGoldDark" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5C3D08" />
+              <stop offset="50%" stop-color="#B8860B" />
+              <stop offset="100%" stop-color="#FDE68A" />
+            </linearGradient>
+            <radialGradient id="welcomeBezelSurface" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#FDE68A" />
+              <stop offset="45%" stop-color="#D4AF37" />
+              <stop offset="85%" stop-color="#9A7218" />
+              <stop offset="100%" stop-color="#6B4C0B" />
+            </radialGradient>
+            <path id="welcomeTopArcText" d="M 28,105 A 72,72 0 1,1 172,105" />
+            <path id="welcomeBottomArcText" d="M 30,115 A 72,72 0 0,0 170,115" />
+          </defs>
+
+          <circle cx="100" cy="100" r="98" fill="#0d1118" />
+          <circle cx="100" cy="100" r="91" fill="none" stroke="url(#welcomeCrestGold)" stroke-width="1.6" opacity="0.85" />
+          <circle cx="100" cy="100" r="64" fill="none" stroke="url(#welcomeCrestGold)" stroke-width="2.2" />
+
+          <text fill="url(#welcomeCrestGold)" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="bold" letter-spacing="3.2">
+            <textPath href="#welcomeTopArcText" startOffset="50%" text-anchor="middle">THE SIGNET RING</textPath>
+          </text>
+          <text fill="url(#welcomeCrestGold)" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="bold" letter-spacing="2.2">
+            <textPath href="#welcomeBottomArcText" startOffset="50%" text-anchor="middle">GOLD &amp; BTC TRADING</textPath>
+          </text>
+
+          <circle cx="24" cy="112" r="2.3" fill="url(#welcomeCrestGold)" />
+          <circle cx="176" cy="112" r="2.3" fill="url(#welcomeCrestGold)" />
+
+          <path d="M 65,78 C 52,92 50,118 62,130 C 74,142 112,138 134,118 C 146,107 148,89 135,78 L 128,86 C 136,94 134,106 124,114 C 107,128 77,131 69,122 C 62,115 63,97 73,86 Z" fill="url(#welcomeCrestGoldDark)" stroke="url(#welcomeCrestGold)" stroke-width="1.4" />
+          <path d="M 67,125 C 79,136 113,132 133,113 C 142,104 143,92 136,83" fill="none" stroke="#FFF3B0" stroke-width="1.3" opacity="0.7" />
+
+          <circle cx="101" cy="87" r="32" fill="url(#welcomeBezelSurface)" stroke="#FFF3B0" stroke-width="1.8" />
+          <circle cx="101" cy="87" r="28.5" fill="none" stroke="#5C3D08" stroke-width="1.2" opacity="0.75" />
+
+          <g transform="translate(101, 84) rotate(-8)">
+            <text x="0" y="10" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="33" fill="#2A1C04" opacity="0.9">₿</text>
+          </g>
+
+          <polygon points="94,106 105,103 110,106 99,110" fill="#FFF3B0" stroke="#422B05" stroke-width="0.9" />
+          <polygon points="94,106 99,110 99,113 94,109" fill="#8C6214" stroke="#422B05" stroke-width="0.9" />
+          <polygon points="99,110 110,106 110,109 99,113" fill="#B8860B" stroke="#422B05" stroke-width="0.9" />
+
+          <path d="M 82,147 Q 92,142 100,148 Q 108,142 118,147" fill="none" stroke="url(#welcomeCrestGold)" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="100" cy="144" r="1.6" fill="url(#welcomeCrestGold)" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
   <!-- Subtle Ambient Signet Ring Watermark in Workspace Background -->
   <div class="pointer-events-none fixed inset-0 flex items-center justify-center z-0 overflow-hidden opacity-[0.035]">
     <svg viewBox="0 0 240 240" class="w-[620px] h-[620px] max-w-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -248,6 +345,10 @@
 
         <!-- Primary CTA -->
         <div class="flex items-center gap-2.5">
+          <button id="openWelcomeCoverBtn" type="button" title="Return to Welcome Cover" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-bgCard hover:bg-bgElevated text-amber-300/90 border border-borderSubtle text-xs font-medium transition cursor-pointer">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#FBBF24]"></i>
+            <span class="hidden md:inline">Cover</span>
+          </button>
           <button id="openNewTradeBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D4AF37] hover:brightness-110 active:scale-[0.99] text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-amber-500/25 ring-1 ring-amber-300/40 transition cursor-pointer">
             <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
             <span>Log New Trade</span>
@@ -289,10 +390,10 @@
             <input id="startingCapitalInput" type="number" step="1000" value="50000" class="w-28 bg-bgElevated border border-borderSubtle text-xs font-mono text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500" />
           </div>
           <!-- Cloud Sync Status Pill -->
-          <div id="cloudStatusPill" class="flex items-center gap-2 pl-2 border-l border-borderSubtle text-xs">
+          <button type="button" id="cloudStatusPill" class="flex items-center gap-2 pl-2 border-l border-borderSubtle text-xs hover:text-amber-300 transition cursor-pointer" title="Click to manage Cross-Device Vault Login">
             <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span id="cloudStatusText" class="font-mono text-slate-300">Connecting Cloud Sync...</span>
-          </div>
+            <span id="cloudStatusText" class="font-mono text-slate-300 underline decoration-dotted underline-offset-4">Connecting Cloud Sync...</span>
+          </button>
         </div>
 
         <div class="flex items-center gap-2">
@@ -1682,11 +1783,8 @@
           if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             await signInWithCustomToken(auth, __initial_auth_token);
           } else if (!auth.currentUser) {
-            await signInAnonymously(auth).catch((err) => {
-              console.warn('Anonymous sign-in skipped (enable Anonymous or use Email Sign-In):', err.message);
-              updateCloudStatusUI('offline', 'Sign In via Import/Export Tab');
-              loadLocalFallback();
-            });
+            updateCloudStatusUI('offline', 'Tap to Sign In (Sync Devices)');
+            loadLocalFallback();
           }
         } catch (err) {
           console.error('Firebase init error:', err);
@@ -2649,10 +2747,104 @@
 
       // -------------------- EVENT LISTENERS --------------------
       function bindEvents() {
+        // Welcome Landing Page (Clickable Logo Crest, "Cover" button & exact image loader)
+        const welcomeOverlay = document.getElementById('welcomeLandingPage');
+        const enterJournalBtn = document.getElementById('enterJournalBtn');
+        const openWelcomeCoverBtn = document.getElementById('openWelcomeCoverBtn');
+        const welcomeHeroImg = document.getElementById('welcomeHeroImg');
+        const welcomeMissingNotice = document.getElementById('welcomeMissingImgNotice');
+        const selectWelcomeCoverBtn = document.getElementById('selectWelcomeCoverBtn');
+        const welcomeCoverFileInput = document.getElementById('welcomeCoverFileInput');
+
+        if (welcomeHeroImg) {
+          const candidatePaths = [
+            './Gemini_Generated_Image_yoc7mqyoc7mqyoc7_2.jpg',
+            './Gemini_Generated_Image_yoc7mqyoc7mqyoc7.jpg',
+            './cover.jpg',
+            './cover.png',
+            './welcome.jpg'
+          ];
+          let pathIdx = 0;
+
+          const savedCover = localStorage.getItem('signet_ring_exact_cover_v1');
+          if (savedCover) {
+            welcomeHeroImg.src = savedCover;
+          } else {
+            welcomeHeroImg.src = candidatePaths[0];
+          }
+
+          welcomeHeroImg.addEventListener('load', () => {
+            welcomeHeroImg.classList.remove('hidden');
+            if (welcomeMissingNotice) welcomeMissingNotice.classList.add('hidden');
+          });
+
+          welcomeHeroImg.addEventListener('error', () => {
+            pathIdx++;
+            if (pathIdx < candidatePaths.length) {
+              welcomeHeroImg.src = candidatePaths[pathIdx];
+            } else {
+              welcomeHeroImg.classList.add('hidden');
+              if (welcomeMissingNotice) welcomeMissingNotice.classList.remove('hidden');
+            }
+          });
+        }
+
+        if (selectWelcomeCoverBtn && welcomeCoverFileInput) {
+          selectWelcomeCoverBtn.addEventListener('click', () => welcomeCoverFileInput.click());
+          welcomeCoverFileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const dataUrl = ev.target.result;
+              if (welcomeHeroImg) {
+                welcomeHeroImg.src = dataUrl;
+                welcomeHeroImg.classList.remove('hidden');
+              }
+              if (welcomeMissingNotice) welcomeMissingNotice.classList.add('hidden');
+              try {
+                localStorage.setItem('signet_ring_exact_cover_v1', dataUrl);
+              } catch (err) {
+                console.warn('Could not cache cover in localStorage:', err);
+              }
+              showToast('Exact cover image applied!', 'success');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        if (enterJournalBtn && welcomeOverlay) {
+          enterJournalBtn.addEventListener('click', () => {
+            welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+              welcomeOverlay.classList.add('hidden');
+            }, 500);
+          });
+        }
+
+        if (openWelcomeCoverBtn && welcomeOverlay) {
+          openWelcomeCoverBtn.addEventListener('click', () => {
+            welcomeOverlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+              welcomeOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            });
+          });
+        }
+
         // Navigation tabs
         document.querySelectorAll('.nav-tab').forEach((btn) => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
+
+        // Cloud Status Pill quick navigation to Import / Export login
+        const cloudStatusPill = document.getElementById('cloudStatusPill');
+        if (cloudStatusPill) {
+          cloudStatusPill.addEventListener('click', () => {
+            switchTab('data');
+            const emailInput = document.getElementById('authEmailInput');
+            if (emailInput) emailInput.focus();
+          });
+        }
 
         // Dashboard scope & account base
         document.getElementById('dashAssetFilter').addEventListener('change', (e) => {
