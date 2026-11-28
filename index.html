@@ -105,13 +105,39 @@
       id="welcomeHeroImg"
       src="./watermarked_img_2677716020203387961.jpg"
       alt="The Signet Ring — Gold & BTC Trading Cover"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+
     <!-- Clickable Circular Gold Signet Ring Crest Emblem (Matching Header Logo) -->
-    <div class="relative z-10 pb-8 sm:pb-12 px-4 flex flex-col items-center">
+    <div class="relative z-10 pb-8 sm:pb-12 px-4 flex flex-col items-center gap-4">
+      <!-- Vault Passcode Gate (Appears when Crest is Clicked) -->
+      <form
+        id="welcomePasscodeForm"
+        class="hidden items-center gap-2 bg-[#0b0e14]/90 backdrop-blur-md border border-amber-400/50 rounded-2xl px-3.5 py-2.5 shadow-2xl shadow-black/80 transition-all"
+      >
+        <i data-lucide="lock" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <input
+          id="welcomePasscodeInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="12"
+          placeholder="Enter Passcode"
+          autocomplete="off"
+          class="w-36 sm:w-44 bg-[#151a23] border border-amber-400/30 rounded-lg px-3 py-1.5 text-center font-mono text-sm tracking-[0.25em] text-amber-200 placeholder-slate-500 focus:outline-none focus:border-amber-400"
+        />
+        <button
+          type="submit"
+          class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#FBBF24] to-[#D4AF37] hover:brightness-110 text-slate-950 text-xs font-bold tracking-wide transition cursor-pointer"
+        >
+          Unlock
+        </button>
+      </form>
+
       <button
         id="enterJournalBtn"
         type="button"
         aria-label="Enter The Signet Ring Journal"
-        title="Click THE SIGNET RING Crest to Enter Journal"
+        title="Click THE SIGNET RING Crest to Enter Passcode"
         class="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-amber-400/75 shadow-2xl shadow-amber-500/35 ring-1 ring-amber-300/40 bg-[#0b0e14] flex items-center justify-center focus:outline-none transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer signet-crest-glow"
       >
         <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Signet Ring Gold & BTC Trading Logo">
@@ -2654,6 +2680,8 @@
       function bindEvents() {
         const welcomeOverlay = document.getElementById('welcomeLandingPage');
         const enterJournalBtn = document.getElementById('enterJournalBtn');
+        const welcomePasscodeForm = document.getElementById('welcomePasscodeForm');
+        const welcomePasscodeInput = document.getElementById('welcomePasscodeInput');
         const brandLogoHomeBtn = document.getElementById('brandLogoHomeBtn');
         const welcomeHeroImg = document.getElementById('welcomeHeroImg');
 
@@ -2676,17 +2704,47 @@
           });
         }
 
-        if (enterJournalBtn && welcomeOverlay) {
+        if (enterJournalBtn && welcomePasscodeForm && welcomePasscodeInput) {
           enterJournalBtn.addEventListener('click', () => {
-            welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
-            setTimeout(() => {
-              welcomeOverlay.classList.add('hidden');
-            }, 500);
+            welcomePasscodeForm.classList.remove('hidden');
+            welcomePasscodeForm.classList.add('flex');
+            welcomePasscodeInput.value = '';
+            welcomePasscodeInput.focus();
+          });
+        }
+
+        if (welcomePasscodeForm && welcomePasscodeInput && welcomeOverlay) {
+          welcomePasscodeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (welcomePasscodeInput.value.trim() === '1434') {
+              welcomePasscodeInput.value = '';
+              welcomePasscodeForm.classList.add('hidden');
+              welcomePasscodeForm.classList.remove('flex');
+              welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
+              setTimeout(() => {
+                welcomeOverlay.classList.add('hidden');
+              }, 500);
+            } else {
+              welcomePasscodeInput.value = '';
+              welcomePasscodeInput.classList.remove('border-amber-400/30');
+              welcomePasscodeInput.classList.add('border-rose-500');
+              showToast('Incorrect passcode. Access denied.', 'error');
+              setTimeout(() => {
+                welcomePasscodeInput.classList.remove('border-rose-500');
+                welcomePasscodeInput.classList.add('border-amber-400/30');
+              }, 1200);
+              welcomePasscodeInput.focus();
+            }
           });
         }
 
         if (brandLogoHomeBtn && welcomeOverlay) {
           brandLogoHomeBtn.addEventListener('click', () => {
+            if (welcomePasscodeForm && welcomePasscodeInput) {
+              welcomePasscodeForm.classList.add('hidden');
+              welcomePasscodeForm.classList.remove('flex');
+              welcomePasscodeInput.value = '';
+            }
             welcomeOverlay.classList.remove('hidden');
             requestAnimationFrame(() => {
               welcomeOverlay.classList.remove('opacity-0', 'pointer-events-none');
