@@ -58,101 +58,101 @@
     }
     ::-webkit-scrollbar-thumb {
       background: #232a36;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.8);
-      cursor: pointer;
-    }
-    @keyframes signetShimmer {
-      0%, 100% { filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.25)); }
-      50% { filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.55)); }
-    }
-    .signet-crest-glow {
-      animation: signetShimmer 4s ease-in-out infinite;
-    }
-  </style>
-</head>
-<body class="bg-bgBase text-slate-200 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col relative overflow-x-hidden">
-
-  <!-- Full-Screen Welcome Landing Page -->
-  <div id="welcomeLandingPage" class="fixed inset-0 z-50 bg-[#0d1015] flex flex-col items-center justify-end overflow-hidden transition-opacity duration-500">
-    <!-- Clean Cover Image (Loads watermarked_img_2677716020203387961.jpg / cover.jpg directly) -->
-    <img
-      id="welcomeHeroImg"
-      src="./watermarked_img_2677716020203387961.jpg"
-      alt="THE SIGNET RING — Gold & BTC Trading"
-      class="absolute inset-0 w-full h-full object-cover object-center select-none"
-    />
-
-    <!-- Clickable Gold Crest Emblem (Clicking enters the Journal) -->
+    <!-- Clickable Gold Signet Ring (Clicking the ring itself enters the Journal) -->
     <div class="relative z-10 pb-8 sm:pb-12 px-4 flex flex-col items-center">
       <button
         id="enterJournalBtn"
         type="button"
         aria-label="Enter The Signet Ring Journal"
-        title="Enter Journal"
-        class="group relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#D4AF37]/90 hover:border-[#FFF3B0] bg-[#0b0e14]/90 shadow-[0_14px_40px_rgba(0,0,0,0.9)] ring-2 ring-amber-400/25 hover:ring-amber-300/60 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer signet-crest-glow"
+        title="Click the Signet Ring to Enter Journal"
+        class="group relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center bg-transparent border-0 focus:outline-none transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer signet-crest-glow"
       >
-        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_14px_26px_rgba(0,0,0,0.92)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
           <defs>
-            <linearGradient id="welcomeCrestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id="ringBandOuter" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#FFF3B0" />
-              <stop offset="30%" stop-color="#FBBF24" />
-              <stop offset="65%" stop-color="#D4AF37" />
-              <stop offset="100%" stop-color="#8C6214" />
-            </linearGradient>
-            <linearGradient id="welcomeCrestGoldDark" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#5C3D08" />
-              <stop offset="50%" stop-color="#B8860B" />
-              <stop offset="100%" stop-color="#FDE68A" />
-            </linearGradient>
-            <radialGradient id="welcomeBezelSurface" cx="38%" cy="32%" r="68%">
-              <stop offset="0%" stop-color="#FDE68A" />
-              <stop offset="45%" stop-color="#D4AF37" />
-              <stop offset="85%" stop-color="#9A7218" />
+              <stop offset="28%" stop-color="#FBBF24" />
+              <stop offset="62%" stop-color="#D4AF37" />
               <stop offset="100%" stop-color="#6B4C0B" />
+            </linearGradient>
+            <linearGradient id="ringBandInner" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3B2504" />
+              <stop offset="45%" stop-color="#9A7218" />
+              <stop offset="80%" stop-color="#FDE68A" />
+              <stop offset="100%" stop-color="#78530E" />
+            </linearGradient>
+            <linearGradient id="ringShoulderGold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FDE68A" />
+              <stop offset="50%" stop-color="#B8860B" />
+              <stop offset="100%" stop-color="#4A3206" />
+            </linearGradient>
+            <radialGradient id="ringBezelFace" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#FFF3B0" />
+              <stop offset="40%" stop-color="#FBBF24" />
+              <stop offset="78%" stop-color="#B8860B" />
+              <stop offset="100%" stop-color="#5C3D08" />
             </radialGradient>
-            <path id="welcomeTopArcText" d="M 28,105 A 72,72 0 1,1 172,105" />
-            <path id="welcomeBottomArcText" d="M 30,115 A 72,72 0 0,0 170,115" />
+            <linearGradient id="ringBezelRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFBEB" />
+              <stop offset="50%" stop-color="#D4AF37" />
+              <stop offset="100%" stop-color="#5C3D08" />
+            </linearGradient>
           </defs>
 
-          <circle cx="100" cy="100" r="98" fill="#0d1118" />
-          <circle cx="100" cy="100" r="91" fill="none" stroke="url(#welcomeCrestGold)" stroke-width="1.6" opacity="0.85" />
-          <circle cx="100" cy="100" r="64" fill="none" stroke="url(#welcomeCrestGold)" stroke-width="2.2" />
+          <!-- Ambient Soft Contact Shadow -->
+          <ellipse cx="102" cy="166" rx="58" ry="12" fill="rgba(0, 0, 0, 0.65)" />
 
-          <text fill="url(#welcomeCrestGold)" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="bold" letter-spacing="3.2">
-            <textPath href="#welcomeTopArcText" startOffset="50%" text-anchor="middle">THE SIGNET RING</textPath>
-          </text>
-          <text fill="url(#welcomeCrestGold)" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="bold" letter-spacing="2.2">
-            <textPath href="#welcomeBottomArcText" startOffset="50%" text-anchor="middle">GOLD &amp; BTC TRADING</textPath>
-          </text>
+          <!-- Inner Back Rim of the Gold Ring Band -->
+          <path
+            d="M 48,104 C 48,74 152,74 152,104 C 152,126 130,142 100,142 C 70,142 48,126 48,104 Z"
+            fill="none"
+            stroke="url(#ringBandInner)"
+            stroke-width="14"
+          />
 
-          <circle cx="24" cy="112" r="2.3" fill="url(#welcomeCrestGold)" />
-          <circle cx="176" cy="112" r="2.3" fill="url(#welcomeCrestGold)" />
+          <!-- Sculpted Left & Right Tapered Shoulders -->
+          <path
+            d="M 52,76 C 34,92 32,124 48,142 C 66,162 134,162 152,142 C 168,124 166,92 148,76 L 134,88 C 146,100 144,120 130,131 C 112,145 88,145 70,131 C 56,120 54,100 66,88 Z"
+            fill="url(#ringShoulderGold)"
+            stroke="#3B2504"
+            stroke-width="1.5"
+          />
 
-          <path d="M 65,78 C 52,92 50,118 62,130 C 74,142 112,138 134,118 C 146,107 148,89 135,78 L 128,86 C 136,94 134,106 124,114 C 107,128 77,131 69,122 C 62,115 63,97 73,86 Z" fill="url(#welcomeCrestGoldDark)" stroke="url(#welcomeCrestGold)" stroke-width="1.4" />
-          <path d="M 67,125 C 79,136 113,132 133,113 C 142,104 143,92 136,83" fill="none" stroke="#FFF3B0" stroke-width="1.3" opacity="0.7" />
+          <!-- Front Thick Solid Gold Band & Specular Edge -->
+          <path
+            d="M 38,112 C 38,144 66,164 100,164 C 134,164 162,144 162,112 L 151,108 C 151,132 128,148 100,148 C 72,148 49,132 49,108 Z"
+            fill="url(#ringBandOuter)"
+            stroke="#422B05"
+            stroke-width="1.4"
+          />
+          <path
+            d="M 44,122 C 54,148 146,148 156,122"
+            fill="none"
+            stroke="#FFF3B0"
+            stroke-width="2"
+            stroke-linecap="round"
+            opacity="0.85"
+          />
 
-          <circle cx="101" cy="87" r="32" fill="url(#welcomeBezelSurface)" stroke="#FFF3B0" stroke-width="1.8" />
-          <circle cx="101" cy="87" r="28.5" fill="none" stroke="#5C3D08" stroke-width="1.2" opacity="0.75" />
+          <!-- Engraved Filigree Scrollwork on Left & Right Shoulders -->
+          <path d="M 46,104 Q 40,114 48,122 Q 54,116 50,109" fill="none" stroke="#FFF3B0" stroke-width="1.4" stroke-linecap="round" opacity="0.8" />
+          <path d="M 154,104 Q 160,114 152,122 Q 146,116 150,109" fill="none" stroke="#FFF3B0" stroke-width="1.4" stroke-linecap="round" opacity="0.8" />
 
-          <g transform="translate(101, 84) rotate(-8)">
-            <text x="0" y="10" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="33" fill="#2A1C04" opacity="0.9">₿</text>
+          <!-- Signet Ring Bezel Pedestal & Heavy Gold Rim -->
+          <ellipse cx="100" cy="80" rx="46" ry="43" fill="url(#ringBezelRim)" stroke="#3B2504" stroke-width="1.8" />
+          <ellipse cx="100" cy="78" rx="41" ry="38" fill="url(#ringBezelFace)" stroke="#FFFBEB" stroke-width="1.5" />
+          <ellipse cx="100" cy="78" rx="36" ry="33.5" fill="none" stroke="#5C3D08" stroke-width="1.3" opacity="0.85" />
+
+          <!-- Deep-Stamped Bitcoin Symbol (₿) on the Signet Face -->
+          <g transform="translate(100, 74) rotate(-8)">
+            <text x="1" y="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="42" fill="#FFF3B0" opacity="0.55">₿</text>
+            <text x="0" y="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="42" fill="#2A1C04" opacity="0.92">₿</text>
           </g>
 
-          <polygon points="94,106 105,103 110,106 99,110" fill="#FFF3B0" stroke="#422B05" stroke-width="0.9" />
-          <polygon points="94,106 99,110 99,113 94,109" fill="#8C6214" stroke="#422B05" stroke-width="0.9" />
-          <polygon points="99,110 110,106 110,109 99,113" fill="#B8860B" stroke="#422B05" stroke-width="0.9" />
-
-          <path d="M 82,147 Q 92,142 100,148 Q 108,142 118,147" fill="none" stroke="url(#welcomeCrestGold)" stroke-width="1.6" stroke-linecap="round" />
-          <circle cx="100" cy="144" r="1.6" fill="url(#welcomeCrestGold)" />
+          <!-- Stamped 3D Gold Ingot Bar Beneath the Bitcoin Emblem -->
+          <polygon points="90,101 105,97 112,101 97,106" fill="#FFF3B0" stroke="#3B2504" stroke-width="1.1" />
+          <polygon points="90,101 97,106 97,110 90,105" fill="#78530E" stroke="#3B2504" stroke-width="1.1" />
+          <polygon points="97,106 112,101 112,105 97,110" fill="#B8860B" stroke="#3B2504" stroke-width="1.1" />
         </svg>
       </button>
     </div>
