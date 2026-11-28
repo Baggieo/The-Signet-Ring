@@ -58,6 +58,38 @@
     }
     ::-webkit-scrollbar-thumb {
       background: #232a36;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .signet-crest-glow {
+      filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.35));
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+    .signet-crest-glow:hover {
+      filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.65));
+    }
+  </style>
+</head>
+<body class="bg-bgBase text-slate-200 font-sans antialiased lg:h-screen lg:overflow-hidden min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Full-Screen Welcome Cover Page -->
+  <div
+    id="welcomeLandingPage"
+    class="fixed inset-0 z-50 bg-[#0b0e14] flex flex-col justify-end items-center transition-opacity duration-500 select-none overflow-hidden"
+  >
+    <!-- Exact Unmodified Cover Image -->
+    <img
+      id="welcomeHeroImg"
+      src="./watermarked_img_2677716020203387961.jpg"
+      alt="The Signet Ring — Gold & BTC Trading Cover"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+
     <!-- Clickable Gold Signet Ring (Clicking the ring itself enters the Journal) -->
     <div class="relative z-10 pb-8 sm:pb-12 px-4 flex flex-col items-center">
       <button
