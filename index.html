@@ -238,7 +238,13 @@
       <div class="flex flex-wrap items-center justify-between gap-3 py-2.5">
         <!-- Brand -->
         <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-full overflow-hidden border border-amber-400/70 shadow-lg shadow-amber-500/25 ring-1 ring-amber-300/30 bg-[#0b0e14] flex items-center justify-center shrink-0 signet-crest-glow">
+          <button
+            id="brandLogoHomeBtn"
+            type="button"
+            title="Return to Welcome Cover Page"
+            aria-label="Return to Welcome Cover Page"
+            class="w-12 h-12 rounded-full overflow-hidden border border-amber-400/70 shadow-lg shadow-amber-500/25 ring-1 ring-amber-300/30 bg-[#0b0e14] flex items-center justify-center shrink-0 signet-crest-glow cursor-pointer hover:scale-105 active:scale-95 transition-transform focus:outline-none"
+          >
             <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Signet Ring Gold & BTC Trading Logo">
               <defs>
                 <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -293,7 +299,7 @@
               <path d="M 82,147 Q 92,142 100,148 Q 108,142 118,147" fill="none" stroke="url(#crestGold)" stroke-width="1.6" stroke-linecap="round" />
               <circle cx="100" cy="144" r="1.6" fill="url(#crestGold)" />
             </svg>
-          </div>
+          </button>
           <div>
             <div class="flex items-center gap-2.5">
               <span class="font-serifDisplay font-bold uppercase tracking-[0.14em] text-lg sm:text-xl bg-gradient-to-r from-[#FFF3B0] via-[#FBBF24] to-[#D4AF37] bg-clip-text text-transparent drop-shadow-[0_1px_8px_rgba(251,191,36,0.25)]">THE SIGNET RING</span>
@@ -326,10 +332,6 @@
 
         <!-- Primary CTA -->
         <div class="flex items-center gap-2.5">
-          <button id="openWelcomeCoverBtn" type="button" title="Return to Welcome Cover" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-bgCard hover:bg-bgElevated text-amber-300/90 border border-borderSubtle text-xs font-medium transition cursor-pointer">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#FBBF24]"></i>
-            <span class="hidden md:inline">Cover</span>
-          </button>
           <button id="openNewTradeBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D4AF37] hover:brightness-110 active:scale-[0.99] text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-amber-500/25 ring-1 ring-amber-300/40 transition cursor-pointer">
             <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
             <span>Log New Trade</span>
@@ -2652,7 +2654,7 @@
       function bindEvents() {
         const welcomeOverlay = document.getElementById('welcomeLandingPage');
         const enterJournalBtn = document.getElementById('enterJournalBtn');
-        const openWelcomeCoverBtn = document.getElementById('openWelcomeCoverBtn');
+        const brandLogoHomeBtn = document.getElementById('brandLogoHomeBtn');
         const welcomeHeroImg = document.getElementById('welcomeHeroImg');
         const welcomeRingImg = document.getElementById('welcomeRingImg');
         const welcomeRingFallbackSvg = document.getElementById('welcomeRingFallbackSvg');
@@ -2705,8 +2707,8 @@
           });
         }
 
-        if (openWelcomeCoverBtn && welcomeOverlay) {
-          openWelcomeCoverBtn.addEventListener('click', () => {
+        if (brandLogoHomeBtn && welcomeOverlay) {
+          brandLogoHomeBtn.addEventListener('click', () => {
             welcomeOverlay.classList.remove('hidden');
             requestAnimationFrame(() => {
               welcomeOverlay.classList.remove('opacity-0', 'pointer-events-none');
