@@ -97,9 +97,15 @@
         type="button"
         aria-label="Enter The Signet Ring Journal"
         title="Click the Signet Ring to Enter Journal"
-        class="group relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center bg-transparent border-0 focus:outline-none transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer signet-crest-glow"
+        class="group relative w-32 h-24 sm:w-40 sm:h-28 flex items-center justify-center bg-transparent border-0 rounded-2xl overflow-hidden focus:outline-none transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer signet-crest-glow"
       >
-        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_14px_26px_rgba(0,0,0,0.92)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+        <img
+          id="welcomeRingImg"
+          src="./watermarked_img_16493013952204906006.jpg"
+          alt="The Signet Ring"
+          class="w-full h-full object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.92)]"
+        />
+        <svg id="welcomeRingFallbackSvg" viewBox="0 0 200 200" class="hidden w-full h-full drop-shadow-[0_14px_26px_rgba(0,0,0,0.92)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
           <defs>
             <linearGradient id="ringBandOuter" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#FFF3B0" />
@@ -130,58 +136,16 @@
               <stop offset="100%" stop-color="#5C3D08" />
             </linearGradient>
           </defs>
-
-          <!-- Ambient Soft Contact Shadow -->
           <ellipse cx="102" cy="166" rx="58" ry="12" fill="rgba(0, 0, 0, 0.65)" />
-
-          <!-- Inner Back Rim of the Gold Ring Band -->
-          <path
-            d="M 48,104 C 48,74 152,74 152,104 C 152,126 130,142 100,142 C 70,142 48,126 48,104 Z"
-            fill="none"
-            stroke="url(#ringBandInner)"
-            stroke-width="14"
-          />
-
-          <!-- Sculpted Left & Right Tapered Shoulders -->
-          <path
-            d="M 52,76 C 34,92 32,124 48,142 C 66,162 134,162 152,142 C 168,124 166,92 148,76 L 134,88 C 146,100 144,120 130,131 C 112,145 88,145 70,131 C 56,120 54,100 66,88 Z"
-            fill="url(#ringShoulderGold)"
-            stroke="#3B2504"
-            stroke-width="1.5"
-          />
-
-          <!-- Front Thick Solid Gold Band & Specular Edge -->
-          <path
-            d="M 38,112 C 38,144 66,164 100,164 C 134,164 162,144 162,112 L 151,108 C 151,132 128,148 100,148 C 72,148 49,132 49,108 Z"
-            fill="url(#ringBandOuter)"
-            stroke="#422B05"
-            stroke-width="1.4"
-          />
-          <path
-            d="M 44,122 C 54,148 146,148 156,122"
-            fill="none"
-            stroke="#FFF3B0"
-            stroke-width="2"
-            stroke-linecap="round"
-            opacity="0.85"
-          />
-
-          <!-- Engraved Filigree Scrollwork on Left & Right Shoulders -->
-          <path d="M 46,104 Q 40,114 48,122 Q 54,116 50,109" fill="none" stroke="#FFF3B0" stroke-width="1.4" stroke-linecap="round" opacity="0.8" />
-          <path d="M 154,104 Q 160,114 152,122 Q 146,116 150,109" fill="none" stroke="#FFF3B0" stroke-width="1.4" stroke-linecap="round" opacity="0.8" />
-
-          <!-- Signet Ring Bezel Pedestal & Heavy Gold Rim -->
+          <path d="M 48,104 C 48,74 152,74 152,104 C 152,126 130,142 100,142 C 70,142 48,126 48,104 Z" fill="none" stroke="url(#ringBandInner)" stroke-width="14" />
+          <path d="M 52,76 C 34,92 32,124 48,142 C 66,162 134,162 152,142 C 168,124 166,92 148,76 L 134,88 C 146,100 144,120 130,131 C 112,145 88,145 70,131 C 56,120 54,100 66,88 Z" fill="url(#ringShoulderGold)" stroke="#3B2504" stroke-width="1.5" />
+          <path d="M 38,112 C 38,144 66,164 100,164 C 134,164 162,144 162,112 L 151,108 C 151,132 128,148 100,148 C 72,148 49,132 49,108 Z" fill="url(#ringBandOuter)" stroke="#422B05" stroke-width="1.4" />
           <ellipse cx="100" cy="80" rx="46" ry="43" fill="url(#ringBezelRim)" stroke="#3B2504" stroke-width="1.8" />
           <ellipse cx="100" cy="78" rx="41" ry="38" fill="url(#ringBezelFace)" stroke="#FFFBEB" stroke-width="1.5" />
           <ellipse cx="100" cy="78" rx="36" ry="33.5" fill="none" stroke="#5C3D08" stroke-width="1.3" opacity="0.85" />
-
-          <!-- Deep-Stamped Bitcoin Symbol (₿) on the Signet Face -->
           <g transform="translate(100, 74) rotate(-8)">
-            <text x="1" y="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="42" fill="#FFF3B0" opacity="0.55">₿</text>
             <text x="0" y="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="42" fill="#2A1C04" opacity="0.92">₿</text>
           </g>
-
-          <!-- Stamped 3D Gold Ingot Bar Beneath the Bitcoin Emblem -->
           <polygon points="90,101 105,97 112,101 97,106" fill="#FFF3B0" stroke="#3B2504" stroke-width="1.1" />
           <polygon points="90,101 97,106 97,110 90,105" fill="#78530E" stroke="#3B2504" stroke-width="1.1" />
           <polygon points="97,106 112,101 112,105 97,110" fill="#B8860B" stroke="#3B2504" stroke-width="1.1" />
@@ -2672,6 +2636,8 @@
         const enterJournalBtn = document.getElementById('enterJournalBtn');
         const openWelcomeCoverBtn = document.getElementById('openWelcomeCoverBtn');
         const welcomeHeroImg = document.getElementById('welcomeHeroImg');
+        const welcomeRingImg = document.getElementById('welcomeRingImg');
+        const welcomeRingFallbackSvg = document.getElementById('welcomeRingFallbackSvg');
 
         if (welcomeHeroImg) {
           const candidatePaths = [
@@ -2688,6 +2654,25 @@
               welcomeHeroImg.src = candidatePaths[pathIdx];
             } else {
               welcomeHeroImg.classList.add('hidden');
+            }
+          });
+        }
+
+        if (welcomeRingImg) {
+          const ringPaths = [
+            './watermarked_img_16493013952204906006.jpg',
+            './ring.png',
+            './ring.jpg'
+          ];
+          let ringIdx = 0;
+          welcomeRingImg.src = ringPaths[0];
+          welcomeRingImg.addEventListener('error', () => {
+            ringIdx++;
+            if (ringIdx < ringPaths.length) {
+              welcomeRingImg.src = ringPaths[ringIdx];
+            } else {
+              welcomeRingImg.classList.add('hidden');
+              if (welcomeRingFallbackSvg) welcomeRingFallbackSvg.classList.remove('hidden');
             }
           });
         }
