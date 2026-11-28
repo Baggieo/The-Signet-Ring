@@ -172,62 +172,79 @@
         id="enterJournalBtn"
         type="button"
         aria-label="Enter The Signet Ring Journal"
-        title="Click THE SIGNET RING Crest to Sign In"
-        class="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-amber-400/75 shadow-2xl shadow-amber-500/35 ring-1 ring-amber-300/40 bg-[#0b0e14] flex items-center justify-center focus:outline-none transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer signet-crest-glow"
+        title="Click Crest to Sign In"
+        class="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-transparent flex items-center justify-center focus:outline-none transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer signet-crest-glow"
       >
-        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Signet Ring Gold & BTC Trading Logo">
+        <img
+          id="welcomeCrestPhoto"
+          src="./crest.jpg?v=2"
+          alt="The Signet Ring Crest"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          class="w-full h-full object-contain object-center"
+        />
+        <svg viewBox="0 0 240 240" style="display:none;" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxury Fluted Baroque Dollar-B Medallion Crest">
           <defs>
-            <linearGradient id="welcomeCrestGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFF3B0" />
-              <stop offset="30%" stop-color="#FBBF24" />
-              <stop offset="65%" stop-color="#D4AF37" />
-              <stop offset="100%" stop-color="#8C6214" />
+            <linearGradient id="welcomeMedallionGold" x1="12%" y1="10%" x2="88%" y2="90%">
+              <stop offset="0%" stop-color="#FFFBEB" />
+              <stop offset="22%" stop-color="#FDE68A" />
+              <stop offset="50%" stop-color="#EAB308" />
+              <stop offset="78%" stop-color="#B48118" />
+              <stop offset="100%" stop-color="#F59E0B" />
             </linearGradient>
-            <linearGradient id="welcomeCrestGoldDark" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#5C3D08" />
-              <stop offset="50%" stop-color="#B8860B" />
-              <stop offset="100%" stop-color="#FDE68A" />
+            <linearGradient id="welcomeMedallionGoldBevel" x1="88%" y1="90%" x2="12%" y2="10%">
+              <stop offset="0%" stop-color="#FEF3C7" />
+              <stop offset="40%" stop-color="#CA8A04" />
+              <stop offset="80%" stop-color="#714806" />
+              <stop offset="100%" stop-color="#FDE047" />
             </linearGradient>
-            <radialGradient id="welcomeBezelSurface" cx="38%" cy="32%" r="68%">
-              <stop offset="0%" stop-color="#FDE68A" />
-              <stop offset="45%" stop-color="#D4AF37" />
-              <stop offset="85%" stop-color="#9A7218" />
-              <stop offset="100%" stop-color="#6B4C0B" />
+            <radialGradient id="welcomeMatteCore" cx="42%" cy="36%" r="68%">
+              <stop offset="0%" stop-color="#1f242d" />
+              <stop offset="65%" stop-color="#11141a" />
+              <stop offset="100%" stop-color="#07090d" />
             </radialGradient>
-            <path id="welcomeTopArcText" d="M 28,105 A 72,72 0 1,1 172,105" />
-            <path id="welcomeBottomArcText" d="M 30,115 A 72,72 0 0,0 170,115" />
+            <filter id="welcomeCoinRelief" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="1" dy="2.5" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.88" />
+            </filter>
           </defs>
 
-          <circle cx="100" cy="100" r="98" fill="#0d1118" />
-          <circle cx="100" cy="100" r="91" fill="none" stroke="url(#welcomeCrestGold)" stroke-width="1.6" opacity="0.85" />
-          <circle cx="100" cy="100" r="64" fill="none" stroke="url(#welcomeCrestGold)" stroke-width="2.2" />
+          <!-- Matte Charcoal/Obsidian Medallion Base -->
+          <circle cx="120" cy="120" r="118" fill="url(#welcomeMatteCore)" />
 
-          <text fill="url(#welcomeCrestGold)" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="bold" letter-spacing="3.2">
-            <textPath href="#welcomeTopArcText" startOffset="50%" text-anchor="middle">THE SIGNET RING</textPath>
-          </text>
-          <text fill="url(#welcomeCrestGold)" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="bold" letter-spacing="2.2">
-            <textPath href="#welcomeBottomArcText" startOffset="50%" text-anchor="middle">GOLD &amp; BTC TRADING</textPath>
-          </text>
+          <!-- Outer Fluted Coin Bezel -->
+          <circle cx="120" cy="120" r="113" fill="none" stroke="url(#welcomeMedallionGold)" stroke-width="2.6" />
+          <circle cx="120" cy="120" r="106.5" fill="none" stroke="url(#welcomeMedallionGold)" stroke-width="8" stroke-dasharray="1.7 2.5" />
+          <circle cx="120" cy="120" r="100.5" fill="none" stroke="url(#welcomeMedallionGoldBevel)" stroke-width="2.2" />
 
-          <circle cx="24" cy="112" r="2.3" fill="url(#welcomeCrestGold)" />
-          <circle cx="176" cy="112" r="2.3" fill="url(#welcomeCrestGold)" />
-
-          <path d="M 65,78 C 52,92 50,118 62,130 C 74,142 112,138 134,118 C 146,107 148,89 135,78 L 128,86 C 136,94 134,106 124,114 C 107,128 77,131 69,122 C 62,115 63,97 73,86 Z" fill="url(#welcomeCrestGoldDark)" stroke="url(#welcomeCrestGold)" stroke-width="1.4" />
-          <path d="M 67,125 C 79,136 113,132 133,113 C 142,104 143,92 136,83" fill="none" stroke="#FFF3B0" stroke-width="1.3" opacity="0.7" />
-
-          <circle cx="101" cy="87" r="32" fill="url(#welcomeBezelSurface)" stroke="#FFF3B0" stroke-width="1.8" />
-          <circle cx="101" cy="87" r="28.5" fill="none" stroke="#5C3D08" stroke-width="1.2" opacity="0.75" />
-
-          <g transform="translate(101, 84) rotate(-8)">
-            <text x="0" y="10" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="33" fill="#2A1C04" opacity="0.9">₿</text>
+          <!-- Baroque Acanthus Scrollwork Ring -->
+          <g fill="none" stroke="url(#welcomeMedallionGold)" stroke-linecap="round">
+            <circle cx="120" cy="120" r="90" stroke-width="1.4" stroke-dasharray="16 8" opacity="0.65" />
+            <g transform="translate(120,120)">
+              <g transform="rotate(0)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
+              <g transform="rotate(45)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
+              <g transform="rotate(90)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
+              <g transform="rotate(135)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
+              <g transform="rotate(180)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
+              <g transform="rotate(225)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
+              <g transform="rotate(270)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
+              <g transform="rotate(315)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
+            </g>
           </g>
 
-          <polygon points="94,106 105,103 110,106 99,110" fill="#FFF3B0" stroke="#422B05" stroke-width="0.9" />
-          <polygon points="94,106 99,110 99,113 94,109" fill="#8C6214" stroke="#422B05" stroke-width="0.9" />
-          <polygon points="99,110 110,106 110,109 99,113" fill="#B8860B" stroke="#422B05" stroke-width="0.9" />
+          <!-- Inner Double-Stepped Gold Frame -->
+          <circle cx="120" cy="120" r="80" fill="none" stroke="url(#welcomeMedallionGoldBevel)" stroke-width="2" />
+          <circle cx="120" cy="120" r="76" fill="none" stroke="url(#welcomeMedallionGold)" stroke-width="1.6" />
 
-          <path d="M 82,147 Q 92,142 100,148 Q 108,142 118,147" fill="none" stroke="url(#welcomeCrestGold)" stroke-width="1.6" stroke-linecap="round" />
-          <circle cx="100" cy="144" r="1.6" fill="url(#welcomeCrestGold)" />
+          <!-- Sculpted Gold 'B' with Single Centered Dollar ($) Vertical Bar -->
+          <g transform="translate(120,120) rotate(-10)" filter="url(#welcomeCoinRelief)">
+            <path
+              d="M -24,-42 L 6,-42 C 23,-42 34,-33 34,-20 C 34,-10 28,-4 18,-1 C 31,2 38,10 38,21 C 38,36 25,44 7,44 L -24,44 L -24,33 L -15,33 L -15,-31 L -24,-31 Z M -2,-30 L -2,-6 L 8,-6 C 17,-6 21,-10 21,-18 C 21,-26 16,-30 7,-30 Z M -2,5 L -2,33 L 9,33 C 19,33 24,28 24,19 C 24,10 18,5 8,5 Z"
+              fill="url(#welcomeMedallionGold)"
+              stroke="#FEF9C3"
+              stroke-width="0.9"
+              stroke-linejoin="round"
+            />
+            <rect x="-1.5" y="-56" width="9" height="114" rx="2.5" fill="url(#welcomeMedallionGold)" stroke="#FEF9C3" stroke-width="0.9" />
+          </g>
         </svg>
       </button>
     </div>
@@ -304,61 +321,68 @@
             type="button"
             title="Return to Welcome Cover Page"
             aria-label="Return to Welcome Cover Page"
-            class="w-12 h-12 rounded-full overflow-hidden border border-amber-400/70 shadow-lg shadow-amber-500/25 ring-1 ring-amber-300/30 bg-[#0b0e14] flex items-center justify-center shrink-0 signet-crest-glow cursor-pointer hover:scale-105 active:scale-95 transition-transform focus:outline-none"
+            class="w-12 h-12 rounded-full overflow-hidden bg-transparent flex items-center justify-center shrink-0 signet-crest-glow cursor-pointer hover:scale-105 active:scale-95 transition-transform focus:outline-none"
           >
-            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Signet Ring Gold & BTC Trading Logo">
+            <img
+              id="headerCrestPhoto"
+              src="./crest.jpg?v=2"
+              alt="The Signet Ring Crest"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              class="w-full h-full object-contain object-center"
+            />
+            <svg viewBox="0 0 240 240" style="display:none;" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxury Fluted Baroque Dollar-B Medallion Crest">
               <defs>
-                <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FFF3B0" />
-                  <stop offset="30%" stop-color="#FBBF24" />
-                  <stop offset="65%" stop-color="#D4AF37" />
-                  <stop offset="100%" stop-color="#8C6214" />
+                <linearGradient id="headerMedallionGold" x1="12%" y1="10%" x2="88%" y2="90%">
+                  <stop offset="0%" stop-color="#FFFBEB" />
+                  <stop offset="22%" stop-color="#FDE68A" />
+                  <stop offset="50%" stop-color="#EAB308" />
+                  <stop offset="78%" stop-color="#B48118" />
+                  <stop offset="100%" stop-color="#F59E0B" />
                 </linearGradient>
-                <linearGradient id="crestGoldDark" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#5C3D08" />
-                  <stop offset="50%" stop-color="#B8860B" />
-                  <stop offset="100%" stop-color="#FDE68A" />
+                <linearGradient id="headerMedallionGoldBevel" x1="88%" y1="90%" x2="12%" y2="10%">
+                  <stop offset="0%" stop-color="#FEF3C7" />
+                  <stop offset="40%" stop-color="#CA8A04" />
+                  <stop offset="80%" stop-color="#714806" />
+                  <stop offset="100%" stop-color="#FDE047" />
                 </linearGradient>
-                <radialGradient id="bezelSurface" cx="38%" cy="32%" r="68%">
-                  <stop offset="0%" stop-color="#FDE68A" />
-                  <stop offset="45%" stop-color="#D4AF37" />
-                  <stop offset="85%" stop-color="#9A7218" />
-                  <stop offset="100%" stop-color="#6B4C0B" />
+                <radialGradient id="headerMatteCore" cx="42%" cy="36%" r="68%">
+                  <stop offset="0%" stop-color="#1f242d" />
+                  <stop offset="65%" stop-color="#11141a" />
+                  <stop offset="100%" stop-color="#07090d" />
                 </radialGradient>
-                <path id="topArcText" d="M 28,105 A 72,72 0 1,1 172,105" />
-                <path id="bottomArcText" d="M 30,115 A 72,72 0 0,0 170,115" />
               </defs>
 
-              <circle cx="100" cy="100" r="98" fill="#0d1118" />
-              <circle cx="100" cy="100" r="91" fill="none" stroke="url(#crestGold)" stroke-width="1.6" opacity="0.85" />
-              <circle cx="100" cy="100" r="64" fill="none" stroke="url(#crestGold)" stroke-width="2.2" />
+              <circle cx="120" cy="120" r="118" fill="url(#headerMatteCore)" />
+              <circle cx="120" cy="120" r="113" fill="none" stroke="url(#headerMedallionGold)" stroke-width="2.8" />
+              <circle cx="120" cy="120" r="106.5" fill="none" stroke="url(#headerMedallionGold)" stroke-width="8" stroke-dasharray="1.8 2.6" />
+              <circle cx="120" cy="120" r="100.5" fill="none" stroke="url(#headerMedallionGoldBevel)" stroke-width="2.2" />
 
-              <text fill="url(#crestGold)" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="bold" letter-spacing="3.2">
-                <textPath href="#topArcText" startOffset="50%" text-anchor="middle">THE SIGNET RING</textPath>
-              </text>
-              <text fill="url(#crestGold)" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="bold" letter-spacing="2.2">
-                <textPath href="#bottomArcText" startOffset="50%" text-anchor="middle">GOLD &amp; BTC TRADING</textPath>
-              </text>
-
-              <circle cx="24" cy="112" r="2.3" fill="url(#crestGold)" />
-              <circle cx="176" cy="112" r="2.3" fill="url(#crestGold)" />
-
-              <path d="M 65,78 C 52,92 50,118 62,130 C 74,142 112,138 134,118 C 146,107 148,89 135,78 L 128,86 C 136,94 134,106 124,114 C 107,128 77,131 69,122 C 62,115 63,97 73,86 Z" fill="url(#crestGoldDark)" stroke="url(#crestGold)" stroke-width="1.4" />
-              <path d="M 67,125 C 79,136 113,132 133,113 C 142,104 143,92 136,83" fill="none" stroke="#FFF3B0" stroke-width="1.3" opacity="0.7" />
-
-              <circle cx="101" cy="87" r="32" fill="url(#bezelSurface)" stroke="#FFF3B0" stroke-width="1.8" />
-              <circle cx="101" cy="87" r="28.5" fill="none" stroke="#5C3D08" stroke-width="1.2" opacity="0.75" />
-
-              <g transform="translate(101, 84) rotate(-8)">
-                <text x="0" y="10" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="33" fill="#2A1C04" opacity="0.9">₿</text>
+              <g fill="none" stroke="url(#headerMedallionGold)" stroke-linecap="round">
+                <g transform="translate(120,120)">
+                  <g transform="rotate(0)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
+                  <g transform="rotate(45)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
+                  <g transform="rotate(90)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
+                  <g transform="rotate(135)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
+                  <g transform="rotate(180)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
+                  <g transform="rotate(225)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
+                  <g transform="rotate(270)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
+                  <g transform="rotate(315)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
+                </g>
               </g>
 
-              <polygon points="94,106 105,103 110,106 99,110" fill="#FFF3B0" stroke="#422B05" stroke-width="0.9" />
-              <polygon points="94,106 99,110 99,113 94,109" fill="#8C6214" stroke="#422B05" stroke-width="0.9" />
-              <polygon points="99,110 110,106 110,109 99,113" fill="#B8860B" stroke="#422B05" stroke-width="0.9" />
+              <circle cx="120" cy="120" r="80" fill="none" stroke="url(#headerMedallionGoldBevel)" stroke-width="2" />
+              <circle cx="120" cy="120" r="76" fill="none" stroke="url(#headerMedallionGold)" stroke-width="1.6" />
 
-              <path d="M 82,147 Q 92,142 100,148 Q 108,142 118,147" fill="none" stroke="url(#crestGold)" stroke-width="1.6" stroke-linecap="round" />
-              <circle cx="100" cy="144" r="1.6" fill="url(#crestGold)" />
+              <g transform="translate(120,120) rotate(-10)">
+                <path
+                  d="M -24,-42 L 6,-42 C 23,-42 34,-33 34,-20 C 34,-10 28,-4 18,-1 C 31,2 38,10 38,21 C 38,36 25,44 7,44 L -24,44 L -24,33 L -15,33 L -15,-31 L -24,-31 Z M -2,-30 L -2,-6 L 8,-6 C 17,-6 21,-10 21,-18 C 21,-26 16,-30 7,-30 Z M -2,5 L -2,33 L 9,33 C 19,33 24,28 24,19 C 24,10 18,5 8,5 Z"
+                  fill="url(#headerMedallionGold)"
+                  stroke="#FEF9C3"
+                  stroke-width="0.9"
+                  stroke-linejoin="round"
+                />
+                <rect x="-1.5" y="-56" width="9" height="114" rx="2.5" fill="url(#headerMedallionGold)" stroke="#FEF9C3" stroke-width="0.9" />
+              </g>
             </svg>
           </button>
           <div>
