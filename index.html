@@ -110,24 +110,7 @@
 
     <!-- Clickable Circular Gold Signet Ring Crest Emblem Floating Over Lower Card -->
     <div class="relative z-10 shrink-0 pb-6 sm:pb-10 px-4 flex flex-col items-center gap-3 w-full max-w-md">
-      <!-- Vault Passcode Gate (Appears when Crest is Clicked; Auto-Reveals Email/Password Vault on 1434) -->
-      <form
-        id="welcomePasscodeForm"
-        class="hidden items-center gap-2 bg-[#0b0e14]/90 backdrop-blur-md border border-amber-400/50 rounded-2xl px-4 py-2.5 shadow-2xl shadow-black/80 transition-all"
-      >
-        <i data-lucide="lock" class="w-4 h-4 text-amber-400 shrink-0"></i>
-        <input
-          id="welcomePasscodeInput"
-          type="password"
-          inputmode="numeric"
-          maxlength="4"
-          placeholder="••••"
-          autocomplete="off"
-          class="w-32 sm:w-36 bg-[#151a23] border border-amber-400/30 rounded-lg px-3 py-1.5 text-center font-mono text-base tracking-[0.35em] text-amber-200 placeholder-slate-500 focus:outline-none focus:border-amber-400"
-        />
-      </form>
-
-      <!-- Multi-User Trader Vault Login Card (Appears automatically after 1434 is entered) -->
+      <!-- Multi-User Trader Vault Login Card (Appears when Crest is Clicked) -->
       <div
         id="welcomeVaultAuthCard"
         class="hidden w-full bg-[#0b0e14]/95 backdrop-blur-md border border-amber-400/50 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/90 space-y-3"
@@ -189,7 +172,7 @@
         id="enterJournalBtn"
         type="button"
         aria-label="Enter The Signet Ring Journal"
-        title="Click THE SIGNET RING Crest to Enter Passcode"
+        title="Click THE SIGNET RING Crest to Sign In"
         class="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-amber-400/75 shadow-2xl shadow-amber-500/35 ring-1 ring-amber-300/40 bg-[#0b0e14] flex items-center justify-center focus:outline-none transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer signet-crest-glow"
       >
         <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Signet Ring Gold & BTC Trading Logo">
@@ -464,6 +447,10 @@
           <button id="restoreSampleBtn" class="hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 transition">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
             <span>Load Sample Trades</span>
+          </button>
+          <button id="dashboardSignOutBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-bgElevated hover:bg-rose-500/20 text-slate-200 hover:text-rose-300 border border-borderSubtle hover:border-rose-500/30 transition cursor-pointer" title="Sign out and lock vault">
+            <i data-lucide="log-out" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>Sign Out</span>
           </button>
         </div>
       </div>
@@ -2744,8 +2731,6 @@
       function bindEvents() {
         const welcomeOverlay = document.getElementById('welcomeLandingPage');
         const enterJournalBtn = document.getElementById('enterJournalBtn');
-        const welcomePasscodeForm = document.getElementById('welcomePasscodeForm');
-        const welcomePasscodeInput = document.getElementById('welcomePasscodeInput');
         const welcomeVaultAuthCard = document.getElementById('welcomeVaultAuthCard');
         const welcomeEmailInput = document.getElementById('welcomeEmailInput');
         const welcomePasswordInput = document.getElementById('welcomePasswordInput');
@@ -2753,6 +2738,7 @@
         const welcomeCreateAccountBtn = document.getElementById('welcomeCreateAccountBtn');
         const welcomeContinueOfflineBtn = document.getElementById('welcomeContinueOfflineBtn');
         const brandLogoHomeBtn = document.getElementById('brandLogoHomeBtn');
+        const dashboardSignOutBtn = document.getElementById('dashboardSignOutBtn');
         const welcomeHeroImg = document.getElementById('welcomeHeroImg');
 
         if (welcomeHeroImg) {
@@ -2770,6 +2756,130 @@
               welcomeHeroImg.src = candidatePaths[pathIdx];
             } else {
               welcomeHeroImg.classList.add('hidden');
+            }
+          });
+        }
+
+        const enterDashboardFromWelcome = () => {
+          if (welcomeVaultAuthCard) {
+            welcomeVaultAuthCard.classList.add('hidden');
+          }
+          if (welcomeOverlay) {
+            welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+              welcomeOverlay.classList.add('hidden');
+            }, 500);
+          }
+        };
+
+        const showWelcomeCoverScreen = (promptLogin = false) => {
+          if (welcomeVaultAuthCard) {
+            if (promptLogin) {
+              welcomeVaultAuthCard.classList.remove('hidden');
+            } else {
+              welcomeVaultAuthCard.classList.add('hidden');
+            }
+          }
+          if (welcomeOverlay) {
+            welcomeOverlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+              welcomeOverlay.classList.remove('opacity-0', 'pointer-events-none');
+              if (promptLogin && welcomeEmailInput) {
+                welcomeEmailInput.focus();
+              }
+            });
+          }
+        };
+
+        if (enterJournalBtn && welcomeOverlay) {
+          enterJournalBtn.addEventListener('click', () => {
+            if (currentUser && currentUser.email) {
+              enterDashboardFromWelcome();
+              return;
+            }
+            if (welcomeVaultAuthCard) {
+              welcomeVaultAuthCard.classList.remove('hidden');
+              if (welcomeEmailInput) welcomeEmailInput.focus();
+            } else {
+              enterDashboardFromWelcome();
+            }
+          });
+        }
+
+        if (welcomeSignInBtn) {
+          welcomeSignInBtn.addEventListener('click', async () => {
+            if (!auth) {
+              showToast('Cloud authentication is not initialized.', 'error');
+              return;
+            }
+            const email = (welcomeEmailInput?.value || '').trim();
+            const pass = welcomePasswordInput?.value || '';
+            if (!email || !pass) {
+              showToast('Enter both your email and vault password.', 'error');
+              return;
+            }
+            try {
+              await signInWithEmailAndPassword(auth, email, pass);
+              if (welcomePasswordInput) welcomePasswordInput.value = '';
+              showToast(`Welcome back, ${email.split('@')[0].toUpperCase()}`, 'success');
+              enterDashboardFromWelcome();
+            } catch (err) {
+              showToast(`Sign in error: ${err.message}`, 'error');
+            }
+          });
+        }
+
+        if (welcomeCreateAccountBtn) {
+          welcomeCreateAccountBtn.addEventListener('click', async () => {
+            if (!auth) {
+              showToast('Cloud authentication is not initialized.', 'error');
+              return;
+            }
+            const email = (welcomeEmailInput?.value || '').trim();
+            const pass = welcomePasswordInput?.value || '';
+            if (!email || pass.length < 6) {
+              showToast('Enter a valid email and a password of at least 6 characters.', 'error');
+              return;
+            }
+            try {
+              const cred = await createUserWithEmailAndPassword(auth, email, pass);
+              if (state.trades.length > 0 && cred.user) {
+                localStorage.setItem(`signet_seeded_${cred.user.uid}`, 'true');
+                await batchSyncTradesToCloud(state.trades, false);
+              }
+              if (welcomePasswordInput) welcomePasswordInput.value = '';
+              showToast(`Vault account created for ${email.split('@')[0].toUpperCase()}!`, 'success');
+              enterDashboardFromWelcome();
+            } catch (err) {
+              showToast(`Account creation error: ${err.message}`, 'error');
+            }
+          });
+        }
+
+        if (welcomeContinueOfflineBtn) {
+          welcomeContinueOfflineBtn.addEventListener('click', () => {
+            showToast('Entered in local offline mode.', 'info');
+            enterDashboardFromWelcome();
+          });
+        }
+
+        if (brandLogoHomeBtn && welcomeOverlay) {
+          brandLogoHomeBtn.addEventListener('click', () => {
+            showWelcomeCoverScreen(false);
+          });
+        }
+
+        if (dashboardSignOutBtn) {
+          dashboardSignOutBtn.addEventListener('click', async () => {
+            try {
+              if (auth && currentUser) {
+                await signOut(auth);
+              }
+              if (welcomePasswordInput) welcomePasswordInput.value = '';
+              showToast('Signed out of vault. Email & password required to re-enter.', 'info');
+              showWelcomeCoverScreen(true);
+            } catch (err) {
+              showToast(`Sign out error: ${err.message}`, 'error');
             }
           });
         }
@@ -3233,7 +3343,9 @@
           if (!auth) return;
           try {
             await signOut(auth);
+            if (welcomePasswordInput) welcomePasswordInput.value = '';
             showToast('Signed out of cloud vault.', 'info');
+            showWelcomeCoverScreen(true);
           } catch (err) {
             showToast(`Sign out error: ${err.message}`, 'error');
           }
