@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE SIGNET RING — Institutional Trading Journal & Analytics</title>
 
-  <!-- Fonts: Inter, JetBrains Mono & Cinzel (Luxury Engraved Serif for Brand) -->
+  <!-- Fonts: Inter, JetBrains Mono, Cinzel & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -258,13 +258,13 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="relative z-10 flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="relative z-10 flex-1 max-w-[1720px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
 
     <!-- ==================== TAB 1: DASHBOARD & ANALYTICS ==================== -->
-    <section id="tab-dashboard" class="tab-panel space-y-6">
+    <section id="tab-dashboard" class="tab-panel space-y-4">
 
       <!-- Filter & Account Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-4 bg-bgCard border border-borderSubtle rounded-xl px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-bgCard border border-borderSubtle rounded-xl px-4 py-2.5">
         <div class="flex flex-wrap items-center gap-3">
           <div class="flex items-center gap-2 text-xs text-slate-400">
             <i data-lucide="filter" class="w-3.5 h-3.5 text-blue-400"></i>
@@ -288,6 +288,11 @@
             <label for="startingCapitalInput" class="text-xs text-slate-400">Account Base ($):</label>
             <input id="startingCapitalInput" type="number" step="1000" value="50000" class="w-28 bg-bgElevated border border-borderSubtle text-xs font-mono text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500" />
           </div>
+          <!-- Cloud Sync Status Pill -->
+          <div id="cloudStatusPill" class="flex items-center gap-2 pl-2 border-l border-borderSubtle text-xs">
+            <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="cloudStatusText" class="font-mono text-slate-300">Connecting Cloud Sync...</span>
+          </div>
         </div>
 
         <div class="flex items-center gap-2">
@@ -303,17 +308,17 @@
       </div>
 
       <!-- KPI Cards Grid (5 Institutional Metrics) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <!-- Net P&L -->
-        <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col justify-between hover:border-slate-700 transition">
+        <div class="bg-bgCard border border-borderSubtle rounded-xl p-3.5 flex flex-col justify-between hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Net Realized P&L</span>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Net Realized P&L</span>
             <span class="p-1.5 rounded-lg bg-emerald-500/10 text-profit">
               <i data-lucide="wallet" class="w-4 h-4"></i>
             </span>
           </div>
-          <div class="mt-3">
-            <div id="kpiNetPnl" class="text-2xl font-bold font-mono tabular-nums text-white">$0.00</div>
+          <div class="mt-2">
+            <div id="kpiNetPnl" class="text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">$0.00</div>
             <div class="flex items-center gap-2 mt-1">
               <span id="kpiNetPnlPct" class="text-xs font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-profit">+0.00%</span>
               <span id="kpiTotalTrades" class="text-xs text-slate-400">0 trades</span>
@@ -322,15 +327,15 @@
         </div>
 
         <!-- Win Rate -->
-        <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col justify-between hover:border-slate-700 transition">
+        <div class="bg-bgCard border border-borderSubtle rounded-xl p-3.5 flex flex-col justify-between hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Win Rate</span>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Win Rate</span>
             <span class="p-1.5 rounded-lg bg-blue-500/10 text-blue-400">
               <i data-lucide="target" class="w-4 h-4"></i>
             </span>
           </div>
-          <div class="mt-3">
-            <div id="kpiWinRate" class="text-2xl font-bold font-mono tabular-nums text-white">0.0%</div>
+          <div class="mt-2">
+            <div id="kpiWinRate" class="text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">0.0%</div>
             <div class="flex items-center gap-2 mt-1 text-xs font-mono">
               <span id="kpiWinLossCount" class="text-slate-400">0W / 0L / 0BE</span>
             </div>
@@ -338,117 +343,110 @@
         </div>
 
         <!-- Profit Factor -->
-        <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col justify-between hover:border-slate-700 transition">
+        <div class="bg-bgCard border border-borderSubtle rounded-xl p-3.5 flex flex-col justify-between hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Profit Factor</span>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Profit Factor</span>
             <span class="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400">
               <i data-lucide="scale" class="w-4 h-4"></i>
             </span>
           </div>
-          <div class="mt-3">
-            <div id="kpiProfitFactor" class="text-2xl font-bold font-mono tabular-nums text-white">0.00</div>
+          <div class="mt-2">
+            <div id="kpiProfitFactor" class="text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">0.00</div>
             <div id="kpiGrossBreakdown" class="text-xs font-mono text-slate-400 mt-1 truncate">Gross +$0 / -$0</div>
           </div>
         </div>
 
         <!-- Average R-Multiple & Avg Win/Loss -->
-        <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col justify-between hover:border-slate-700 transition">
+        <div class="bg-bgCard border border-borderSubtle rounded-xl p-3.5 flex flex-col justify-between hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Expectancy / Avg R</span>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Expectancy / Avg R</span>
             <span class="p-1.5 rounded-lg bg-amber-500/10 text-warn">
               <i data-lucide="trending-up" class="w-4 h-4"></i>
             </span>
           </div>
-          <div class="mt-3">
-            <div id="kpiAvgR" class="text-2xl font-bold font-mono tabular-nums text-white">0.00R</div>
+          <div class="mt-2">
+            <div id="kpiAvgR" class="text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">0.00R</div>
             <div id="kpiAvgWinLoss" class="text-xs font-mono text-slate-400 mt-1 truncate">Avg W: $0 | L: $0</div>
           </div>
         </div>
 
         <!-- Max Drawdown -->
-        <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col justify-between hover:border-slate-700 transition">
+        <div class="bg-bgCard border border-borderSubtle rounded-xl p-3.5 flex flex-col justify-between hover:border-slate-700 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Max Drawdown</span>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Max Drawdown</span>
             <span class="p-1.5 rounded-lg bg-rose-500/10 text-loss">
               <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
             </span>
           </div>
-          <div class="mt-3">
-            <div id="kpiMaxDD" class="text-2xl font-bold font-mono tabular-nums text-loss">-$0.00</div>
+          <div class="mt-2">
+            <div id="kpiMaxDD" class="text-xl sm:text-2xl font-bold font-mono tabular-nums text-loss">-$0.00</div>
             <div id="kpiMaxDDPct" class="text-xs font-mono text-slate-400 mt-1">0.00% peak-to-trough</div>
           </div>
         </div>
       </div>
 
-      <!-- Charts Row: Equity Curve & Daily P&L -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Cumulative Equity Curve -->
-        <div class="lg:col-span-8 bg-bgCard border border-borderSubtle rounded-xl p-5 flex flex-col">
-      <!-- Charts Row: P&L Curve & Daily P&L -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Unified Analytics & Calendar Row (Fits cleanly above the fold on full screen) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <!-- Net P&L Progression Chart -->
-        <div class="lg:col-span-8 bg-bgCard border border-borderSubtle rounded-xl p-5 flex flex-col">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="lg:col-span-5 bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <h2 class="text-base font-semibold text-white">P&L</h2>
-              <p class="text-xs text-slate-400">Net realized profit &amp; loss progression after fees &amp; commissions</p>
+              <h2 class="text-sm font-semibold text-white">P&L</h2>
+              <p class="text-[11px] text-slate-400">Net realized profit &amp; loss progression after fees &amp; commissions</p>
             </div>
           </div>
-          <div class="relative flex-1 min-h-[290px] w-full">
+          <div class="relative flex-1 min-h-[240px] max-h-[310px] w-full">
             <canvas id="equityChart"></canvas>
           </div>
         </div>
 
         <!-- Daily Net P&L Bar Chart -->
-        <div class="lg:col-span-4 bg-bgCard border border-borderSubtle rounded-xl p-5 flex flex-col">
-          <div class="mb-4">
-            <h2 class="text-base font-semibold text-white">Daily Net P&L Distribution</h2>
-            <p class="text-xs text-slate-400">Session-by-session realized performance</p>
+        <div class="lg:col-span-3 bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col">
+          <div class="mb-3">
+            <h2 class="text-sm font-semibold text-white">Daily Net P&L Distribution</h2>
+            <p class="text-[11px] text-slate-400">Session-by-session performance</p>
           </div>
-          <div class="relative flex-1 min-h-[290px] w-full">
+          <div class="relative flex-1 min-h-[240px] max-h-[310px] w-full">
             <canvas id="dailyPnlChart"></canvas>
           </div>
         </div>
-      </div>
 
-      <!-- Bottom Row: Monthly P&L Calendar Heatmap -->
-      <div class="grid grid-cols-1 gap-6">
         <!-- Monthly P&L Calendar Heatmap -->
-        <div class="bg-bgCard border border-borderSubtle rounded-xl p-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="lg:col-span-4 bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <div>
-              <h2 class="text-base font-semibold text-white">Monthly P&L Calendar Heatmap</h2>
-              <p class="text-xs text-slate-400">Click any active trading day to inspect those executions in the Trade Log</p>
+              <h2 class="text-sm font-semibold text-white">Monthly P&L Calendar</h2>
+              <p class="text-[11px] text-slate-400">Click any active day to inspect executions</p>
             </div>
-            <div class="flex items-center gap-2">
-              <button id="calPrevMonth" class="p-1.5 rounded-lg bg-bgElevated hover:bg-slate-700 border border-borderSubtle text-slate-300 transition" title="Previous Month">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <div class="flex items-center gap-1.5">
+              <button id="calPrevMonth" class="p-1 rounded-lg bg-bgElevated hover:bg-slate-700 border border-borderSubtle text-slate-300 transition" title="Previous Month">
+                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
               </button>
-              <span id="calMonthLabel" class="font-mono text-sm font-semibold text-white min-w-[130px] text-center">November 2026</span>
-              <button id="calNextMonth" class="p-1.5 rounded-lg bg-bgElevated hover:bg-slate-700 border border-borderSubtle text-slate-300 transition" title="Next Month">
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              <span id="calMonthLabel" class="font-mono text-xs font-semibold text-white min-w-[105px] text-center">November 2026</span>
+              <button id="calNextMonth" class="p-1 rounded-lg bg-bgElevated hover:bg-slate-700 border border-borderSubtle text-slate-300 transition" title="Next Month">
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
               </button>
             </div>
           </div>
 
           <!-- Month Summary Strip -->
-          <div class="grid grid-cols-3 gap-3 mb-4 bg-bgBase/70 border border-borderSubtle rounded-lg p-3">
+          <div class="grid grid-cols-3 gap-2 mb-2.5 bg-bgBase/70 border border-borderSubtle rounded-lg px-2.5 py-2">
             <div>
-              <span class="text-[11px] text-slate-400 block">Monthly Net P&L</span>
-              <span id="calMonthPnl" class="font-mono text-sm font-bold text-white">$0.00</span>
+              <span class="text-[10px] text-slate-400 block">Monthly Net</span>
+              <span id="calMonthPnl" class="font-mono text-xs font-bold text-white">$0.00</span>
             </div>
             <div>
-              <span class="text-[11px] text-slate-400 block">Green / Red Days</span>
-              <span id="calGreenRedDays" class="font-mono text-sm font-semibold text-slate-200">0G / 0R</span>
+              <span class="text-[10px] text-slate-400 block">Green / Red</span>
+              <span id="calGreenRedDays" class="font-mono text-xs font-semibold text-slate-200">0G / 0R</span>
             </div>
             <div>
-              <span class="text-[11px] text-slate-400 block">Active Sessions</span>
-              <span id="calActiveDays" class="font-mono text-sm font-semibold text-slate-200">0 days</span>
+              <span class="text-[10px] text-slate-400 block">Sessions</span>
+              <span id="calActiveDays" class="font-mono text-xs font-semibold text-slate-200">0 days</span>
             </div>
           </div>
 
           <!-- Calendar Weekday Headers -->
-          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-mono uppercase text-slate-400 mb-1.5">
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-mono uppercase text-slate-400 mb-1">
             <div>Sun</div>
             <div>Mon</div>
             <div>Tue</div>
@@ -459,7 +457,7 @@
           </div>
 
           <!-- Calendar Grid -->
-          <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1 flex-1"></div>
         </div>
       </div>
 
@@ -667,10 +665,71 @@
       <!-- Storage Status Banner -->
       <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
         <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-profit animate-pulse"></span>
-          <span>Local Browser Persistence Active (<code class="text-slate-300">localStorage</code>) — All edits save automatically.</span>
+          <span id="dataTabSyncDot" class="w-2 h-2 rounded-full bg-profit animate-pulse"></span>
+          <span id="dataTabSyncLabel">Real-Time Cloud Sync Active — All trades &amp; screenshots sync across your devices automatically.</span>
         </div>
-        <div id="storageStatsLabel" class="font-mono text-slate-300">0 records stored</div>
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-[11px] text-slate-500">Sync ID: <code id="syncUserIdDisplay" class="text-amber-300">authenticating...</code></span>
+          <span class="text-slate-600">|</span>
+          <div id="storageStatsLabel" class="font-mono text-slate-300">0 records synced</div>
+        </div>
+      </div>
+
+      <!-- Optional Custom Cloud Config Card (For External Hosting e.g. GitHub Pages) -->
+      <div class="bg-bgCard border border-borderSubtle rounded-xl p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="p-1.5 rounded-lg bg-amber-500/15 text-[#FBBF24]">
+                <i data-lucide="cloud" class="w-4 h-4"></i>
+              </span>
+              <h3 class="text-base font-semibold text-white">Cross-Device Cloud Sync &amp; Private Account</h3>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">
+              Your trades, Signet Seals, and chart screenshots automatically sync in real time. If you host this file on your own domain (such as GitHub Pages), paste your web app cloud config JSON below and sign in with your email &amp; password so both your phone and laptop share the exact same private vault.
+            </p>
+          </div>
+          <span id="authModeBadge" class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/15 text-profit border border-emerald-500/30">Cloud Ready</span>
+        </div>
+
+        <!-- Email / Password Sign-In for Cross-Device Vault -->
+        <div id="emailAuthBox" class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-borderSubtle">
+          <div class="md:col-span-4">
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Private Desk Email</label>
+            <input id="authEmailInput" type="email" placeholder="joel@thesignetring.com" class="w-full bg-bgElevated border border-borderSubtle rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div class="md:col-span-4">
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Vault Password (min 6 chars)</label>
+            <input id="authPasswordInput" type="password" placeholder="••••••••" class="w-full bg-bgElevated border border-borderSubtle rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div class="md:col-span-4 flex items-end gap-2">
+            <button id="emailSignInBtn" type="button" class="flex-1 px-3 py-2 rounded-lg bg-gradient-to-r from-[#FBBF24] to-[#D4AF37] hover:brightness-110 text-slate-950 text-xs font-bold transition">
+              Sign In
+            </button>
+            <button id="emailSignUpBtn" type="button" class="flex-1 px-3 py-2 rounded-lg bg-bgElevated hover:bg-slate-700 text-slate-200 border border-borderSubtle text-xs font-semibold transition">
+              Create Account
+            </button>
+            <button id="emailSignOutBtn" type="button" class="hidden px-3 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-semibold transition">
+              Sign Out
+            </button>
+          </div>
+        </div>
+
+        <!-- External Hosting Cloud Config -->
+        <details class="pt-2 border-t border-borderSubtle text-xs">
+          <summary class="cursor-pointer font-medium text-slate-300 hover:text-amber-300 transition select-none">
+            Hosting on GitHub Pages? Paste your personal Web App Cloud Config JSON here
+          </summary>
+          <div class="mt-3 space-y-2.5">
+            <textarea id="customCloudConfigInput" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full bg-bgElevated border border-borderSubtle rounded-lg p-3 font-mono text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+            <div class="flex items-center gap-2">
+              <button id="saveCustomCloudConfigBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition">
+                Connect &amp; Reload Cloud Sync
+              </button>
+              <span class="text-[11px] text-slate-500">Creates a free personal cloud backend at console.firebase.google.com</span>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -850,7 +909,7 @@
                 <i data-lucide="image-plus" class="w-5 h-5"></i>
               </div>
               <p class="text-xs font-medium text-slate-300">Click to attach chart screenshot or paste image</p>
-              <p class="text-[11px] text-slate-500">PNG, JPG, WEBP — automatically optimized for fast local storage</p>
+              <p class="text-[11px] text-slate-500">PNG, JPG, WEBP — automatically optimized for fast cloud sync</p>
             </div>
             <div id="screenshotPreviewWrap" class="hidden relative group">
               <img id="screenshotPreviewImg" src="" alt="Chart preview" class="max-h-48 mx-auto rounded-lg border border-borderSubtle object-contain shadow-lg" />
@@ -885,14 +944,43 @@
     </div>
   </div>
 
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
-  <script>
+  <!-- ==================== APPLICATION SCRIPT (CLOUD SYNC ENABLED) ==================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      writeBatch
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
     (function () {
       'use strict';
 
-      // -------------------- STORAGE KEYS & STATE --------------------
-      const STORAGE_KEY_TRADES = 'aethertrade_journal_trades_v1';
-      const STORAGE_KEY_CAPITAL = 'aethertrade_starting_capital_v1';
+      // -------------------- CLOUD & STATE CONFIGURATION --------------------
+      const CUSTOM_CONFIG_STORAGE_KEY = 'signet_ring_custom_firebase_config_v1';
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'the-signet-ring-journal';
+
+      let firebaseApp = null;
+      let auth = null;
+      let db = null;
+      let currentUser = null;
+      let tradesUnsubscribe = null;
+      let settingsUnsubscribe = null;
+      let isCloudConnected = false;
 
       let trades = [];
       let startingCapital = 50000;
@@ -936,6 +1024,7 @@
             strategy: 'Breakout',
             emotion: 'Disciplined',
             rating: 5,
+            signetSealed: true,
             notes: 'Clean opening range breakout above pre-market high with 2.4x relative volume. Scaled half at +2R and trailed remainder under 15m EMA.'
           },
           {
@@ -952,6 +1041,7 @@
             strategy: 'Liquidity Sweep',
             emotion: 'Disciplined',
             rating: 5,
+            signetSealed: true,
             notes: 'London session buy-side liquidity sweep followed by NY displacement lower. Held cleanly to 2.0R target.'
           },
           {
@@ -968,6 +1058,7 @@
             strategy: 'Momentum Scalp',
             emotion: 'FOMO',
             rating: 2,
+            signetSealed: false,
             notes: 'Chased extended green candle without waiting for pullback to VWAP. Stopped out on routine morning flush.'
           },
           {
@@ -984,6 +1075,7 @@
             strategy: 'VWAP Reclaim',
             emotion: 'Patient Entry',
             rating: 5,
+            signetSealed: true,
             notes: 'Waited 3 hours for 4H demand retest and spot CVD divergence. Textbook continuation higher.'
           },
           {
@@ -1000,6 +1092,7 @@
             strategy: 'Reversal',
             emotion: 'Disciplined',
             rating: 4,
+            signetSealed: false,
             notes: 'Failed auction at weekly value area high (2 contracts = $100/pt exposure). Clean rotation back to POC.'
           },
           {
@@ -1016,6 +1109,7 @@
             strategy: 'Pullback',
             emotion: 'Early Exit',
             rating: 3,
+            signetSealed: false,
             notes: 'Good entry on 20 EMA pullback, but closed entire position at +2.1R right before a further +$2 rally.'
           },
           {
@@ -1032,6 +1126,7 @@
             strategy: 'Reversal',
             emotion: 'Moved Stop',
             rating: 1,
+            signetSealed: false,
             notes: 'Widened stop loss expecting a double top rejection. Turned a standard -1R loss into -1.44R. Strict rule reminder.'
           },
           {
@@ -1048,6 +1143,7 @@
             strategy: 'Breakout',
             emotion: 'Disciplined',
             rating: 5,
+            signetSealed: true,
             notes: 'Multi-day consolidation breakout ahead of AI conference keynote. Held core size smoothly.'
           },
           {
@@ -1064,6 +1160,7 @@
             strategy: 'Pullback',
             emotion: 'Disciplined',
             rating: 4,
+            signetSealed: false,
             notes: 'Valid setup at H1 order block, stopped out cleanly at -1R on unexpected US macro print. Zero slippage.'
           },
           {
@@ -1080,6 +1177,7 @@
             strategy: 'VWAP Reclaim',
             emotion: 'Patient Entry',
             rating: 5,
+            signetSealed: true,
             notes: 'Gap down reclaimed VWAP within first 45 minutes with strong institutional block prints.'
           },
           {
@@ -1096,6 +1194,7 @@
             strategy: 'Breakout',
             emotion: 'Disciplined',
             rating: 5,
+            signetSealed: true,
             notes: 'ETH/BTC ratio strength confirmed breakout above 3100 resistance. Closed into weekend liquidity.'
           },
           {
@@ -1112,6 +1211,7 @@
             strategy: 'Pullback',
             emotion: 'Disciplined',
             rating: 4,
+            signetSealed: false,
             notes: 'Relative weakness vs semiconductor ETF (SMH). Shorted lower high into declining 50 SMA.'
           },
           {
@@ -1128,66 +1228,323 @@
             strategy: 'Breakout',
             emotion: 'Disciplined',
             rating: 5,
-            notes: '5x 150C weekly contracts (500 delta-adjusted shares). Entered on flag breakout, exited at +2.2R.'
-          },
-          {
-            id: 'trd-1014',
-            date: '2026-11-27T15:00',
-            symbol: 'BTC/USD',
-            assetClass: 'Crypto',
-            direction: 'Short',
-            entry: 95200,
-            exit: 95850,
-            qty: 0.4,
-            stop: 95850,
-            fees: 12.00,
-            strategy: 'Momentum Scalp',
-            emotion: 'Revenge Trade',
-            rating: 2,
-            notes: 'Tried fading strong holiday trend late in the afternoon. Stopped at -1R. Done for the week.'
+            signetSealed: true,
+            notes: '150C weekly calls bought on morning range break. Scaled out cleanly before theta decay.'
           }
         ];
       }
 
-      // -------------------- CORE FINANCIAL CALCULATIONS --------------------
-      function calculateTradeMetrics(trade) {
-        const entry = parseFloat(trade.entry) || 0;
-        const exit = parseFloat(trade.exit) || 0;
-        const qty = parseFloat(trade.qty) || 0;
-        const fees = parseFloat(trade.fees) || 0;
-        const stop = trade.stop !== null && trade.stop !== '' && !isNaN(parseFloat(trade.stop))
-          ? parseFloat(trade.stop)
-          : null;
+      // -------------------- CLOUD INITIALIZATION & REAL-TIME SYNC --------------------
+      function resolveFirebaseConfig() {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          try {
+            return JSON.parse(__firebase_config);
+          } catch (e) {
+            console.warn('Could not parse injected __firebase_config:', e);
+          }
+        }
+        try {
+          const savedCustom = localStorage.getItem(CUSTOM_CONFIG_STORAGE_KEY);
+          if (savedCustom) {
+            const parsed = JSON.parse(savedCustom);
+            const textarea = document.getElementById('customCloudConfigInput');
+            if (textarea) textarea.value = savedCustom;
+            return parsed;
+          }
+        } catch (e) {
+          console.warn('Could not parse saved custom cloud config:', e);
+        }
+        return null;
+      }
 
-        const isLong = trade.direction === 'Long';
-        const priceDiff = isLong ? (exit - entry) : (entry - exit);
-        const grossPnl = priceDiff * qty;
-        const netPnl = grossPnl - fees;
+      function updateCloudStatusUI(state, label, uidText) {
+        const dot = document.getElementById('cloudStatusDot');
+        const text = document.getElementById('cloudStatusText');
+        const dataDot = document.getElementById('dataTabSyncDot');
+        const dataLabel = document.getElementById('dataTabSyncLabel');
+        const uidDisplay = document.getElementById('syncUserIdDisplay');
+        const authBadge = document.getElementById('authModeBadge');
 
-        const notional = entry * qty;
-        const returnPct = notional > 0 ? (netPnl / notional) * 100 : 0;
+        if (uidDisplay && uidText) uidDisplay.textContent = uidText;
 
-        let rMultiple = null;
-        if (stop !== null && stop > 0) {
-          const riskPerUnit = isLong ? (entry - stop) : (stop - entry);
-          if (riskPerUnit > 0) {
-            const totalRisk = riskPerUnit * qty;
-            rMultiple = netPnl / totalRisk;
+        if (state === 'synced') {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-profit';
+          if (text) text.textContent = label || 'Cloud Synced';
+          if (dataDot) dataDot.className = 'w-2 h-2 rounded-full bg-profit animate-pulse';
+          if (dataLabel) dataLabel.textContent = 'Real-Time Cloud Sync Active — All trades & screenshots sync across your devices automatically.';
+          if (authBadge) {
+            authBadge.textContent = currentUser && !currentUser.isAnonymous ? `Signed In: ${currentUser.email}` : 'Cloud Connected';
+            authBadge.className = 'text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/15 text-profit border border-emerald-500/30';
+          }
+        } else if (state === 'syncing') {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+          if (text) text.textContent = label || 'Syncing...';
+        } else {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          if (text) text.textContent = label || 'Session Mode (Configure Cloud in Import/Export)';
+          if (dataDot) dataDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          if (dataLabel) dataLabel.textContent = 'Session Mode — Paste your Web App Cloud Config below to enable cross-device sync on external domains.';
+          if (authBadge) {
+            authBadge.textContent = 'Config Needed for External Host';
+            authBadge.className = 'text-[11px] font-mono px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30';
           }
         }
 
-        return {
-          grossPnl,
-          netPnl,
-          returnPct,
-          rMultiple,
-          notional
-        };
+        const signOutBtn = document.getElementById('emailSignOutBtn');
+        if (signOutBtn) {
+          if (currentUser && !currentUser.isAnonymous) {
+            signOutBtn.classList.remove('hidden');
+          } else {
+            signOutBtn.classList.add('hidden');
+          }
+        }
       }
 
-      function computePortfolioStats(filteredTrades) {
-        const chrono = [...filteredTrades].sort((a, b) => new Date(a.date) - new Date(b.date));
+      async function initCloudSync() {
+        const config = resolveFirebaseConfig();
+        if (!config || !config.apiKey) {
+          trades = getSampleTrades();
+          updateCloudStatusUI('offline', 'External Host: Set Cloud Config', 'not-configured');
+          renderAll();
+          return;
+        }
 
+        try {
+          firebaseApp = initializeApp(config);
+          auth = getAuth(firebaseApp);
+          db = getFirestore(firebaseApp);
+
+          onAuthStateChanged(auth, (user) => {
+            if (user) {
+              currentUser = user;
+              isCloudConnected = true;
+              updateCloudStatusUI('synced', user.email ? `Synced (${user.email})` : 'Cloud Synced', user.uid);
+              attachFirestoreListeners(user.uid);
+            } else {
+              currentUser = null;
+              isCloudConnected = false;
+              detachFirestoreListeners();
+            }
+          });
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else if (!auth.currentUser) {
+            await signInAnonymously(auth);
+          }
+        } catch (err) {
+          console.error('Cloud initialization error:', err);
+          trades = getSampleTrades();
+          updateCloudStatusUI('error', 'Cloud Connection Error', 'offline');
+          renderAll();
+        }
+      }
+
+      function detachFirestoreListeners() {
+        if (tradesUnsubscribe) {
+          tradesUnsubscribe();
+          tradesUnsubscribe = null;
+        }
+        if (settingsUnsubscribe) {
+          settingsUnsubscribe();
+          settingsUnsubscribe = null;
+        }
+      }
+
+      function attachFirestoreListeners(uid) {
+        detachFirestoreListeners();
+        if (!db || !uid) return;
+
+        // 1. Listen to User Settings (Account Base & Initialization Flag)
+        const settingsDocRef = doc(db, 'artifacts', appId, 'users', uid, 'settings', 'preferences');
+        settingsUnsubscribe = onSnapshot(
+          settingsDocRef,
+          async (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              if (typeof data.startingCapital === 'number' && !isNaN(data.startingCapital)) {
+                startingCapital = data.startingCapital;
+                const capInput = document.getElementById('startingCapitalInput');
+                if (capInput && document.activeElement !== capInput) {
+                  capInput.value = startingCapital;
+                }
+                renderAll();
+              }
+            } else {
+              // First time user: seed sample trades once into their private cloud vault
+              const samples = getSampleTrades();
+              await setDoc(settingsDocRef, { startingCapital: 50000, seeded: true }, { merge: true });
+              await syncAllTradesBatchToCloud(samples);
+            }
+          },
+          (error) => {
+            console.error('Settings sync listener error:', error);
+          }
+        );
+
+        // 2. Listen to User Trades Collection in Real Time
+        const tradesColRef = collection(db, 'artifacts', appId, 'users', uid, 'trades');
+        tradesUnsubscribe = onSnapshot(
+          tradesColRef,
+          (snapshot) => {
+            const loaded = [];
+            snapshot.forEach((docSnap) => {
+              loaded.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            trades = loaded;
+            updateCloudStatusUI(
+              'synced',
+              currentUser?.email ? `Synced (${currentUser.email})` : 'Cloud Synced',
+              uid
+            );
+            renderAll();
+          },
+          (error) => {
+            console.error('Trades sync listener error:', error);
+            showToast('Cloud sync error — check permissions or network.', 'error');
+          }
+        );
+      }
+
+      // -------------------- CLOUD WRITE OPERATIONS --------------------
+      function updateGlobalBadges() {
+        document.getElementById('navTradeCount').textContent = trades.length;
+        const storageLabel = document.getElementById('storageStatsLabel');
+        if (storageLabel) {
+          storageLabel.textContent = `${trades.length} records synced`;
+        }
+        const clearBtn = document.getElementById('clearSampleBtn');
+        const restoreBtn = document.getElementById('restoreSampleBtn');
+        if (trades.length === 0) {
+          clearBtn.classList.add('hidden');
+          restoreBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.remove('hidden');
+          restoreBtn.classList.add('hidden');
+        }
+      }
+
+      async function saveStartingCapitalToCloud(val) {
+        if (!db || !currentUser) return;
+        try {
+          updateCloudStatusUI('syncing', 'Saving Base...');
+          const settingsDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'preferences');
+          await setDoc(settingsDocRef, { startingCapital: val }, { merge: true });
+          updateCloudStatusUI(
+            'synced',
+            currentUser?.email ? `Synced (${currentUser.email})` : 'Cloud Synced',
+            currentUser.uid
+          );
+        } catch (err) {
+          console.error('Failed to sync starting capital:', err);
+          showToast('Could not sync Account Base to cloud.', 'error');
+        }
+      }
+
+      async function syncSingleTradeToCloud(record) {
+        if (!db || !currentUser) return;
+        try {
+          updateCloudStatusUI('syncing', 'Syncing Trade...');
+          const tradeDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'trades', record.id);
+          await setDoc(tradeDocRef, record);
+          updateCloudStatusUI(
+            'synced',
+            currentUser?.email ? `Synced (${currentUser.email})` : 'Cloud Synced',
+            currentUser.uid
+          );
+        } catch (err) {
+          console.error('Failed to sync trade:', err);
+          showToast('Failed to sync trade (if chart image is huge, try a smaller screenshot).', 'error');
+        }
+      }
+
+      async function deleteSingleTradeFromCloud(id) {
+        if (!db || !currentUser) return;
+        try {
+          updateCloudStatusUI('syncing', 'Deleting...');
+          const tradeDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'trades', id);
+          await deleteDoc(tradeDocRef);
+          updateCloudStatusUI(
+            'synced',
+            currentUser?.email ? `Synced (${currentUser.email})` : 'Cloud Synced',
+            currentUser.uid
+          );
+        } catch (err) {
+          console.error('Failed to delete trade:', err);
+          showToast('Could not delete trade from cloud.', 'error');
+        }
+      }
+
+      async function syncAllTradesBatchToCloud(recordsList) {
+        if (!db || !currentUser || !Array.isArray(recordsList)) return;
+        try {
+          updateCloudStatusUI('syncing', 'Syncing Ledger...');
+          const batch = writeBatch(db);
+          recordsList.forEach((rec) => {
+            const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'trades', rec.id);
+            batch.set(ref, rec);
+          });
+          await batch.commit();
+          updateCloudStatusUI(
+            'synced',
+            currentUser?.email ? `Synced (${currentUser.email})` : 'Cloud Synced',
+            currentUser.uid
+          );
+        } catch (err) {
+          console.error('Batch sync failed:', err);
+          showToast('Batch sync encountered an error.', 'error');
+        }
+      }
+
+      async function clearAllTradesFromCloud(recordsToDelete) {
+        if (!db || !currentUser) return;
+        try {
+          updateCloudStatusUI('syncing', 'Clearing Vault...');
+          const batch = writeBatch(db);
+          recordsToDelete.forEach((rec) => {
+            const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'trades', rec.id);
+            batch.delete(ref);
+          });
+          await batch.commit();
+          updateCloudStatusUI(
+            'synced',
+            currentUser?.email ? `Synced (${currentUser.email})` : 'Cloud Synced',
+            currentUser.uid
+          );
+        } catch (err) {
+          console.error('Clear all trades failed:', err);
+          showToast('Could not clear trades from cloud.', 'error');
+        }
+      }
+
+      // -------------------- METRICS, FORMATTING & UI HELPERS --------------------
+      function calculateTradeMetrics(t) {
+        const entry = parseFloat(t.entry) || 0;
+        const exit = parseFloat(t.exit) || 0;
+        const qty = parseFloat(t.qty) || 0;
+        const fees = parseFloat(t.fees) || 0;
+        const stop = t.stop !== null && t.stop !== '' && !isNaN(parseFloat(t.stop)) ? parseFloat(t.stop) : null;
+        const isShort = t.direction === 'Short';
+
+        const priceDiff = isShort ? (entry - exit) : (exit - entry);
+        const grossPnl = priceDiff * qty;
+        const netPnl = grossPnl - fees;
+        const costBasis = entry * qty;
+        const returnPct = costBasis > 0 ? (netPnl / costBasis) * 100 : 0;
+
+        let rMultiple = null;
+        if (stop !== null && stop !== entry) {
+          const riskPerUnit = isShort ? (stop - entry) : (entry - stop);
+          if (riskPerUnit > 0) {
+            rMultiple = priceDiff / riskPerUnit;
+          }
+        }
+
+        return { grossPnl, netPnl, returnPct, rMultiple };
+      }
+
+      function computePortfolioStats(scopedTrades) {
+        const sorted = [...scopedTrades].sort((a, b) => new Date(a.date) - new Date(b.date));
         let netPnl = 0;
         let grossWins = 0;
         let grossLosses = 0;
@@ -1197,17 +1554,27 @@
         let rSum = 0;
         let rCount = 0;
 
+        const dailyMap = {};
+        const equityPoints = [{ label: 'Start', cumPnl: 0 }];
+
         let peakEquity = startingCapital;
         let currentEquity = startingCapital;
         let maxDrawdown = 0;
         let maxDrawdownPct = 0;
 
-        const equityPoints = [{ label: 'Start', equity: startingCapital, cumPnl: 0, date: '' }];
-        const dailyMap = {};
-
-        chrono.forEach((t) => {
+        sorted.forEach((t) => {
           const m = calculateTradeMetrics(t);
           netPnl += m.netPnl;
+          currentEquity += m.netPnl;
+
+          if (currentEquity > peakEquity) {
+            peakEquity = currentEquity;
+          }
+          const dd = peakEquity - currentEquity;
+          if (dd > maxDrawdown) {
+            maxDrawdown = dd;
+            maxDrawdownPct = peakEquity > 0 ? (dd / peakEquity) * 100 : 0;
+          }
 
           if (m.netPnl > 0.005) {
             winCount++;
@@ -1224,37 +1591,20 @@
             rCount++;
           }
 
-          currentEquity += m.netPnl;
-          if (currentEquity > peakEquity) {
-            peakEquity = currentEquity;
-          }
-          const dd = peakEquity - currentEquity;
-          if (dd > maxDrawdown) {
-            maxDrawdown = dd;
-            maxDrawdownPct = peakEquity > 0 ? (dd / peakEquity) * 100 : 0;
-          }
+          const dayKey = (t.date || '').slice(0, 10) || 'Unknown';
+          if (!dailyMap[dayKey]) dailyMap[dayKey] = { pnl: 0, count: 0 };
+          dailyMap[dayKey].pnl += m.netPnl;
+          dailyMap[dayKey].count++;
 
-          const dateKey = t.date.slice(0, 10);
           equityPoints.push({
-            label: `${t.symbol} (${dateKey.slice(5)})`,
-            equity: currentEquity,
-            cumPnl: netPnl,
-            date: dateKey
+            label: `${t.symbol} (${dayKey.slice(5)})`,
+            cumPnl: Number(netPnl.toFixed(2))
           });
-
-          if (!dailyMap[dateKey]) {
-            dailyMap[dateKey] = { pnl: 0, count: 0, wins: 0 };
-          }
-          dailyMap[dateKey].pnl += m.netPnl;
-          dailyMap[dateKey].count += 1;
-          if (m.netPnl > 0) dailyMap[dateKey].wins += 1;
         });
 
-        const totalTrades = chrono.length;
+        const totalTrades = sorted.length;
         const winRate = totalTrades > 0 ? (winCount / totalTrades) * 100 : 0;
-        const profitFactor = grossLosses > 0
-          ? grossWins / grossLosses
-          : (grossWins > 0 ? Infinity : 0);
+        const profitFactor = grossLosses > 0 ? grossWins / grossLosses : (grossWins > 0 ? Infinity : 0);
         const avgWin = winCount > 0 ? grossWins / winCount : 0;
         const avgLoss = lossCount > 0 ? grossLosses / lossCount : 0;
         const avgR = rCount > 0 ? rSum / rCount : null;
@@ -1276,74 +1626,64 @@
           avgR,
           maxDrawdown,
           maxDrawdownPct,
-          equityPoints,
-          dailyMap
+          dailyMap,
+          equityPoints
         };
       }
 
-      // -------------------- FORMATTING HELPERS --------------------
-      function formatCurrency(val, showPlus = false) {
+      function formatCurrency(val, showSign = false) {
         const num = Number(val) || 0;
         const absStr = Math.abs(num).toLocaleString('en-US', {
           minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
+          maximumFractionDigits: 2
         });
-        if (num < -0.004) return `-$${absStr}`;
-        if (num > 0.004 && showPlus) return `+$${absStr}`;
+        if (num < -0.005) return `-$${absStr}`;
+        if (showSign && num > 0.005) return `+$${absStr}`;
         return `$${absStr}`;
       }
 
       function formatCompactCurrency(val) {
         const num = Number(val) || 0;
-        const sign = num < 0 ? '-' : (num > 0 ? '+' : '');
         const abs = Math.abs(num);
-        if (abs >= 1000) {
-          return `${sign}$${(abs / 1000).toFixed(1)}k`;
-        }
+        const sign = num < -0.005 ? '-' : num > 0.005 ? '+' : '';
+        if (abs >= 1000) return `${sign}$${(abs / 1000).toFixed(1)}k`;
         return `${sign}$${abs.toFixed(0)}`;
       }
 
       function formatPrice(val) {
-        const num = Number(val) || 0;
-        if (num === 0) return '0.00';
-        if (num < 10) return num.toFixed(4);
+        const num = parseFloat(val);
+        if (isNaN(num)) return '0.00';
+        if (Math.abs(num) < 10) return num.toFixed(4);
         return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
       function escapeHtml(str) {
-        if (!str) return '';
-        return String(str)
+        return String(str ?? '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      // -------------------- TOAST & CUSTOM CONFIRM --------------------
       function showToast(message, type = 'info') {
         const container = document.getElementById('toastContainer');
-        const colors = {
-          success: 'border-emerald-500/40 bg-bgCard text-emerald-300',
-          error: 'border-rose-500/40 bg-bgCard text-rose-300',
-          info: 'border-blue-500/40 bg-bgCard text-blue-300',
-        };
-        const icons = {
-          success: 'check-circle-2',
-          error: 'alert-circle',
-          info: 'info',
-        };
+        if (!container) return;
         const toast = document.createElement('div');
-        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
-        toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
-        container.appendChild(toast);
-        lucide.createIcons({ nodes: [toast] });
+        const borderClass =
+          type === 'success'
+            ? 'border-emerald-500/40 bg-bgCard text-emerald-300'
+            : type === 'error'
+            ? 'border-rose-500/40 bg-bgCard text-rose-300'
+            : 'border-amber-400/40 bg-bgCard text-amber-200';
 
-        requestAnimationFrame(() => {
-          toast.classList.remove('translate-y-2', 'opacity-0');
-        });
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs font-medium transition-all duration-300 ${borderClass}`;
+        toast.textContent = message;
+        container.appendChild(toast);
 
         setTimeout(() => {
-          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
           setTimeout(() => toast.remove(), 300);
         }, 3200);
       }
@@ -1366,106 +1706,39 @@
         };
 
         cancelBtn.onclick = cleanup;
-        proceedBtn.onclick = () => {
+        proceedBtn.onclick = async () => {
           cleanup();
-          onConfirm();
+          if (typeof onConfirm === 'function') await onConfirm();
         };
       }
 
-      // -------------------- PERSISTENCE --------------------
-      function loadState() {
-        try {
-          const savedCap = localStorage.getItem(STORAGE_KEY_CAPITAL);
-          if (savedCap && !isNaN(parseFloat(savedCap))) {
-            startingCapital = parseFloat(savedCap);
-          }
-          document.getElementById('startingCapitalInput').value = startingCapital;
-
-          const rawTrades = localStorage.getItem(STORAGE_KEY_TRADES);
-          if (rawTrades !== null) {
-            trades = JSON.parse(rawTrades);
-          } else {
-            trades = getSampleTrades();
-            saveTrades();
-          }
-        } catch (err) {
-          console.error('Failed to load journal state:', err);
-          trades = getSampleTrades();
-        }
-      }
-
-      function saveTrades() {
-        try {
-          localStorage.setItem(STORAGE_KEY_TRADES, JSON.stringify(trades));
-          updateGlobalBadges();
-        } catch (err) {
-          showToast('Unable to save to browser storage.', 'error');
-        }
-      }
-
-      function updateGlobalBadges() {
-        document.getElementById('navTradeCount').textContent = trades.length;
-        document.getElementById('storageStatsLabel').textContent = `${trades.length} trade records stored locally`;
-
-        const clearBtn = document.getElementById('clearSampleBtn');
-        const restoreBtn = document.getElementById('restoreSampleBtn');
-        if (trades.length === 0) {
-          clearBtn.classList.add('hidden');
-          restoreBtn.classList.remove('hidden');
-        } else {
-          clearBtn.classList.remove('hidden');
-          restoreBtn.classList.add('hidden');
-        }
-      }
-
-      // -------------------- TAB NAVIGATION --------------------
-      function switchTab(tabName) {
-        activeTab = tabName;
-        document.querySelectorAll('.nav-tab').forEach((btn) => {
-          const isMatch = btn.dataset.tab === tabName;
-          const icon = btn.querySelector('svg');
-          btn.classList.toggle('bg-gradient-to-r', isMatch);
-          btn.classList.toggle('from-[#F59E0B]', isMatch);
-          btn.classList.toggle('to-[#D4AF37]', isMatch);
-          btn.classList.toggle('text-slate-950', isMatch);
-          btn.classList.toggle('font-semibold', isMatch);
-          btn.classList.toggle('shadow-sm', isMatch);
-          btn.classList.toggle('shadow-amber-500/20', isMatch);
-          btn.classList.toggle('text-slate-400', !isMatch);
-          btn.classList.toggle('font-medium', !isMatch);
-          if (icon) {
-            icon.classList.toggle('text-[#D4AF37]', !isMatch);
-            icon.classList.toggle('text-slate-950', isMatch);
-          }
-        });
-
-        document.querySelectorAll('.tab-panel').forEach((panel) => {
-          panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
-        });
-
-        renderAll();
-      }
-
-      // -------------------- DASHBOARD RENDERING --------------------
-      function getDashboardFilteredTrades() {
+      // -------------------- DASHBOARD SCOPING & RENDERING --------------------
+      function getDashboardScopedTrades() {
         const assetFilter = document.getElementById('dashAssetFilter').value;
         const timeFilter = document.getElementById('dashTimeFilter').value;
 
-        const now = new Date();
+        let latestTime = 0;
+        trades.forEach((t) => {
+          const ts = new Date(t.date).getTime();
+          if (!isNaN(ts) && ts > latestTime) latestTime = ts;
+        });
+        const refNow = latestTime > 0 ? new Date(latestTime) : new Date();
+
         return trades.filter((t) => {
           if (assetFilter !== 'ALL' && t.assetClass !== assetFilter) return false;
           if (timeFilter !== 'ALL') {
-            const tDate = new Date(t.date);
+            const d = new Date(t.date);
+            if (isNaN(d)) return false;
             if (timeFilter === '30D') {
-              const cutoff = new Date(now);
+              const cutoff = new Date(refNow);
               cutoff.setDate(cutoff.getDate() - 30);
-              if (tDate < cutoff) return false;
+              if (d < cutoff) return false;
             } else if (timeFilter === '90D') {
-              const cutoff = new Date(now);
+              const cutoff = new Date(refNow);
               cutoff.setDate(cutoff.getDate() - 90);
-              if (tDate < cutoff) return false;
+              if (d < cutoff) return false;
             } else if (timeFilter === 'YTD') {
-              if (tDate.getFullYear() !== now.getFullYear()) return false;
+              if (d.getFullYear() !== refNow.getFullYear()) return false;
             }
           }
           return true;
@@ -1473,88 +1746,94 @@
       }
 
       function renderDashboard() {
-        const filtered = getDashboardFilteredTrades();
-        const stats = computePortfolioStats(filtered);
+        const scopedTrades = getDashboardScopedTrades();
+        const stats = computePortfolioStats(scopedTrades);
 
-        // 1. KPI Cards
-        const netEl = document.getElementById('kpiNetPnl');
-        netEl.textContent = formatCurrency(stats.netPnl, true);
-        netEl.className = `text-2xl font-bold font-mono tabular-nums ${
-          stats.netPnl > 0 ? 'text-profit' : stats.netPnl < 0 ? 'text-loss' : 'text-white'
+        // KPI 1: Net P&L
+        const kpiNetPnl = document.getElementById('kpiNetPnl');
+        const kpiNetPnlPct = document.getElementById('kpiNetPnlPct');
+        kpiNetPnl.textContent = formatCurrency(stats.netPnl, true);
+        kpiNetPnl.className = `text-2xl font-bold font-mono tabular-nums ${
+          stats.netPnl > 0.005 ? 'text-profit' : stats.netPnl < -0.005 ? 'text-loss' : 'text-white'
         }`;
 
-        const pctEl = document.getElementById('kpiNetPnlPct');
-        const sign = stats.netPnlPct > 0 ? '+' : '';
-        pctEl.textContent = `${sign}${stats.netPnlPct.toFixed(2)}%`;
-        pctEl.className = `text-xs font-mono px-1.5 py-0.5 rounded ${
-          stats.netPnlPct >= 0 ? 'bg-emerald-500/15 text-profit' : 'bg-rose-500/15 text-loss'
+        const signPct = stats.netPnlPct > 0 ? '+' : '';
+        kpiNetPnlPct.textContent = `${signPct}${stats.netPnlPct.toFixed(2)}%`;
+        kpiNetPnlPct.className = `text-xs font-mono px-1.5 py-0.5 rounded ${
+          stats.netPnl >= 0 ? 'bg-emerald-500/15 text-profit' : 'bg-rose-500/15 text-loss'
         }`;
+        document.getElementById('kpiTotalTrades').textContent = `${stats.totalTrades} trade${stats.totalTrades === 1 ? '' : 's'}`;
 
-        document.getElementById('kpiTotalTrades').textContent = `${stats.totalTrades} trades`;
+        // KPI 2: Win Rate
         document.getElementById('kpiWinRate').textContent = `${stats.winRate.toFixed(1)}%`;
         document.getElementById('kpiWinLossCount').textContent = `${stats.winCount}W / ${stats.lossCount}L / ${stats.beCount}BE`;
 
-        const pfEl = document.getElementById('kpiProfitFactor');
-        pfEl.textContent = stats.profitFactor === Infinity ? '∞' : stats.profitFactor.toFixed(2);
-        pfEl.className = `text-2xl font-bold font-mono tabular-nums ${
-          stats.profitFactor >= 1.5 ? 'text-profit' : stats.profitFactor >= 1 ? 'text-white' : 'text-loss'
-        }`;
+        // KPI 3: Profit Factor
+        const pfText = stats.profitFactor === Infinity ? '∞' : stats.profitFactor.toFixed(2);
+        document.getElementById('kpiProfitFactor').textContent = pfText;
         document.getElementById('kpiGrossBreakdown').textContent = `Gross +$${stats.grossWins.toFixed(0)} / -$${stats.grossLosses.toFixed(0)}`;
 
-        const avgREl = document.getElementById('kpiAvgR');
+        // KPI 4: Avg R-Multiple
+        const kpiAvgR = document.getElementById('kpiAvgR');
         if (stats.avgR !== null) {
-          avgREl.textContent = `${stats.avgR >= 0 ? '+' : ''}${stats.avgR.toFixed(2)}R`;
-          avgREl.className = `text-2xl font-bold font-mono tabular-nums ${stats.avgR >= 0 ? 'text-profit' : 'text-loss'}`;
+          const rSign = stats.avgR > 0 ? '+' : '';
+          kpiAvgR.textContent = `${rSign}${stats.avgR.toFixed(2)}R`;
+          kpiAvgR.className = `text-2xl font-bold font-mono tabular-nums ${
+            stats.avgR > 0 ? 'text-profit' : stats.avgR < 0 ? 'text-loss' : 'text-white'
+          }`;
         } else {
-          avgREl.textContent = 'N/A';
-          avgREl.className = 'text-2xl font-bold font-mono tabular-nums text-slate-400';
+          kpiAvgR.textContent = 'N/A';
+          kpiAvgR.className = 'text-2xl font-bold font-mono tabular-nums text-slate-400';
         }
         document.getElementById('kpiAvgWinLoss').textContent = `Avg W: $${stats.avgWin.toFixed(0)} | L: $${stats.avgLoss.toFixed(0)}`;
 
+        // KPI 5: Max Drawdown
         document.getElementById('kpiMaxDD').textContent = `-${formatCurrency(stats.maxDrawdown)}`;
         document.getElementById('kpiMaxDDPct').textContent = `${stats.maxDrawdownPct.toFixed(2)}% peak-to-trough`;
 
-        // 2. Charts
-        renderEquityChart(stats.equityPoints);
-        renderDailyPnlChart(stats.dailyMap);
-
-        // 3. Calendar Heatmap
-        renderCalendarHeatmap(filtered);
+        renderCharts(stats);
+        renderCalendarHeatmap(stats.dailyMap);
       }
 
-      function renderEquityChart(equityPoints) {
-        const ctx = document.getElementById('equityChart').getContext('2d');
-        if (equityChartInstance) {
-          equityChartInstance.destroy();
-        }
+      // -------------------- CHARTS (CHART.JS) --------------------
+      function renderCharts(stats) {
+        const eqCanvas = document.getElementById('equityChart');
+        const dailyCanvas = document.getElementById('dailyPnlChart');
+        if (!eqCanvas || !dailyCanvas || typeof Chart === 'undefined') return;
 
-        const labels = equityPoints.map((p) => p.label);
-        const values = equityPoints.map((p) => p.cumPnl);
-        const endVal = values[values.length - 1] ?? 0;
-        const startVal = values[0] ?? 0;
-        const isPositive = endVal >= startVal;
+        // 1. Net P&L Progression Chart
+        const eqLabels = stats.equityPoints.map((p) => p.label);
+        const eqData = stats.equityPoints.map((p) => p.cumPnl);
+        const finalVal = eqData[eqData.length - 1] ?? 0;
+        const isPositive = finalVal >= 0;
+        const lineColor = isPositive ? '#10b981' : '#f43f5e';
 
-        const strokeColor = isPositive ? '#10b981' : '#f43f5e';
-        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        if (equityChartInstance) equityChartInstance.destroy();
+        const eqCtx = eqCanvas.getContext('2d');
+        const gradient = eqCtx.createLinearGradient(0, 0, 0, 300);
         gradient.addColorStop(0, isPositive ? 'rgba(16, 185, 129, 0.28)' : 'rgba(244, 63, 94, 0.28)');
         gradient.addColorStop(1, 'rgba(11, 14, 20, 0.0)');
 
-        equityChartInstance = new Chart(ctx, {
+        equityChartInstance = new Chart(eqCtx, {
           type: 'line',
           data: {
-            labels,
-            datasets: [{
-              label: 'P&L',
-              data: values,
-              borderColor: strokeColor,
-              backgroundColor: gradient,
-              borderWidth: 2.2,
-              fill: true,
-              tension: 0.25,
-              pointRadius: values.length > 25 ? 2 : 3.5,
-              pointHoverRadius: 5,
-              pointBackgroundColor: strokeColor,
-            }],
+            labels: eqLabels,
+            datasets: [
+              {
+                label: 'P&L ($)',
+                data: eqData,
+                borderColor: lineColor,
+                backgroundColor: gradient,
+                borderWidth: 2.5,
+                fill: true,
+                tension: 0.28,
+                pointRadius: eqData.length > 35 ? 2 : 4,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#151a23',
+                pointBorderColor: lineColor,
+                pointBorderWidth: 2,
+              },
+            ],
           },
           options: {
             responsive: true,
@@ -1564,57 +1843,53 @@
               legend: { display: false },
               tooltip: {
                 backgroundColor: '#151a23',
-                titleColor: '#94a3b8',
-                bodyColor: '#f8fafc',
+                titleColor: '#f8fafc',
+                bodyColor: '#cbd5e1',
                 borderColor: '#232a36',
                 borderWidth: 1,
                 padding: 10,
-                displayColors: false,
                 callbacks: {
-                  label: (context) => formatCurrency(context.parsed.y, true),
+                  label: (ctx) => ` P&L: ${formatCurrency(ctx.parsed.y, true)}`,
                 },
               },
             },
             scales: {
               x: {
                 grid: { color: 'rgba(35, 42, 54, 0.45)' },
-                ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 }, maxTicksLimit: 8 },
+                ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 }, maxTicksLimit: 10 },
               },
               y: {
                 grid: { color: 'rgba(35, 42, 54, 0.45)' },
                 ticks: {
                   color: '#64748b',
                   font: { family: 'JetBrains Mono', size: 10 },
-                  callback: (val) => formatCurrency(val, true),
+                  callback: (v) => formatCompactCurrency(v),
                 },
               },
             },
           },
         });
-      }
 
-      function renderDailyPnlChart(dailyMap) {
-        const ctx = document.getElementById('dailyPnlChart').getContext('2d');
-        if (dailyPnlChartInstance) {
-          dailyPnlChartInstance.destroy();
-        }
+        // 2. Daily Net P&L Bar Chart
+        const sortedDays = Object.keys(stats.dailyMap).sort();
+        const dayLabels = sortedDays.map((d) => d.slice(5)); // MM-DD
+        const dayValues = sortedDays.map((d) => Number(stats.dailyMap[d].pnl.toFixed(2)));
+        const barColors = dayValues.map((v) => (v >= 0 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(244, 63, 94, 0.85)'));
 
-        const sortedDays = Object.keys(dailyMap).sort();
-        const labels = sortedDays.map((d) => d.slice(5));
-        const values = sortedDays.map((d) => Number(dailyMap[d].pnl.toFixed(2)));
-        const barColors = values.map((v) => (v >= 0 ? '#10b981' : '#f43f5e'));
-
-        dailyPnlChartInstance = new Chart(ctx, {
+        if (dailyPnlChartInstance) dailyPnlChartInstance.destroy();
+        dailyPnlChartInstance = new Chart(dailyCanvas.getContext('2d'), {
           type: 'bar',
           data: {
-            labels,
-            datasets: [{
-              label: 'Daily P&L',
-              data: values,
-              backgroundColor: barColors,
-              borderRadius: 4,
-              maxBarThickness: 28,
-            }],
+            labels: dayLabels,
+            datasets: [
+              {
+                label: 'Daily Net P&L',
+                data: dayValues,
+                backgroundColor: barColors,
+                borderRadius: 5,
+                maxBarThickness: 28,
+              },
+            ],
           },
           options: {
             responsive: true,
@@ -1623,18 +1898,10 @@
               legend: { display: false },
               tooltip: {
                 backgroundColor: '#151a23',
-                titleColor: '#94a3b8',
-                bodyColor: '#f8fafc',
                 borderColor: '#232a36',
                 borderWidth: 1,
-                padding: 10,
-                displayColors: false,
                 callbacks: {
-                  label: (context) => {
-                    const dayKey = sortedDays[context.dataIndex];
-                    const info = dailyMap[dayKey];
-                    return `${formatCurrency(context.parsed.y, true)} (${info.count} trade${info.count > 1 ? 's' : ''})`;
-                  },
+                  label: (ctx) => ` Net P&L: ${formatCurrency(ctx.parsed.y, true)}`,
                 },
               },
             },
@@ -1648,7 +1915,7 @@
                 ticks: {
                   color: '#64748b',
                   font: { family: 'JetBrains Mono', size: 10 },
-                  callback: (val) => '$' + val,
+                  callback: (v) => formatCompactCurrency(v),
                 },
               },
             },
@@ -1656,46 +1923,13 @@
         });
       }
 
-      function renderCalendarHeatmap(scopedTrades) {
+      // -------------------- MONTHLY P&L CALENDAR HEATMAP --------------------
+      function renderCalendarHeatmap(dailyMap) {
         const monthNames = [
           'January', 'February', 'March', 'April', 'May', 'June',
           'July', 'August', 'September', 'October', 'November', 'December'
         ];
         document.getElementById('calMonthLabel').textContent = `${monthNames[calendarMonth]} ${calendarYear}`;
-
-        const dayStats = {};
-        let monthPnl = 0;
-        let greenDays = 0;
-        let redDays = 0;
-        let activeDays = 0;
-
-        scopedTrades.forEach((t) => {
-          const d = new Date(t.date);
-          if (d.getFullYear() === calendarYear && d.getMonth() === calendarMonth) {
-            const key = t.date.slice(0, 10);
-            const m = calculateTradeMetrics(t);
-            if (!dayStats[key]) {
-              dayStats[key] = { pnl: 0, count: 0 };
-            }
-            dayStats[key].pnl += m.netPnl;
-            dayStats[key].count += 1;
-            monthPnl += m.netPnl;
-          }
-        });
-
-        Object.values(dayStats).forEach((s) => {
-          activeDays++;
-          if (s.pnl > 0.005) greenDays++;
-          else if (s.pnl < -0.005) redDays++;
-        });
-
-        const monthPnlEl = document.getElementById('calMonthPnl');
-        monthPnlEl.textContent = formatCurrency(monthPnl, true);
-        monthPnlEl.className = `font-mono text-sm font-bold ${
-          monthPnl > 0 ? 'text-profit' : monthPnl < 0 ? 'text-loss' : 'text-white'
-        }`;
-        document.getElementById('calGreenRedDays').textContent = `${greenDays}G / ${redDays}R`;
-        document.getElementById('calActiveDays').textContent = `${activeDays} day${activeDays === 1 ? '' : 's'}`;
 
         const firstDayOfWeek = new Date(calendarYear, calendarMonth, 1).getDay();
         const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
@@ -1703,66 +1937,85 @@
         const grid = document.getElementById('calendarGrid');
         grid.innerHTML = '';
 
+        let monthPnl = 0;
+        let greenDays = 0;
+        let redDays = 0;
+        let activeSessions = 0;
+
         for (let i = 0; i < firstDayOfWeek; i++) {
-          const blank = document.createElement('div');
-          blank.className = 'h-16 sm:h-20 rounded-lg bg-bgBase/30 border border-transparent';
-          grid.appendChild(blank);
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'h-11 sm:h-12 rounded-lg bg-bgBase/30 border border-transparent';
+          grid.appendChild(emptyCell);
         }
 
         for (let day = 1; day <= daysInMonth; day++) {
           const mm = String(calendarMonth + 1).padStart(2, '0');
           const dd = String(day).padStart(2, '0');
-          const dateStr = `${calendarYear}-${mm}-${dd}`;
-          const info = dayStats[dateStr];
+          const dateKey = `${calendarYear}-${mm}-${dd}`;
+          const record = dailyMap[dateKey];
 
           const cell = document.createElement('button');
           cell.type = 'button';
 
-          if (!info) {
-            cell.className = 'h-16 sm:h-20 rounded-lg bg-bgBase/60 border border-borderSubtle/60 p-1.5 flex flex-col justify-between text-left cursor-default';
-            cell.innerHTML = `<span class="font-mono text-[11px] text-slate-500">${day}</span>`;
-          } else {
-            const isWin = info.pnl > 0.005;
-            const isLoss = info.pnl < -0.005;
-            const colorClasses = isWin
-              ? 'bg-emerald-500/15 border-emerald-500/40 hover:bg-emerald-500/25 text-emerald-300'
-              : isLoss
-              ? 'bg-rose-500/15 border-rose-500/40 hover:bg-rose-500/25 text-rose-300'
-              : 'bg-amber-500/15 border-amber-500/40 hover:bg-amber-500/25 text-amber-300';
+          if (record && record.count > 0) {
+            activeSessions++;
+            monthPnl += record.pnl;
+            const isWin = record.pnl > 0.005;
+            const isLoss = record.pnl < -0.005;
+            if (isWin) greenDays++;
+            if (isLoss) redDays++;
 
-            cell.className = `h-16 sm:h-20 rounded-lg border p-1.5 flex flex-col justify-between text-left transition cursor-pointer ${colorClasses}`;
-            cell.title = `Click to view ${info.count} trade(s) on ${dateStr}`;
+            const bgStyle = isWin
+              ? 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-500/40 text-profit'
+              : isLoss
+              ? 'bg-rose-500/15 hover:bg-rose-500/25 border-rose-500/40 text-loss'
+              : 'bg-slate-700/30 hover:bg-slate-700/50 border-slate-600 text-slate-300';
+
+            cell.className = `h-11 sm:h-12 rounded-lg border p-1 flex flex-col justify-between text-left transition cursor-pointer ${bgStyle}`;
             cell.innerHTML = `
-              <div class="flex items-center justify-between w-full">
-                <span class="font-mono text-[11px] font-semibold text-white">${day}</span>
-                <span class="font-mono text-[10px] px-1 rounded bg-black/30 text-slate-300">${info.count}t</span>
+              <div class="flex items-center justify-between w-full leading-none">
+                <span class="font-mono text-[10px] font-semibold text-slate-300">${day}</span>
+                <span class="text-[9px] font-mono px-1 rounded bg-black/30 text-slate-300">${record.count}t</span>
               </div>
-              <div class="font-mono text-[11px] sm:text-xs font-bold truncate w-full">
-                ${formatCompactCurrency(info.pnl)}
+              <div class="font-mono text-[10px] font-bold tabular-nums truncate w-full leading-none">
+                ${formatCompactCurrency(record.pnl)}
               </div>
             `;
             cell.addEventListener('click', () => {
-              logFilters.exactDate = dateStr;
+              logFilters.exactDate = dateKey;
               switchTab('log');
             });
+          } else {
+            cell.className = 'h-11 sm:h-12 rounded-lg bg-bgBase/60 border border-borderSubtle/60 p-1 flex flex-col justify-between text-left cursor-default opacity-60';
+            cell.innerHTML = `<span class="font-mono text-[10px] text-slate-500 leading-none">${day}</span>`;
           }
 
           grid.appendChild(cell);
         }
+
+        const monthPnlEl = document.getElementById('calMonthPnl');
+        monthPnlEl.textContent = formatCurrency(monthPnl, true);
+        monthPnlEl.className = `font-mono text-sm font-bold ${
+          monthPnl > 0.005 ? 'text-profit' : monthPnl < -0.005 ? 'text-loss' : 'text-white'
+        }`;
+        document.getElementById('calGreenRedDays').textContent = `${greenDays}G / ${redDays}R`;
+        document.getElementById('calActiveDays').textContent = `${activeSessions} day${activeSessions === 1 ? '' : 's'}`;
       }
 
-      // -------------------- TRADE LOG RENDERING --------------------
+      // -------------------- TRADE LOG TABLE --------------------
       function populateStrategyFilterOptions() {
         const select = document.getElementById('logStrategyFilter');
-        const current = select.value;
-        const strategies = [...new Set(trades.map((t) => (t.strategy || 'Untagged').trim()))].sort();
+        const currentVal = select.value;
+        const uniqueStrategies = [...new Set(trades.map((t) => t.strategy).filter(Boolean))].sort();
 
-        select.innerHTML = `<option value="ALL">All Strategies</option>` +
-          strategies.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-
-        if (strategies.includes(current)) {
-          select.value = current;
-        }
+        select.innerHTML = '<option value="ALL">All Strategies</option>';
+        uniqueStrategies.forEach((s) => {
+          const opt = document.createElement('option');
+          opt.value = s;
+          opt.textContent = s;
+          select.appendChild(opt);
+        });
+        if (uniqueStrategies.includes(currentVal)) select.value = currentVal;
       }
 
       function renderTradeLog() {
@@ -1779,48 +2032,43 @@
         }
 
         const q = logFilters.search.trim().toLowerCase();
+        const filtered = trades
+          .map((t) => ({ ...t, metrics: calculateTradeMetrics(t) }))
+          .filter((t) => {
+            if (logFilters.exactDate && !(t.date || '').startsWith(logFilters.exactDate)) return false;
+            if (logFilters.asset !== 'ALL' && t.assetClass !== logFilters.asset) return false;
+            if (logFilters.direction !== 'ALL' && t.direction !== logFilters.direction) return false;
+            if (logFilters.strategy !== 'ALL' && t.strategy !== logFilters.strategy) return false;
 
-        const filtered = trades.filter((t) => {
-          const m = calculateTradeMetrics(t);
-          if (logFilters.exactDate && !t.date.startsWith(logFilters.exactDate)) return false;
-          if (logFilters.asset !== 'ALL' && t.assetClass !== logFilters.asset) return false;
-          if (logFilters.direction !== 'ALL' && t.direction !== logFilters.direction) return false;
-          if (logFilters.strategy !== 'ALL' && (t.strategy || 'Untagged').trim() !== logFilters.strategy) return false;
+            if (logFilters.outcome === 'WIN' && t.metrics.netPnl <= 0.005) return false;
+            if (logFilters.outcome === 'LOSS' && t.metrics.netPnl >= -0.005) return false;
+            if (logFilters.outcome === 'BE' && Math.abs(t.metrics.netPnl) > 0.005) return false;
 
-          if (logFilters.outcome === 'WIN' && m.netPnl <= 0.005) return false;
-          if (logFilters.outcome === 'LOSS' && m.netPnl >= -0.005) return false;
-          if (logFilters.outcome === 'BE' && Math.abs(m.netPnl) > 0.005) return false;
-
-          if (q) {
-            const hay = `${t.symbol} ${t.assetClass} ${t.strategy} ${t.emotion} ${t.notes}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
+            if (q) {
+              const hay = `${t.symbol} ${t.assetClass} ${t.strategy} ${t.emotion} ${t.notes}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
 
         filtered.sort((a, b) => {
-          let valA, valB;
+          let cmp = 0;
           if (sortState.field === 'date') {
-            valA = new Date(a.date).getTime();
-            valB = new Date(b.date).getTime();
+            cmp = new Date(a.date) - new Date(b.date);
           } else if (sortState.field === 'symbol') {
-            valA = a.symbol.toLowerCase();
-            valB = b.symbol.toLowerCase();
+            cmp = a.symbol.localeCompare(b.symbol);
           } else if (sortState.field === 'netPnl') {
-            valA = calculateTradeMetrics(a).netPnl;
-            valB = calculateTradeMetrics(b).netPnl;
+            cmp = a.metrics.netPnl - b.metrics.netPnl;
           } else if (sortState.field === 'rMultiple') {
-            valA = calculateTradeMetrics(a).rMultiple ?? -999;
-            valB = calculateTradeMetrics(b).rMultiple ?? -999;
+            const rA = a.metrics.rMultiple ?? -9999;
+            const rB = b.metrics.rMultiple ?? -9999;
+            cmp = rA - rB;
           }
-          if (valA < valB) return sortState.dir === 'asc' ? -1 : 1;
-          if (valA > valB) return sortState.dir === 'asc' ? 1 : -1;
-          return 0;
+          return sortState.dir === 'asc' ? cmp : -cmp;
         });
 
-        const totalFilteredPnl = filtered.reduce((acc, t) => acc + calculateTradeMetrics(t).netPnl, 0);
-        document.getElementById('logSummaryStats').innerHTML =
-          `Showing <span class="text-white font-semibold">${filtered.length}</span> of ${trades.length} trades · Filtered Net P&L: <span class="${totalFilteredPnl >= 0 ? 'text-profit' : 'text-loss'} font-semibold">${formatCurrency(totalFilteredPnl, true)}</span>`;
+        const totalFilteredPnl = filtered.reduce((acc, t) => acc + t.metrics.netPnl, 0);
+        document.getElementById('logSummaryStats').textContent = `Showing ${filtered.length} of ${trades.length} trades • Filtered Net P&L: ${formatCurrency(totalFilteredPnl, true)}`;
 
         const tbody = document.getElementById('tradeTableBody');
         if (filtered.length === 0) {
@@ -1829,385 +2077,291 @@
               <td colspan="13" class="py-12 text-center text-slate-400">
                 <div class="flex flex-col items-center gap-2">
                   <i data-lucide="inbox" class="w-8 h-8 text-slate-600"></i>
-                  <p class="text-sm font-medium text-slate-300">No trades match your current filter criteria</p>
-                  <p class="text-xs text-slate-500">Try clearing filters or click "+ Log New Trade" to record an execution.</p>
+                  <p class="text-sm font-medium text-slate-300">No executions match the active filters</p>
+                  <p class="text-xs text-slate-500">Adjust filter parameters or log a new trade to populate your ledger.</p>
                 </div>
               </td>
             </tr>
           `;
-          lucide.createIcons({ nodes: [tbody] });
+          if (window.lucide) lucide.createIcons();
           return;
         }
 
-        tbody.innerHTML = filtered.map((t) => {
-          const m = calculateTradeMetrics(t);
-          const isWin = m.netPnl > 0.005;
-          const isLoss = m.netPnl < -0.005;
-          const pnlColor = isWin ? 'text-profit' : isLoss ? 'text-loss' : 'text-warn';
-          const formattedDate = t.date.replace('T', ' ');
+        tbody.innerHTML = filtered
+          .map((t) => {
+            const m = t.metrics;
+            const isWin = m.netPnl > 0.005;
+            const isLoss = m.netPnl < -0.005;
+            const pnlColor = isWin ? 'text-profit' : isLoss ? 'text-loss' : 'text-slate-300';
+            const sideBadge =
+              t.direction === 'Long'
+                ? 'bg-emerald-500/15 text-profit border-emerald-500/30'
+                : 'bg-rose-500/15 text-loss border-rose-500/30';
 
-          const rBadge = m.rMultiple !== null
-            ? `<span class="font-mono text-xs px-1.5 py-0.5 rounded ${m.rMultiple >= 0 ? 'bg-emerald-500/10 text-profit' : 'bg-rose-500/10 text-loss'}">${m.rMultiple >= 0 ? '+' : ''}${m.rMultiple.toFixed(2)}R</span>`
-            : `<span class="font-mono text-xs text-slate-500">—</span>`;
+            const rText =
+              m.rMultiple !== null
+                ? `<span class="font-mono font-semibold ${m.rMultiple >= 0 ? 'text-profit' : 'text-loss'}">${m.rMultiple >= 0 ? '+' : ''}${m.rMultiple.toFixed(2)}R</span>`
+                : '<span class="text-slate-500 font-mono text-xs">—</span>';
 
-          const starsHtml = Array.from({ length: 5 }, (_, idx) => {
-            const filled = idx < (t.rating || 0);
-            return `<span class="${filled ? 'text-amber-400' : 'text-slate-700'}">★</span>`;
-          }).join('');
+            const mistakeTags = ['FOMO', 'Moved Stop', 'Overleveraged', 'Revenge Trade'];
+            const isMistake = mistakeTags.includes(t.emotion);
+            const emoClass = isMistake
+              ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+              : 'bg-slate-800 text-slate-300 border-slate-700';
 
-          const isNegativeEmotion = ['FOMO', 'Moved Stop', 'Overleveraged', 'Revenge Trade'].includes(t.emotion);
-          const emotionBadgeClass = isNegativeEmotion
-            ? 'bg-rose-500/10 text-rose-300 border-rose-500/20'
-            : 'bg-blue-500/10 text-blue-300 border-blue-500/20';
+            const starsHtml = Array.from({ length: 5 }, (_, idx) => {
+              const filled = idx < (t.rating || 0);
+              return `<span class="${filled ? 'text-amber-400' : 'text-slate-700'}">★</span>`;
+            }).join('');
 
-          const isSealed = Boolean(t.sealed);
-          const signetSealHtml = `
-            <button type="button" data-seal-id="${escapeHtml(t.id)}" class="toggle-seal-btn inline-flex items-center justify-center w-8 h-8 rounded-full border transition ${
-              isSealed
-                ? 'bg-amber-500/15 border-amber-400/70 text-[#FBBF24] shadow-[0_0_10px_rgba(251,191,36,0.28)]'
-                : 'bg-bgBase/60 border-borderSubtle text-slate-600 hover:text-amber-300/80 hover:border-amber-400/40'
-            }" title="${isSealed ? 'Signet Sealed (A+ Setup Certified) — Click to unseal' : 'Stamp with Signet Ring Seal'}">
-              <svg viewBox="0 0 36 36" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8.5 16C6 19 6 24.5 9.5 27.5C13 30.5 22 30 26.5 26C29.5 23 29.5 18 27 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="18" cy="14" r="7" fill="${isSealed ? 'rgba(212,175,55,0.22)' : 'transparent'}" stroke="currentColor" stroke-width="2"/>
-                <text x="18" y="16.5" text-anchor="middle" font-family="Cinzel, serif" font-size="7.5" font-weight="bold" fill="currentColor">₿</text>
-              </svg>
-            </button>
-          `;
+            const formattedDate = (t.date || '').replace('T', ' ');
+            const isSealed = Boolean(t.signetSealed);
+            const sealButtonHtml = isSealed
+              ? `<button type="button" data-action="seal" data-id="${t.id}" title="Certified Signet Execution — Click to unseal" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-[#FBBF24]/25 to-[#D4AF37]/10 border border-[#FBBF24] text-[#FBBF24] shadow-[0_0_10px_rgba(251,191,36,0.35)] hover:scale-105 transition">
+                  <svg viewBox="0 0 36 36" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 15C6.5 18 6.5 23.5 9.5 26.5C12.5 29.5 21.5 29.5 25.5 25.5C28.5 22.5 28.5 17.5 26 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="17.5" cy="14" r="6.5" fill="#FBBF24" stroke="#FFF3B0" stroke-width="1.2"/>
+                    <text x="17.5" y="16.5" text-anchor="middle" font-family="Cinzel, serif" font-size="7.5" font-weight="900" fill="#151a23">₿</text>
+                  </svg>
+                </button>`
+              : `<button type="button" data-action="seal" data-id="${t.id}" title="Stamp with Signet Seal (A+ Execution)" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-borderSubtle text-slate-600 hover:text-amber-300 hover:border-amber-400/50 transition">
+                  <svg viewBox="0 0 36 36" class="w-4 h-4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 15C6.5 18 6.5 23.5 9.5 26.5C12.5 29.5 21.5 29.5 25.5 25.5C28.5 22.5 28.5 17.5 26 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="17.5" cy="14" r="6" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                </button>`;
 
-          const chartCellHtml = t.screenshot
-            ? `<button type="button" data-view-shot="${escapeHtml(t.id)}" class="view-shot-btn group/shot relative inline-flex items-center justify-center w-11 h-7 rounded-md overflow-hidden border border-amber-400/50 hover:border-amber-300 shadow-sm transition" title="View Chart Screenshot">
-                 <img src="${t.screenshot}" alt="${escapeHtml(t.symbol)} chart" class="w-full h-full object-cover" />
-                 <span class="absolute inset-0 bg-black/40 opacity-0 group-hover/shot:opacity-100 flex items-center justify-center transition">
-                   <i data-lucide="maximize-2" class="w-3 h-3 text-amber-300"></i>
-                 </span>
-               </button>`
-            : `<button type="button" data-attach-shot="${escapeHtml(t.id)}" class="attach-shot-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-mono text-slate-500 hover:text-amber-300 hover:bg-bgBase border border-transparent hover:border-borderSubtle transition" title="Attach Chart Screenshot">
-                 <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-               </button>`;
+            const chartCellHtml = t.screenshot
+              ? `<button type="button" data-action="view-chart" data-id="${t.id}" title="Inspect Chart Screenshot" class="group relative inline-flex items-center justify-center w-12 h-8 rounded-md overflow-hidden border border-amber-400/50 hover:border-amber-300 shadow-sm transition">
+                  <img src="${t.screenshot}" alt="${escapeHtml(t.symbol)} chart" class="w-full h-full object-cover group-hover:scale-110 transition-transform" />
+                </button>`
+              : `<button type="button" data-action="edit" data-id="${t.id}" title="Attach Chart Screenshot" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-dashed border-borderSubtle text-slate-500 hover:text-amber-300 hover:border-amber-400/50 transition">
+                  <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                </button>`;
 
-          return `
-            <tr data-id="${escapeHtml(t.id)}" class="trade-row hover:bg-bgElevated/70 transition cursor-pointer group ${isSealed ? 'bg-amber-500/[0.02]' : ''}">
-              <td class="py-3 px-4 font-mono text-xs text-slate-400 whitespace-nowrap">${escapeHtml(formattedDate)}</td>
-              <td class="py-3 px-3 whitespace-nowrap">
-                <div class="font-mono font-bold text-white text-xs sm:text-sm">${escapeHtml(t.symbol)}</div>
-                <div class="text-[10px] text-slate-500">${escapeHtml(t.assetClass)}</div>
-              </td>
-              <td class="py-3 px-3 whitespace-nowrap">
-                <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold ${
-                  t.direction === 'Long'
-                    ? 'bg-emerald-500/15 text-profit border border-emerald-500/25'
-                    : 'bg-rose-500/15 text-loss border border-rose-500/25'
-                }">${escapeHtml(t.direction.toUpperCase())}</span>
-              </td>
-              <td class="py-3 px-3 whitespace-nowrap">
-                <span class="px-2 py-0.5 rounded-md text-xs bg-bgBase border border-borderSubtle text-slate-300">${escapeHtml(t.strategy || 'Untagged')}</span>
-              </td>
-              <td class="py-3 px-3 text-right font-mono text-xs text-slate-300 whitespace-nowrap">
-                <div>${formatPrice(t.entry)}</div>
-                <div class="text-slate-400">${formatPrice(t.exit)}</div>
-              </td>
-              <td class="py-3 px-3 text-right font-mono text-xs text-slate-300 whitespace-nowrap">${Number(t.qty).toLocaleString()}</td>
-              <td class="py-3 px-3 text-right whitespace-nowrap">${rBadge}</td>
-              <td class="py-3 px-4 text-right font-mono whitespace-nowrap">
-                <div class="font-bold text-xs sm:text-sm ${pnlColor}">${formatCurrency(m.netPnl, true)}</div>
-                <div class="text-[10px] text-slate-500">${m.returnPct >= 0 ? '+' : ''}${m.returnPct.toFixed(2)}%</div>
-              </td>
-              <td class="py-3 px-3 whitespace-nowrap">
-                <span class="px-2 py-0.5 rounded text-[11px] border ${emotionBadgeClass}">${escapeHtml(t.emotion || 'Disciplined')}</span>
-              </td>
-              <td class="py-3 px-3 text-center text-xs tracking-tight whitespace-nowrap">${starsHtml}</td>
-              <td class="py-3 px-3 text-center whitespace-nowrap" onclick="event.stopPropagation()">${signetSealHtml}</td>
-              <td class="py-3 px-3 text-center whitespace-nowrap" onclick="event.stopPropagation()">${chartCellHtml}</td>
-              <td class="py-3 px-4 text-right whitespace-nowrap">
-                <div class="inline-flex items-center gap-1" onclick="event.stopPropagation()">
-                  <button data-edit-id="${escapeHtml(t.id)}" class="edit-trade-btn p-1.5 rounded-lg text-slate-400 hover:text-blue-400 hover:bg-bgBase transition" title="Edit Trade">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                  </button>
-                  <button data-del-id="${escapeHtml(t.id)}" class="del-trade-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-bgBase transition" title="Delete Trade">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          `;
-        }).join('');
+            return `
+              <tr class="hover:bg-bgElevated/40 transition group ${isSealed ? 'bg-amber-500/[0.025]' : ''}">
+                <td class="py-3 px-4 font-mono text-xs text-slate-400 whitespace-nowrap">${escapeHtml(formattedDate)}</td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <div class="font-mono font-bold text-white">${escapeHtml(t.symbol)}</div>
+                  <div class="text-[11px] text-slate-500">${escapeHtml(t.assetClass)}</div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded border ${sideBadge}">${escapeHtml(t.direction)}</span>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="text-xs px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">${escapeHtml(t.strategy || 'General')}</span>
+                </td>
+                <td class="py-3 px-3 text-right font-mono text-xs whitespace-nowrap">
+                  <div class="text-slate-200">${formatPrice(t.entry)}</div>
+                  <div class="text-slate-400">${formatPrice(t.exit)}</div>
+                </td>
+                <td class="py-3 px-3 text-right font-mono text-xs text-slate-300 whitespace-nowrap">${Number(t.qty).toLocaleString()}</td>
+                <td class="py-3 px-3 text-right whitespace-nowrap">${rText}</td>
+                <td class="py-3 px-4 text-right whitespace-nowrap">
+                  <div class="font-mono font-bold tabular-nums ${pnlColor}">${formatCurrency(m.netPnl, true)}</div>
+                  <div class="font-mono text-[11px] text-slate-400">${m.returnPct >= 0 ? '+' : ''}${m.returnPct.toFixed(2)}%</div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="text-[11px] px-2 py-0.5 rounded border ${emoClass}">${escapeHtml(t.emotion || 'Disciplined')}</span>
+                </td>
+                <td class="py-3 px-3 text-center text-xs tracking-tighter whitespace-nowrap">${starsHtml}</td>
+                <td class="py-3 px-3 text-center whitespace-nowrap">${sealButtonHtml}</td>
+                <td class="py-3 px-3 text-center whitespace-nowrap">${chartCellHtml}</td>
+                <td class="py-3 px-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" data-action="edit" data-id="${t.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 transition" title="Edit Trade">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" data-action="delete" data-id="${t.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Delete Trade">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
 
-        lucide.createIcons({ nodes: [tbody] });
-
-        tbody.querySelectorAll('.trade-row').forEach((row) => {
-          row.addEventListener('click', () => openTradeModal(row.dataset.id));
-        });
-        tbody.querySelectorAll('.toggle-seal-btn').forEach((btn) => {
-          btn.addEventListener('click', () => toggleSignetSeal(btn.dataset.sealId));
-        });
-        tbody.querySelectorAll('.view-shot-btn').forEach((btn) => {
-          btn.addEventListener('click', () => openScreenshotLightbox(btn.dataset.viewShot));
-        });
-        tbody.querySelectorAll('.attach-shot-btn').forEach((btn) => {
-          btn.addEventListener('click', () => openTradeModal(btn.dataset.attachShot));
-        });
-        tbody.querySelectorAll('.edit-trade-btn').forEach((btn) => {
-          btn.addEventListener('click', () => openTradeModal(btn.dataset.editId));
-        });
-        tbody.querySelectorAll('.del-trade-btn').forEach((btn) => {
-          btn.addEventListener('click', () => confirmDeleteTrade(btn.dataset.delId));
-        });
-      }
-
-      function toggleSignetSeal(tradeId) {
-        const idx = trades.findIndex((t) => t.id === tradeId);
-        if (idx === -1) return;
-        trades[idx].sealed = !trades[idx].sealed;
-        saveTrades();
-        renderAll();
-        showToast(
-          trades[idx].sealed
-            ? `Stamped ${trades[idx].symbol} with The Signet Ring Seal`
-            : `Removed Signet Seal from ${trades[idx].symbol}`,
-          trades[idx].sealed ? 'success' : 'info'
-        );
-      }
-
-      // -------------------- CSV & JSON PORTABILITY --------------------
-      function exportToCsv() {
-        if (trades.length === 0) {
-          showToast('No trades available to export.', 'error');
-          return;
-        }
-        const headers = [
-          'ID', 'Date', 'Symbol', 'AssetClass', 'Direction',
-          'EntryPrice', 'ExitPrice', 'Quantity', 'StopLoss', 'Fees',
-          'NetPnL', 'ReturnPct', 'RMultiple', 'Strategy', 'Emotion', 'Rating', 'SignetSealed', 'Notes'
-        ];
-
-        const rows = trades.map((t) => {
-          const m = calculateTradeMetrics(t);
-          const safeNotes = `"${(t.notes || '').replace(/"/g, '""')}"`;
-          return [
-            t.id,
-            t.date,
-            t.symbol,
-            t.assetClass,
-            t.direction,
-            t.entry,
-            t.exit,
-            t.qty,
-            t.stop ?? '',
-            t.fees ?? 0,
-            m.netPnl.toFixed(2),
-            m.returnPct.toFixed(2),
-            m.rMultiple !== null ? m.rMultiple.toFixed(2) : '',
-            `"${(t.strategy || '').replace(/"/g, '""')}"`,
-            `"${(t.emotion || '').replace(/"/g, '""')}"`,
-            t.rating || 0,
-            t.sealed ? 'Yes' : 'No',
-            safeNotes
-          ].join(',');
-        });
-
-        const csvContent = [headers.join(','), ...rows].join('\n');
-        downloadFile(csvContent, `the-signet-ring-ledger-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
-        showToast('Exported CSV ledger successfully', 'success');
-      }
-
-      function exportToJson() {
-        const payload = {
-          platform: 'THE SIGNET RING',
-          trader: 'Baggieo Joel James',
-          exportedAt: new Date().toISOString(),
-          startingCapital,
-          trades,
-        };
-        const jsonStr = JSON.stringify(payload, null, 2);
-        downloadFile(jsonStr, `the-signet-ring-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
-        showToast('Exported JSON backup successfully', 'success');
+        if (window.lucide) lucide.createIcons();
       }
 
       // -------------------- STRATEGY & PSYCHOLOGY TAB --------------------
       function renderPsychologyTab() {
-        const emotionList = document.getElementById('emotionAnalysisList');
-        const assetList = document.getElementById('assetBreakdownList');
-        const dirGrid = document.getElementById('directionBreakdownGrid');
-        const notesGrid = document.getElementById('notesFeedGrid');
-
-        if (trades.length === 0) {
-          emotionList.innerHTML = `<p class="text-xs text-slate-400">Log trades to unlock behavioral analytics.</p>`;
-          assetList.innerHTML = `<p class="text-xs text-slate-400">No asset class data yet.</p>`;
-          dirGrid.innerHTML = '';
-          notesGrid.innerHTML = `<p class="text-xs text-slate-400 col-span-full">No post-trade notes recorded yet.</p>`;
-          return;
-        }
-
-        // 1. Emotional State Breakdown
-        const emotionMap = {};
-        trades.forEach((t) => {
-          const key = t.emotion || 'Disciplined';
-          const m = calculateTradeMetrics(t);
-          if (!emotionMap[key]) emotionMap[key] = { count: 0, wins: 0, pnl: 0 };
-          emotionMap[key].count++;
-          if (m.netPnl > 0.005) emotionMap[key].wins++;
-          emotionMap[key].pnl += m.netPnl;
-        });
-
-        emotionList.innerHTML = Object.entries(emotionMap)
-          .sort((a, b) => b[1].pnl - a[1].pnl)
-          .map(([emotion, info]) => {
-            const wr = info.count > 0 ? (info.wins / info.count) * 100 : 0;
-            const isPos = info.pnl >= 0;
-            return `
-              <div class="flex items-center justify-between p-3 rounded-xl bg-bgBase/80 border border-borderSubtle">
-                <div>
-                  <div class="text-xs font-semibold text-white">${escapeHtml(emotion)}</div>
-                  <div class="text-[11px] font-mono text-slate-400 mt-0.5">${info.count} trade${info.count > 1 ? 's' : ''} · ${wr.toFixed(0)}% Win Rate</div>
-                </div>
-                <div class="font-mono text-sm font-bold ${isPos ? 'text-profit' : 'text-loss'}">
-                  ${formatCurrency(info.pnl, true)}
-                </div>
-              </div>
-            `;
-          }).join('');
-
-        // 2. Asset Class Breakdown
+        const emoMap = {};
         const assetMap = {};
+        const dirMap = {
+          Long: { count: 0, wins: 0, pnl: 0 },
+          Short: { count: 0, wins: 0, pnl: 0 },
+        };
+
         trades.forEach((t) => {
-          const key = t.assetClass || 'Stocks';
           const m = calculateTradeMetrics(t);
-          if (!assetMap[key]) assetMap[key] = { count: 0, wins: 0, pnl: 0 };
-          assetMap[key].count++;
-          if (m.netPnl > 0.005) assetMap[key].wins++;
-          assetMap[key].pnl += m.netPnl;
+          const emo = t.emotion || 'Disciplined';
+          if (!emoMap[emo]) emoMap[emo] = { count: 0, wins: 0, pnl: 0 };
+          emoMap[emo].count++;
+          if (m.netPnl > 0.005) emoMap[emo].wins++;
+          emoMap[emo].pnl += m.netPnl;
+
+          const asset = t.assetClass || 'Stocks';
+          if (!assetMap[asset]) assetMap[asset] = { count: 0, wins: 0, pnl: 0 };
+          assetMap[asset].count++;
+          if (m.netPnl > 0.005) assetMap[asset].wins++;
+          assetMap[asset].pnl += m.netPnl;
+
+          const d = t.direction === 'Short' ? 'Short' : 'Long';
+          dirMap[d].count++;
+          if (m.netPnl > 0.005) dirMap[d].wins++;
+          dirMap[d].pnl += m.netPnl;
         });
 
-        assetList.innerHTML = Object.entries(assetMap)
-          .sort((a, b) => b[1].pnl - a[1].pnl)
-          .map(([asset, info]) => {
+        const emoList = document.getElementById('emotionAnalysisList');
+        const emoEntries = Object.entries(emoMap).sort((a, b) => b[1].pnl - a[1].pnl);
+        emoList.innerHTML = emoEntries.length
+          ? emoEntries
+              .map(([tag, info]) => {
+                const wr = info.count > 0 ? (info.wins / info.count) * 100 : 0;
+                const isPos = info.pnl >= 0;
+                return `
+                  <div class="flex items-center justify-between p-3 rounded-xl bg-bgBase/70 border border-borderSubtle">
+                    <div>
+                      <div class="text-xs font-semibold text-white">${escapeHtml(tag)}</div>
+                      <div class="text-[11px] font-mono text-slate-400 mt-0.5">${info.count} trades • ${wr.toFixed(0)}% Win Rate</div>
+                    </div>
+                    <div class="font-mono text-sm font-bold ${isPos ? 'text-profit' : 'text-loss'}">
+                      ${formatCurrency(info.pnl, true)}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')
+          : '<p class="text-xs text-slate-500">Log trades with psychology tags to view behavioral attribution.</p>';
+
+        const assetList = document.getElementById('assetBreakdownList');
+        const assetEntries = Object.entries(assetMap).sort((a, b) => b[1].pnl - a[1].pnl);
+        assetList.innerHTML = assetEntries.length
+          ? assetEntries
+              .map(([asset, info]) => {
+                const wr = info.count > 0 ? (info.wins / info.count) * 100 : 0;
+                const isPos = info.pnl >= 0;
+                return `
+                  <div class="flex items-center justify-between p-3 rounded-xl bg-bgBase/70 border border-borderSubtle">
+                    <div>
+                      <div class="text-xs font-semibold text-white">${escapeHtml(asset)}</div>
+                      <div class="text-[11px] font-mono text-slate-400 mt-0.5">${info.count} trades • ${wr.toFixed(0)}% Win Rate</div>
+                    </div>
+                    <div class="font-mono text-sm font-bold ${isPos ? 'text-profit' : 'text-loss'}">
+                      ${formatCurrency(info.pnl, true)}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')
+          : '<p class="text-xs text-slate-500">No asset data available.</p>';
+
+        const dirGrid = document.getElementById('directionBreakdownGrid');
+        dirGrid.innerHTML = ['Long', 'Short']
+          .map((side) => {
+            const info = dirMap[side];
             const wr = info.count > 0 ? (info.wins / info.count) * 100 : 0;
             const isPos = info.pnl >= 0;
             return `
-              <div class="flex items-center justify-between p-3 rounded-xl bg-bgBase/80 border border-borderSubtle">
-                <div>
-                  <div class="text-xs font-semibold text-white">${escapeHtml(asset)}</div>
-                  <div class="text-[11px] font-mono text-slate-400 mt-0.5">${info.count} trades · ${wr.toFixed(0)}% WR</div>
+              <div class="p-3.5 rounded-xl bg-bgBase/70 border border-borderSubtle">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold ${side === 'Long' ? 'text-profit' : 'text-loss'}">${side.toUpperCase()}</span>
+                  <span class="text-[11px] font-mono text-slate-400">${info.count}t</span>
                 </div>
-                <div class="font-mono text-sm font-bold ${isPos ? 'text-profit' : 'text-loss'}">
-                  ${formatCurrency(info.pnl, true)}
-                </div>
+                <div class="font-mono text-base font-bold mt-2 ${isPos ? 'text-profit' : 'text-loss'}">${formatCurrency(info.pnl, true)}</div>
+                <div class="text-[11px] font-mono text-slate-400 mt-0.5">${wr.toFixed(1)}% Win Rate</div>
               </div>
             `;
-          }).join('');
+          })
+          .join('');
 
-        // 3. Long vs Short Bias
-        const dirs = { Long: { count: 0, wins: 0, pnl: 0 }, Short: { count: 0, wins: 0, pnl: 0 } };
-        trades.forEach((t) => {
-          const d = t.direction === 'Short' ? 'Short' : 'Long';
-          const m = calculateTradeMetrics(t);
-          dirs[d].count++;
-          if (m.netPnl > 0.005) dirs[d].wins++;
-          dirs[d].pnl += m.netPnl;
-        });
+        const feedGrid = document.getElementById('notesFeedGrid');
+        const recentWithNotes = [...trades]
+          .sort((a, b) => new Date(b.date) - new Date(a.date))
+          .slice(0, 12);
 
-        dirGrid.innerHTML = ['Long', 'Short'].map((d) => {
-          const info = dirs[d];
-          const wr = info.count > 0 ? (info.wins / info.count) * 100 : 0;
-          const isPos = info.pnl >= 0;
-          return `
-            <div class="p-3.5 rounded-xl bg-bgBase/80 border border-borderSubtle">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-mono font-bold uppercase ${d === 'Long' ? 'text-profit' : 'text-loss'}">${d}</span>
-                <span class="text-[11px] font-mono text-slate-400">${wr.toFixed(0)}% WR</span>
-              </div>
-              <div class="font-mono text-base font-bold mt-2 ${isPos ? 'text-profit' : 'text-loss'}">${formatCurrency(info.pnl, true)}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">${info.count} executions</div>
-            </div>
-          `;
-        }).join('');
+        feedGrid.innerHTML = recentWithNotes.length
+          ? recentWithNotes
+              .map((t) => {
+                const m = calculateTradeMetrics(t);
+                const isPos = m.netPnl >= 0;
+                const chartThumbHtml = t.screenshot
+                  ? `<button type="button" data-action="view-chart" data-id="${t.id}" class="mt-3 w-full h-32 rounded-lg overflow-hidden border border-borderSubtle hover:border-amber-400/60 transition block">
+                      <img src="${t.screenshot}" alt="${escapeHtml(t.symbol)} chart" class="w-full h-full object-cover" />
+                    </button>`
+                  : '';
 
-        // 4. Notes Feed
-        const recent = [...trades].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 12);
-        notesGrid.innerHTML = recent.map((t) => {
-          const m = calculateTradeMetrics(t);
-          const isPos = m.netPnl >= 0;
-          return `
-            <div class="p-4 rounded-xl bg-bgBase/80 border ${t.sealed ? 'border-amber-400/50' : 'border-borderSubtle'} flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="font-mono font-bold text-sm text-white">${escapeHtml(t.symbol)}</span>
-                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${t.direction === 'Long' ? 'bg-emerald-500/15 text-profit' : 'bg-rose-500/15 text-loss'}">${t.direction.toUpperCase()}</span>
-                    ${t.sealed ? '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-[#FBBF24] border border-amber-400/30">SEALED</span>' : ''}
+                return `
+                  <div class="p-4 rounded-xl bg-bgBase/80 border border-borderSubtle flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                          <span class="font-mono font-bold text-sm text-white">${escapeHtml(t.symbol)}</span>
+                          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${t.direction === 'Long' ? 'bg-emerald-500/15 text-profit' : 'bg-rose-500/15 text-loss'}">${escapeHtml(t.direction)}</span>
+                          ${t.signetSealed ? '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-[#FBBF24] border border-amber-400/30">SEALED</span>' : ''}
+                        </div>
+                        <span class="font-mono text-xs font-bold ${isPos ? 'text-profit' : 'text-loss'}">${formatCurrency(m.netPnl, true)}</span>
+                      </div>
+                      <div class="text-[11px] font-mono text-slate-500 mt-1">${escapeHtml((t.date || '').replace('T', ' '))} • ${escapeHtml(t.strategy || 'General')}</div>
+                      <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">${escapeHtml(t.notes || 'No post-trade review recorded.')}</p>
+                      ${chartThumbHtml}
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-borderSubtle/70 text-[11px] text-slate-400">
+                      <span>${escapeHtml(t.emotion || 'Disciplined')}</span>
+                      <span class="text-amber-400">${'★'.repeat(t.rating || 0)}</span>
+                    </div>
                   </div>
-                  <span class="font-mono text-xs font-bold ${isPos ? 'text-profit' : 'text-loss'}">${formatCurrency(m.netPnl, true)}</span>
-                </div>
-                <div class="text-[11px] font-mono text-slate-500 mt-1">${escapeHtml(t.date.replace('T', ' '))} · ${escapeHtml(t.strategy || 'Untagged')}</div>
-                <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">${escapeHtml(t.notes || 'No post-trade notes recorded.')}</p>
-              </div>
-              ${t.screenshot ? `
-                <button type="button" data-feed-shot="${escapeHtml(t.id)}" class="feed-shot-btn block w-full h-28 rounded-lg overflow-hidden border border-borderSubtle hover:border-amber-400/60 transition">
-                  <img src="${t.screenshot}" alt="${escapeHtml(t.symbol)} setup" class="w-full h-full object-cover" />
-                </button>
-              ` : ''}
-            </div>
-          `;
-        }).join('');
-
-        notesGrid.querySelectorAll('.feed-shot-btn').forEach((btn) => {
-          btn.addEventListener('click', () => openScreenshotLightbox(btn.dataset.feedShot));
-        });
+                `;
+              })
+              .join('')
+          : '<p class="text-xs text-slate-500 col-span-full">No journal notes recorded yet.</p>';
       }
 
       // -------------------- TRADE MODAL & SCREENSHOT HANDLERS --------------------
       function openTradeModal(tradeId = null) {
         const modal = document.getElementById('tradeModal');
+        const form = document.getElementById('tradeForm');
+        form.reset();
+
         const deleteBtn = document.getElementById('deleteFromModalBtn');
-        const shotInput = document.getElementById('fieldScreenshotInput');
-        shotInput.value = '';
 
         if (tradeId) {
-          const t = trades.find((item) => item.id === tradeId);
-          if (!t) return;
-          document.getElementById('modalTitle').textContent = `Edit Execution — ${t.symbol}`;
-          document.getElementById('tradeIdField').value = t.id;
-          document.getElementById('fieldDate').value = t.date;
-          document.getElementById('fieldSymbol').value = t.symbol;
-          document.getElementById('fieldAssetClass').value = t.assetClass || 'Stocks';
-          setModalDirection(t.direction || 'Long');
-          document.getElementById('fieldEntry').value = t.entry;
-          document.getElementById('fieldExit').value = t.exit;
-          document.getElementById('fieldQty').value = t.qty;
-          document.getElementById('fieldStop').value = t.stop ?? '';
-          document.getElementById('fieldFees').value = t.fees ?? 0;
-          document.getElementById('fieldStrategy').value = t.strategy || '';
-          document.getElementById('fieldEmotion').value = t.emotion || 'Disciplined';
-          setModalRating(t.rating || 4);
-          document.getElementById('fieldNotes').value = t.notes || '';
-          setModalScreenshotPreview(t.screenshot || null);
+          const existing = trades.find((t) => t.id === tradeId);
+          if (!existing) return;
+          document.getElementById('modalTitle').textContent = `Edit Execution — ${existing.symbol}`;
+          document.getElementById('tradeIdField').value = existing.id;
+          document.getElementById('fieldDate').value = existing.date || '';
+          document.getElementById('fieldSymbol').value = existing.symbol || '';
+          document.getElementById('fieldAssetClass').value = existing.assetClass || 'Stocks';
+          setModalDirection(existing.direction || 'Long');
+          document.getElementById('fieldEntry').value = existing.entry;
+          document.getElementById('fieldExit').value = existing.exit;
+          document.getElementById('fieldQty').value = existing.qty;
+          document.getElementById('fieldStop').value = existing.stop ?? '';
+          document.getElementById('fieldFees').value = existing.fees ?? 0;
+          document.getElementById('fieldStrategy').value = existing.strategy || 'Breakout';
+          document.getElementById('fieldEmotion').value = existing.emotion || 'Disciplined';
+          setModalRating(existing.rating || 4);
+          document.getElementById('fieldNotes').value = existing.notes || '';
+          setModalScreenshotPreview(existing.screenshot || null);
 
           deleteBtn.classList.remove('hidden');
-          deleteBtn.onclick = () => {
-            closeTradeModal();
-            confirmDeleteTrade(t.id);
-          };
+          deleteBtn.onclick = () => confirmDeleteTrade(existing.id, true);
         } else {
           document.getElementById('modalTitle').textContent = 'Log New Execution';
           document.getElementById('tradeIdField').value = '';
           const now = new Date();
           now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
           document.getElementById('fieldDate').value = now.toISOString().slice(0, 16);
-          document.getElementById('fieldSymbol').value = '';
-          document.getElementById('fieldAssetClass').value = 'Stocks';
           setModalDirection('Long');
-          document.getElementById('fieldEntry').value = '';
-          document.getElementById('fieldExit').value = '';
-          document.getElementById('fieldQty').value = '';
-          document.getElementById('fieldStop').value = '';
-          document.getElementById('fieldFees').value = '0';
-          document.getElementById('fieldStrategy').value = 'Breakout';
-          document.getElementById('fieldEmotion').value = 'Disciplined';
           setModalRating(4);
-          document.getElementById('fieldNotes').value = '';
+          document.getElementById('fieldFees').value = '0';
           setModalScreenshotPreview(null);
           deleteBtn.classList.add('hidden');
+          deleteBtn.onclick = null;
         }
 
         updateModalLiveTelemetry();
@@ -2224,11 +2378,12 @@
       function setModalDirection(dir) {
         document.getElementById('fieldDirection').value = dir;
         document.querySelectorAll('.dir-toggle').forEach((btn) => {
-          const isSelected = btn.dataset.dir === dir;
-          if (isSelected) {
-            btn.className = `dir-toggle py-1.5 rounded-md text-xs font-semibold text-white transition ${
-              dir === 'Long' ? 'bg-emerald-600' : 'bg-rose-600'
-            }`;
+          const isTarget = btn.dataset.dir === dir;
+          if (isTarget) {
+            btn.className =
+              dir === 'Long'
+                ? 'dir-toggle py-1.5 rounded-md text-xs font-semibold bg-emerald-600 text-white transition'
+                : 'dir-toggle py-1.5 rounded-md text-xs font-semibold bg-rose-600 text-white transition';
           } else {
             btn.className = 'dir-toggle py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition';
           }
@@ -2236,27 +2391,24 @@
         updateModalLiveTelemetry();
       }
 
-      function setModalRating(rating) {
-        const val = parseInt(rating, 10) || 4;
-        document.getElementById('fieldRating').value = val;
-        document.getElementById('starRatingText').textContent = `${val} / 5`;
+      function setModalRating(val) {
+        const rating = Math.max(1, Math.min(5, Number(val) || 4));
+        document.getElementById('fieldRating').value = rating;
+        document.getElementById('starRatingText').textContent = `${rating} / 5`;
         document.querySelectorAll('.star-btn').forEach((btn) => {
-          const starNum = parseInt(btn.dataset.star, 10);
-          const svg = btn.querySelector('svg');
-          if (starNum <= val) {
+          const s = Number(btn.dataset.star);
+          if (s <= rating) {
             btn.classList.remove('text-slate-600');
             btn.classList.add('text-amber-400');
-            if (svg) svg.classList.add('fill-current');
           } else {
             btn.classList.remove('text-amber-400');
             btn.classList.add('text-slate-600');
-            if (svg) svg.classList.remove('fill-current');
           }
         });
       }
 
       function updateModalLiveTelemetry() {
-        const mockTrade = {
+        const tempTrade = {
           direction: document.getElementById('fieldDirection').value,
           entry: document.getElementById('fieldEntry').value,
           exit: document.getElementById('fieldExit').value,
@@ -2264,17 +2416,17 @@
           stop: document.getElementById('fieldStop').value,
           fees: document.getElementById('fieldFees').value,
         };
-        const m = calculateTradeMetrics(mockTrade);
+        const m = calculateTradeMetrics(tempTrade);
 
-        const pnlEl = document.getElementById('liveNetPnl');
-        pnlEl.textContent = formatCurrency(m.netPnl, true);
-        pnlEl.className = `text-lg font-bold font-mono tabular-nums ${
+        const netEl = document.getElementById('liveNetPnl');
+        netEl.textContent = formatCurrency(m.netPnl, true);
+        netEl.className = `text-lg font-bold font-mono tabular-nums ${
           m.netPnl > 0.005 ? 'text-profit' : m.netPnl < -0.005 ? 'text-loss' : 'text-slate-200'
         }`;
 
-        const retEl = document.getElementById('liveReturnPct');
-        retEl.textContent = `${m.returnPct >= 0 ? '+' : ''}${m.returnPct.toFixed(2)}%`;
-        retEl.className = `text-lg font-bold font-mono tabular-nums ${
+        const pctEl = document.getElementById('liveReturnPct');
+        pctEl.textContent = `${m.returnPct >= 0 ? '+' : ''}${m.returnPct.toFixed(2)}%`;
+        pctEl.className = `text-lg font-bold font-mono tabular-nums ${
           m.returnPct > 0.005 ? 'text-profit' : m.returnPct < -0.005 ? 'text-loss' : 'text-slate-200'
         }`;
 
@@ -2290,6 +2442,22 @@
         }
       }
 
+      function confirmDeleteTrade(tradeId, closeEditModalAfter = false) {
+        const target = trades.find((t) => t.id === tradeId);
+        if (!target) return;
+        showConfirmDialog(
+          `Delete ${target.symbol} Execution?`,
+          'This will permanently remove this trade record and its attached chart from your synced vault.',
+          async () => {
+            trades = trades.filter((t) => t.id !== tradeId);
+            if (closeEditModalAfter) closeTradeModal();
+            renderAll();
+            await deleteSingleTradeFromCloud(tradeId);
+            showToast(`Deleted ${target.symbol} trade record`, 'info');
+          }
+        );
+      }
+
       function setModalScreenshotPreview(dataUrl) {
         currentModalScreenshot = dataUrl;
         const placeholder = document.getElementById('screenshotPlaceholder');
@@ -2302,12 +2470,12 @@
           previewWrap.classList.remove('hidden');
         } else {
           previewImg.src = '';
-          placeholder.classList.remove('hidden');
           previewWrap.classList.add('hidden');
+          placeholder.classList.remove('hidden');
         }
       }
 
-      function handleScreenshotFileSelect(file) {
+      function compressAndLoadScreenshot(file) {
         if (!file || !file.type.startsWith('image/')) {
           showToast('Please select a valid image file (PNG, JPG, WEBP).', 'error');
           return;
@@ -2333,54 +2501,45 @@
             canvas.height = height;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
-            const compressed = canvas.toDataURL('image/jpeg', 0.82);
-            setModalScreenshotPreview(compressed);
-            showToast('Chart screenshot attached', 'success');
+            // Keep document payload comfortably below Firestore's 1MB document ceiling
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            setModalScreenshotPreview(compressedDataUrl);
+            showToast('Chart screenshot attached & optimized', 'success');
           };
           img.src = e.target.result;
         };
         reader.readAsDataURL(file);
       }
 
+      function handleScreenshotFileSelect(event) {
+        const file = event.target.files?.[0];
+        if (file) compressAndLoadScreenshot(file);
+        event.target.value = '';
+      }
+
       function openScreenshotLightbox(tradeId) {
         const t = trades.find((item) => item.id === tradeId);
         if (!t || !t.screenshot) return;
         const m = calculateTradeMetrics(t);
-        document.getElementById('lightboxTitle').textContent = `${t.symbol} (${t.direction.toUpperCase()}) — ${t.strategy || 'Execution'}`;
-        document.getElementById('lightboxSubtitle').textContent = `${t.date.replace('T', ' ')} · Net P&L: ${formatCurrency(m.netPnl, true)}`;
+        document.getElementById('lightboxTitle').textContent = `${t.symbol} (${t.direction}) — Chart Execution`;
+        document.getElementById('lightboxSubtitle').textContent = `${(t.date || '').replace('T', ' ')} • ${t.strategy || 'General'} • Net P&L: ${formatCurrency(m.netPnl, true)}`;
         document.getElementById('lightboxImage').src = t.screenshot;
-        const modal = document.getElementById('lightboxModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        const lb = document.getElementById('lightboxModal');
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
       }
 
       function closeScreenshotLightbox() {
-        const modal = document.getElementById('lightboxModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        const lb = document.getElementById('lightboxModal');
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
         document.getElementById('lightboxImage').src = '';
       }
 
-      function confirmDeleteTrade(tradeId) {
-        const t = trades.find((item) => item.id === tradeId);
-        if (!t) return;
-        showConfirmDialog(
-          `Delete ${t.symbol} Execution?`,
-          `Are you sure you want to permanently remove this ${t.direction} trade from ${t.date.replace('T', ' ')}?`,
-          () => {
-            trades = trades.filter((item) => item.id !== tradeId);
-            saveTrades();
-            renderAll();
-            showToast(`Deleted ${t.symbol} trade record`, 'info');
-          }
-        );
-      }
-
-      function handleSaveTradeForm(e) {
-        e.preventDefault();
+      async function handleTradeFormSubmit(event) {
+        event.preventDefault();
         const existingId = document.getElementById('tradeIdField').value;
-        const existingTrade = existingId ? trades.find((t) => t.id === existingId) : null;
-        const stopRaw = document.getElementById('fieldStop').value;
+        const existingRecord = existingId ? trades.find((t) => t.id === existingId) : null;
 
         const record = {
           id: existingId || `trd-${Date.now()}`,
@@ -2391,113 +2550,178 @@
           entry: parseFloat(document.getElementById('fieldEntry').value),
           exit: parseFloat(document.getElementById('fieldExit').value),
           qty: parseFloat(document.getElementById('fieldQty').value),
-          stop: stopRaw !== '' ? parseFloat(stopRaw) : null,
+          stop: document.getElementById('fieldStop').value !== '' ? parseFloat(document.getElementById('fieldStop').value) : null,
           fees: parseFloat(document.getElementById('fieldFees').value) || 0,
-          strategy: document.getElementById('fieldStrategy').value.trim() || 'Untagged',
+          strategy: document.getElementById('fieldStrategy').value.trim() || 'General',
           emotion: document.getElementById('fieldEmotion').value,
           rating: parseInt(document.getElementById('fieldRating').value, 10) || 4,
           notes: document.getElementById('fieldNotes').value.trim(),
-          screenshot: currentModalScreenshot,
-          sealed: existingTrade ? Boolean(existingTrade.sealed) : false,
+          screenshot: currentModalScreenshot || null,
+          signetSealed: existingRecord ? Boolean(existingRecord.signetSealed) : false,
         };
 
         if (existingId) {
-          const idx = trades.findIndex((t) => t.id === existingId);
-          if (idx !== -1) trades[idx] = record;
+          trades = trades.map((t) => (t.id === existingId ? record : t));
           showToast(`Updated ${record.symbol} execution`, 'success');
         } else {
-          trades.push(record);
+          trades.unshift(record);
           showToast(`Logged ${record.symbol} execution`, 'success');
         }
 
-        saveTrades();
         closeTradeModal();
         renderAll();
+        await syncSingleTradeToCloud(record);
       }
 
+      // -------------------- IMPORT / EXPORT --------------------
       function downloadFile(content, filename, mimeType) {
         const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
         URL.revokeObjectURL(url);
+      }
+
+      function exportToCsv() {
+        const headers = [
+          'ID', 'Date', 'Symbol', 'AssetClass', 'Direction',
+          'Entry', 'Exit', 'Quantity', 'StopLoss', 'Fees',
+          'NetPnL', 'ReturnPct', 'RMultiple', 'Strategy', 'Emotion', 'Rating', 'SignetSealed', 'Notes'
+        ];
+        const rows = trades.map((t) => {
+          const m = calculateTradeMetrics(t);
+          return [
+            t.id,
+            t.date,
+            t.symbol,
+            t.assetClass,
+            t.direction,
+            t.entry,
+            t.exit,
+            t.qty,
+            t.stop ?? '',
+            t.fees ?? 0,
+            m.netPnl.toFixed(2),
+            m.returnPct.toFixed(2),
+            m.rMultiple !== null ? m.rMultiple.toFixed(2) : '',
+            t.strategy || '',
+            t.emotion || '',
+            t.rating || '',
+            t.signetSealed ? 'Yes' : 'No',
+            `"${String(t.notes || '').replace(/"/g, '""')}"`
+          ].join(',');
+        });
+        const csvContent = [headers.join(','), ...rows].join('\n');
+        downloadFile(csvContent, `the_signet_ring_trades_${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
+        showToast('Exported trading ledger to CSV', 'success');
+      }
+
+      function exportToJson() {
+        const payload = {
+          brand: 'THE SIGNET RING',
+          trader: 'Baggieo Joel James',
+          exportedAt: new Date().toISOString(),
+          startingCapital,
+          trades,
+        };
+        downloadFile(JSON.stringify(payload, null, 2), `the_signet_ring_backup_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+        showToast('Exported JSON vault backup', 'success');
       }
 
       function handleImportJson(event) {
         const file = event.target.files?.[0];
         if (!file) return;
-
         const mode = document.querySelector('input[name="importMode"]:checked')?.value || 'merge';
         const reader = new FileReader();
 
-        reader.onload = (e) => {
+        reader.onload = async (e) => {
           try {
             const parsed = JSON.parse(e.target.result);
-            const incomingTrades = Array.isArray(parsed) ? parsed : parsed.trades;
-
-            if (!Array.isArray(incomingTrades)) {
-              throw new Error('Invalid JSON structure: expected a trades array.');
-            }
-
-            if (parsed.startingCapital && !isNaN(parseFloat(parsed.startingCapital))) {
-              startingCapital = parseFloat(parsed.startingCapital);
-              localStorage.setItem(STORAGE_KEY_CAPITAL, String(startingCapital));
-              document.getElementById('startingCapitalInput').value = startingCapital;
+            const incoming = Array.isArray(parsed) ? parsed : Array.isArray(parsed.trades) ? parsed.trades : null;
+            if (!incoming) {
+              showToast('Invalid JSON backup format.', 'error');
+              return;
             }
 
             if (mode === 'replace') {
-              trades = incomingTrades;
-              showToast(`Replaced ledger with ${incomingTrades.length} trades`, 'success');
+              const oldSnapshot = [...trades];
+              trades = incoming;
+              renderAll();
+              await clearAllTradesFromCloud(oldSnapshot);
+              await syncAllTradesBatchToCloud(incoming);
+              showToast(`Replaced ledger with ${incoming.length} imported trades`, 'success');
             } else {
               const existingIds = new Set(trades.map((t) => t.id));
-              let addedCount = 0;
-              incomingTrades.forEach((t) => {
-                if (t && t.symbol && !existingIds.has(t.id)) {
-                  trades.push({
-                    ...t,
-                    id: t.id || `trd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-                  });
-                  addedCount++;
-                }
-              });
-              showToast(`Merged ${addedCount} new trade(s)`, 'success');
+              const newOnes = incoming.filter((t) => t && t.id && !existingIds.has(t.id));
+              trades = [...newOnes, ...trades];
+              renderAll();
+              if (newOnes.length > 0) {
+                await syncAllTradesBatchToCloud(newOnes);
+              }
+              showToast(`Merged ${newOnes.length} new trades into your ledger`, 'success');
             }
-
-            saveTrades();
-            renderAll();
           } catch (err) {
-            console.error('Import failed:', err);
-            showToast(`Import failed: ${err.message}`, 'error');
-          } finally {
-            event.target.value = '';
+            console.error('Import JSON failed:', err);
+            showToast('Failed to parse JSON file.', 'error');
           }
+          event.target.value = '';
         };
-
         reader.readAsText(file);
       }
 
-      // -------------------- MASTER RENDER & EVENT BINDINGS --------------------
-      function renderAll() {
-        updateGlobalBadges();
-        if (activeTab === 'dashboard') renderDashboard();
-        if (activeTab === 'log') renderTradeLog();
-        if (activeTab === 'psychology') renderPsychologyTab();
+      // -------------------- TAB NAVIGATION & GLOBAL RENDER --------------------
+      function switchTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const isMatch = btn.dataset.tab === tabName;
+          if (isMatch) {
+            btn.className = 'nav-tab active flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-gradient-to-r from-[#F59E0B] to-[#D4AF37] text-slate-950 shadow-sm shadow-amber-500/20';
+          } else {
+            btn.className = 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-amber-300 hover:bg-bgElevated transition whitespace-nowrap';
+          }
+        });
+
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          if (panel.id === `tab-${tabName}`) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+
+        renderAll();
       }
 
+      function renderAll() {
+        updateGlobalBadges();
+        if (activeTab === 'dashboard') {
+          renderDashboard();
+        } else if (activeTab === 'log') {
+          renderTradeLog();
+        } else if (activeTab === 'psychology') {
+          renderPsychologyTab();
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // -------------------- EVENT LISTENERS --------------------
       function bindEvents() {
+        // Navigation Tabs
         document.querySelectorAll('.nav-tab').forEach((btn) => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
+        // Open / Close Trade Modal
         document.getElementById('openNewTradeBtn').addEventListener('click', () => openTradeModal(null));
         document.getElementById('closeTradeModalBtn').addEventListener('click', closeTradeModal);
         document.getElementById('cancelModalBtn').addEventListener('click', closeTradeModal);
-        document.getElementById('tradeForm').addEventListener('submit', handleSaveTradeForm);
+        document.getElementById('tradeForm').addEventListener('submit', handleTradeFormSubmit);
 
+        // Direction Toggle & Star Rating
         document.querySelectorAll('.dir-toggle').forEach((btn) => {
           btn.addEventListener('click', () => setModalDirection(btn.dataset.dir));
         });
@@ -2505,41 +2729,98 @@
           btn.addEventListener('click', () => setModalRating(btn.dataset.star));
         });
 
+        // Live Telemetry Inputs
         ['fieldEntry', 'fieldExit', 'fieldQty', 'fieldStop', 'fieldFees'].forEach((id) => {
           document.getElementById(id).addEventListener('input', updateModalLiveTelemetry);
         });
 
-        document.getElementById('dashAssetFilter').addEventListener('change', renderDashboard);
-        document.getElementById('dashTimeFilter').addEventListener('change', renderDashboard);
-        document.getElementById('startingCapitalInput').addEventListener('change', (e) => {
-          const val = parseFloat(e.target.value);
-          if (!isNaN(val) && val >= 0) {
-            startingCapital = val;
-            localStorage.setItem(STORAGE_KEY_CAPITAL, String(startingCapital));
-            renderDashboard();
+        // Screenshot Dropzone, Upload, Paste & Lightbox
+        const dropzone = document.getElementById('screenshotDropzone');
+        const fileInput = document.getElementById('fieldScreenshotInput');
+        dropzone.addEventListener('click', (e) => {
+          if (e.target.closest('#removeScreenshotBtn')) return;
+          fileInput.click();
+        });
+        fileInput.addEventListener('change', handleScreenshotFileSelect);
+        document.getElementById('changeScreenshotBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          fileInput.click();
+        });
+        document.getElementById('removeScreenshotBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          setModalScreenshotPreview(null);
+        });
+
+        dropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzone.classList.add('border-amber-400', 'bg-amber-500/10');
+        });
+        dropzone.addEventListener('dragleave', () => {
+          dropzone.classList.remove('border-amber-400', 'bg-amber-500/10');
+        });
+        dropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('border-amber-400', 'bg-amber-500/10');
+          const file = e.dataTransfer?.files?.[0];
+          if (file) compressAndLoadScreenshot(file);
+        });
+
+        window.addEventListener('paste', (e) => {
+          const modal = document.getElementById('tradeModal');
+          if (modal.classList.contains('hidden')) return;
+          const items = e.clipboardData?.items;
+          if (!items) return;
+          for (const item of items) {
+            if (item.type.startsWith('image/')) {
+              const file = item.getAsFile();
+              if (file) compressAndLoadScreenshot(file);
+              break;
+            }
           }
         });
 
+        document.getElementById('closeLightboxBtn').addEventListener('click', closeScreenshotLightbox);
+        document.getElementById('lightboxModal').addEventListener('click', (e) => {
+          if (e.target.id === 'lightboxModal') closeScreenshotLightbox();
+        });
+
+        // Dashboard Scope Filters & Starting Capital
+        document.getElementById('dashAssetFilter').addEventListener('change', renderDashboard);
+        document.getElementById('dashTimeFilter').addEventListener('change', renderDashboard);
+        document.getElementById('startingCapitalInput').addEventListener('change', async (e) => {
+          const val = parseFloat(e.target.value);
+          if (!isNaN(val) && val > 0) {
+            startingCapital = val;
+            renderDashboard();
+            await saveStartingCapitalToCloud(val);
+            showToast('Updated Account Base', 'success');
+          }
+        });
+
+        // Clear / Restore Sample Data
         document.getElementById('clearSampleBtn').addEventListener('click', () => {
           showConfirmDialog(
             'Clear All Journal Records?',
-            'This will remove all current trades from your browser storage so you can start fresh.',
-            () => {
+            'This will permanently remove all current trades from your synced cloud vault so you can start fresh.',
+            async () => {
+              const snapshot = [...trades];
               trades = [];
-              saveTrades();
               renderAll();
+              await clearAllTradesFromCloud(snapshot);
               showToast('Cleared all trade records', 'info');
             }
           );
         });
 
-        document.getElementById('restoreSampleBtn').addEventListener('click', () => {
-          trades = getSampleTrades();
-          saveTrades();
+        document.getElementById('restoreSampleBtn').addEventListener('click', async () => {
+          const samples = getSampleTrades();
+          trades = samples;
           renderAll();
-          showToast('Loaded sample institutional trades', 'success');
+          await syncAllTradesBatchToCloud(samples);
+          showToast('Loaded & synced sample institutional trades', 'success');
         });
 
+        // Calendar Navigation
         document.getElementById('calPrevMonth').addEventListener('click', () => {
           calendarMonth--;
           if (calendarMonth < 0) {
@@ -2557,6 +2838,7 @@
           renderDashboard();
         });
 
+        // Trade Log Filters & Sorting
         document.getElementById('logSearchInput').addEventListener('input', (e) => {
           logFilters.search = e.target.value;
           renderTradeLog();
@@ -2604,6 +2886,40 @@
           });
         });
 
+        // Delegated Row Actions (Edit, Delete, Signet Seal, Lightbox Chart)
+        document.getElementById('tradeTableBody').addEventListener('click', async (e) => {
+          const actionBtn = e.target.closest('[data-action]');
+          if (!actionBtn) return;
+          const action = actionBtn.dataset.action;
+          const id = actionBtn.dataset.id;
+
+          if (action === 'edit') {
+            openTradeModal(id);
+          } else if (action === 'delete') {
+            confirmDeleteTrade(id, false);
+          } else if (action === 'view-chart') {
+            openScreenshotLightbox(id);
+          } else if (action === 'seal') {
+            const target = trades.find((t) => t.id === id);
+            if (!target) return;
+            const updated = { ...target, signetSealed: !target.signetSealed };
+            trades = trades.map((t) => (t.id === id ? updated : t));
+            renderAll();
+            await syncSingleTradeToCloud(updated);
+            showToast(
+              updated.signetSealed ? `Stamped ${updated.symbol} with Signet Seal` : `Removed Signet Seal from ${updated.symbol}`,
+              updated.signetSealed ? 'success' : 'info'
+            );
+          }
+        });
+
+        // Delegated Lightbox Click in Psychology Feed
+        document.getElementById('notesFeedGrid').addEventListener('click', (e) => {
+          const actionBtn = e.target.closest('[data-action="view-chart"]');
+          if (actionBtn) openScreenshotLightbox(actionBtn.dataset.id);
+        });
+
+        // Import / Export & Cloud Authentication Controls
         document.getElementById('exportCsvBtn').addEventListener('click', exportToCsv);
         document.getElementById('exportJsonBtn').addEventListener('click', exportToJson);
         document.getElementById('triggerImportBtn').addEventListener('click', () => {
@@ -2611,68 +2927,80 @@
         });
         document.getElementById('importJsonInput').addEventListener('change', handleImportJson);
 
-        // Screenshot Upload, Drag-and-Drop, Clipboard Paste & Lightbox Events
-        const shotInput = document.getElementById('fieldScreenshotInput');
-        const dropzone = document.getElementById('screenshotDropzone');
-
-        dropzone.addEventListener('click', (e) => {
-          if (e.target.closest('#removeScreenshotBtn')) return;
-          shotInput.click();
-        });
-        document.getElementById('changeScreenshotBtn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          shotInput.click();
-        });
-        document.getElementById('removeScreenshotBtn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          setModalScreenshotPreview(null);
-          shotInput.value = '';
-          showToast('Screenshot removed', 'info');
-        });
-        shotInput.addEventListener('change', (e) => {
-          const file = e.target.files?.[0];
-          if (file) handleScreenshotFileSelect(file);
-        });
-
-        dropzone.addEventListener('dragover', (e) => {
-          e.preventDefault();
-          dropzone.classList.add('border-amber-400', 'bg-amber-500/5');
-        });
-        dropzone.addEventListener('dragleave', () => {
-          dropzone.classList.remove('border-amber-400', 'bg-amber-500/5');
-        });
-        dropzone.addEventListener('drop', (e) => {
-          e.preventDefault();
-          dropzone.classList.remove('border-amber-400', 'bg-amber-500/5');
-          const file = e.dataTransfer?.files?.[0];
-          if (file) handleScreenshotFileSelect(file);
-        });
-
-        window.addEventListener('paste', (e) => {
-          const tradeModal = document.getElementById('tradeModal');
-          if (tradeModal.classList.contains('hidden')) return;
-          const items = e.clipboardData?.items || [];
-          for (const item of items) {
-            if (item.type.startsWith('image/')) {
-              const file = item.getAsFile();
-              if (file) handleScreenshotFileSelect(file);
-              break;
+        document.getElementById('saveCustomCloudConfigBtn').addEventListener('click', () => {
+          const raw = document.getElementById('customCloudConfigInput').value.trim();
+          if (!raw) {
+            showToast('Please paste a valid Cloud Config JSON object first.', 'error');
+            return;
+          }
+          try {
+            const parsed = JSON.parse(raw);
+            if (!parsed.apiKey || !parsed.projectId) {
+              showToast('JSON must contain at least apiKey and projectId.', 'error');
+              return;
             }
+            localStorage.setItem(CUSTOM_CONFIG_STORAGE_KEY, JSON.stringify(parsed));
+            showToast('Cloud config saved! Reloading connection...', 'success');
+            setTimeout(() => window.location.reload(), 700);
+          } catch (err) {
+            showToast('Invalid JSON syntax. Please check braces and quotes.', 'error');
           }
         });
 
-        document.getElementById('closeLightboxBtn').addEventListener('click', closeScreenshotLightbox);
-        document.getElementById('lightboxModal').addEventListener('click', (e) => {
-          if (e.target.id === 'lightboxModal') closeScreenshotLightbox();
+        document.getElementById('emailSignInBtn').addEventListener('click', async () => {
+          if (!auth) {
+            showToast('Configure your Cloud Config JSON first before signing in.', 'error');
+            return;
+          }
+          const email = document.getElementById('authEmailInput').value.trim();
+          const pass = document.getElementById('authPasswordInput').value;
+          if (!email || !pass) {
+            showToast('Enter both email and password.', 'error');
+            return;
+          }
+          try {
+            await signInWithEmailAndPassword(auth, email, pass);
+            showToast(`Signed in to vault as ${email}`, 'success');
+          } catch (err) {
+            showToast(`Sign-in failed: ${err.message}`, 'error');
+          }
+        });
+
+        document.getElementById('emailSignUpBtn').addEventListener('click', async () => {
+          if (!auth) {
+            showToast('Configure your Cloud Config JSON first before creating an account.', 'error');
+            return;
+          }
+          const email = document.getElementById('authEmailInput').value.trim();
+          const pass = document.getElementById('authPasswordInput').value;
+          if (!email || pass.length < 6) {
+            showToast('Enter a valid email and a password of at least 6 characters.', 'error');
+            return;
+          }
+          try {
+            await createUserWithEmailAndPassword(auth, email, pass);
+            showToast(`Created private vault account for ${email}`, 'success');
+          } catch (err) {
+            showToast(`Account creation failed: ${err.message}`, 'error');
+          }
+        });
+
+        document.getElementById('emailSignOutBtn').addEventListener('click', async () => {
+          if (!auth) return;
+          try {
+            await signOut(auth);
+            await signInAnonymously(auth);
+            showToast('Signed out of email vault', 'info');
+          } catch (err) {
+            showToast(`Sign-out error: ${err.message}`, 'error');
+          }
         });
       }
 
       // -------------------- BOOTSTRAP --------------------
       window.addEventListener('DOMContentLoaded', () => {
-        loadState();
         bindEvents();
-        lucide.createIcons();
-        renderAll();
+        initCloudSync();
       });
     })();
   </script>
