@@ -109,8 +109,8 @@
     />
 
     <!-- Clickable Circular Gold Signet Ring Crest Emblem Floating Over Lower Card -->
-    <div class="relative z-10 shrink-0 pb-6 sm:pb-10 px-4 flex flex-col items-center gap-3">
-      <!-- Vault Passcode Gate (Appears when Crest is Clicked; Auto-Unlocks on 1434) -->
+    <div class="relative z-10 shrink-0 pb-6 sm:pb-10 px-4 flex flex-col items-center gap-3 w-full max-w-md">
+      <!-- Vault Passcode Gate (Appears when Crest is Clicked; Auto-Reveals Email/Password Vault on 1434) -->
       <form
         id="welcomePasscodeForm"
         class="hidden items-center gap-2 bg-[#0b0e14]/90 backdrop-blur-md border border-amber-400/50 rounded-2xl px-4 py-2.5 shadow-2xl shadow-black/80 transition-all"
@@ -126,6 +126,64 @@
           class="w-32 sm:w-36 bg-[#151a23] border border-amber-400/30 rounded-lg px-3 py-1.5 text-center font-mono text-base tracking-[0.35em] text-amber-200 placeholder-slate-500 focus:outline-none focus:border-amber-400"
         />
       </form>
+
+      <!-- Multi-User Trader Vault Login Card (Appears automatically after 1434 is entered) -->
+      <div
+        id="welcomeVaultAuthCard"
+        class="hidden w-full bg-[#0b0e14]/95 backdrop-blur-md border border-amber-400/50 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/90 space-y-3"
+      >
+        <div class="flex items-center justify-between border-b border-borderSubtle pb-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
+            <span class="font-serifDisplay text-xs font-bold tracking-wider text-amber-300 uppercase">Trader Vault Login</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-400">Private Multi-User Sync</span>
+        </div>
+
+        <div class="space-y-2.5">
+          <input
+            id="welcomeEmailInput"
+            type="email"
+            placeholder="Trader Email (e.g. baggieo@gmail.com)"
+            autocomplete="email"
+            class="w-full bg-[#151a23] border border-borderSubtle rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+          />
+          <input
+            id="welcomePasswordInput"
+            type="password"
+            placeholder="Vault Password (min 6 characters)"
+            autocomplete="current-password"
+            class="w-full bg-[#151a23] border border-borderSubtle rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button
+            id="welcomeSignInBtn"
+            type="button"
+            class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#D4AF37] hover:brightness-110 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 transition cursor-pointer"
+          >
+            Sign In
+          </button>
+          <button
+            id="welcomeCreateAccountBtn"
+            type="button"
+            class="py-2.5 px-3 rounded-xl bg-bgElevated hover:bg-slate-700 text-slate-200 border border-borderSubtle text-xs font-semibold transition cursor-pointer"
+          >
+            Create Account
+          </button>
+        </div>
+
+        <div class="text-center pt-1">
+          <button
+            id="welcomeContinueOfflineBtn"
+            type="button"
+            class="text-[11px] text-slate-400 hover:text-amber-300 underline decoration-dotted underline-offset-4 transition cursor-pointer"
+          >
+            Continue Offline (This Device Only)
+          </button>
+        </div>
+      </div>
 
       <button
         id="enterJournalBtn"
@@ -2676,15 +2734,21 @@
         const enterJournalBtn = document.getElementById('enterJournalBtn');
         const welcomePasscodeForm = document.getElementById('welcomePasscodeForm');
         const welcomePasscodeInput = document.getElementById('welcomePasscodeInput');
+        const welcomeVaultAuthCard = document.getElementById('welcomeVaultAuthCard');
+        const welcomeEmailInput = document.getElementById('welcomeEmailInput');
+        const welcomePasswordInput = document.getElementById('welcomePasswordInput');
+        const welcomeSignInBtn = document.getElementById('welcomeSignInBtn');
+        const welcomeCreateAccountBtn = document.getElementById('welcomeCreateAccountBtn');
+        const welcomeContinueOfflineBtn = document.getElementById('welcomeContinueOfflineBtn');
         const brandLogoHomeBtn = document.getElementById('brandLogoHomeBtn');
         const welcomeHeroImg = document.getElementById('welcomeHeroImg');
 
         if (welcomeHeroImg) {
           const candidatePaths = [
-            './cover.jpg?v=3',
+            './cover.jpg?v=6',
             './watermarked_img_2677716020203387961.jpg',
-            './cover.png?v=3',
-            './welcome.jpg?v=3'
+            './cover.png?v=6',
+            './welcome.jpg?v=6'
           ];
           let pathIdx = 0;
           welcomeHeroImg.src = candidatePaths[0];
@@ -2698,8 +2762,29 @@
           });
         }
 
+        const enterDashboardWorkspace = () => {
+          if (welcomePasscodeInput) welcomePasscodeInput.value = '';
+          if (welcomePasscodeForm) {
+            welcomePasscodeForm.classList.add('hidden');
+            welcomePasscodeForm.classList.remove('flex');
+          }
+          if (welcomeVaultAuthCard) {
+            welcomeVaultAuthCard.classList.add('hidden');
+          }
+          if (welcomeOverlay) {
+            welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+              welcomeOverlay.classList.add('hidden');
+            }, 500);
+          }
+        };
+
         if (enterJournalBtn && welcomePasscodeForm && welcomePasscodeInput) {
           enterJournalBtn.addEventListener('click', () => {
+            if (welcomeVaultAuthCard && !welcomeVaultAuthCard.classList.contains('hidden')) {
+              if (welcomeEmailInput) welcomeEmailInput.focus();
+              return;
+            }
             welcomePasscodeForm.classList.remove('hidden');
             welcomePasscodeForm.classList.add('flex');
             welcomePasscodeInput.value = '';
@@ -2707,21 +2792,44 @@
           });
         }
 
-        if (welcomePasscodeForm && welcomePasscodeInput && welcomeOverlay) {
-          const unlockWelcomeVault = () => {
-            welcomePasscodeInput.value = '';
+        const enterDashboardFromWelcome = () => {
+          if (welcomePasscodeInput) welcomePasscodeInput.value = '';
+          if (welcomePasscodeForm) {
             welcomePasscodeForm.classList.add('hidden');
             welcomePasscodeForm.classList.remove('flex');
+          }
+          if (welcomeVaultAuthCard) {
+            welcomeVaultAuthCard.classList.add('hidden');
+          }
+          if (welcomeOverlay) {
             welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
             setTimeout(() => {
               welcomeOverlay.classList.add('hidden');
             }, 500);
+          }
+        };
+
+        if (welcomePasscodeForm && welcomePasscodeInput && welcomeOverlay) {
+          const revealVaultLoginCard = () => {
+            welcomePasscodeInput.value = '';
+            welcomePasscodeForm.classList.add('hidden');
+            welcomePasscodeForm.classList.remove('flex');
+            if (currentUser && currentUser.email) {
+              enterDashboardFromWelcome();
+              return;
+            }
+            if (welcomeVaultAuthCard) {
+              welcomeVaultAuthCard.classList.remove('hidden');
+              if (welcomeEmailInput) welcomeEmailInput.focus();
+            } else {
+              enterDashboardFromWelcome();
+            }
           };
 
           const handlePasscodeCheck = () => {
             const val = welcomePasscodeInput.value.trim();
             if (val === '1434') {
-              unlockWelcomeVault();
+              revealVaultLoginCard();
             } else if (val.length >= 4) {
               welcomePasscodeInput.value = '';
               welcomePasscodeInput.classList.remove('border-amber-400/30');
@@ -2743,12 +2851,70 @@
           });
         }
 
+        if (welcomeSignInBtn) {
+          welcomeSignInBtn.addEventListener('click', async () => {
+            if (!auth) {
+              showToast('Cloud authentication is not initialized.', 'error');
+              return;
+            }
+            const email = (welcomeEmailInput?.value || '').trim();
+            const pass = welcomePasswordInput?.value || '';
+            if (!email || !pass) {
+              showToast('Enter both your email and vault password.', 'error');
+              return;
+            }
+            try {
+              await signInWithEmailAndPassword(auth, email, pass);
+              showToast(`Welcome back, ${email}`, 'success');
+              enterDashboardFromWelcome();
+            } catch (err) {
+              showToast(`Sign in error: ${err.message}`, 'error');
+            }
+          });
+        }
+
+        if (welcomeCreateAccountBtn) {
+          welcomeCreateAccountBtn.addEventListener('click', async () => {
+            if (!auth) {
+              showToast('Cloud authentication is not initialized.', 'error');
+              return;
+            }
+            const email = (welcomeEmailInput?.value || '').trim();
+            const pass = welcomePasswordInput?.value || '';
+            if (!email || pass.length < 6) {
+              showToast('Enter a valid email and a password of at least 6 characters.', 'error');
+              return;
+            }
+            try {
+              const cred = await createUserWithEmailAndPassword(auth, email, pass);
+              if (state.trades.length > 0 && cred.user) {
+                localStorage.setItem(`signet_seeded_${cred.user.uid}`, 'true');
+                await batchSyncTradesToCloud(state.trades, false);
+              }
+              showToast(`Vault account created for ${email}!`, 'success');
+              enterDashboardFromWelcome();
+            } catch (err) {
+              showToast(`Account creation error: ${err.message}`, 'error');
+            }
+          });
+        }
+
+        if (welcomeContinueOfflineBtn) {
+          welcomeContinueOfflineBtn.addEventListener('click', () => {
+            showToast('Entered in local offline mode.', 'info');
+            enterDashboardFromWelcome();
+          });
+        }
+
         if (brandLogoHomeBtn && welcomeOverlay) {
           brandLogoHomeBtn.addEventListener('click', () => {
             if (welcomePasscodeForm && welcomePasscodeInput) {
               welcomePasscodeForm.classList.add('hidden');
               welcomePasscodeForm.classList.remove('flex');
               welcomePasscodeInput.value = '';
+            }
+            if (welcomeVaultAuthCard) {
+              welcomeVaultAuthCard.classList.add('hidden');
             }
             welcomeOverlay.classList.remove('hidden');
             requestAnimationFrame(() => {
