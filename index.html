@@ -388,7 +388,17 @@
           <div>
             <div class="flex items-center gap-2.5">
               <span class="font-serifDisplay font-bold uppercase tracking-[0.14em] text-lg sm:text-xl bg-gradient-to-r from-[#FFF3B0] via-[#FBBF24] to-[#D4AF37] bg-clip-text text-transparent drop-shadow-[0_1px_8px_rgba(251,191,36,0.25)]">THE SIGNET RING</span>
-              <span id="headerTraderBadge" class="text-[11px] font-mono font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-amber-500/15 text-[#FBBF24] border border-[#D4AF37]/30">TRADER</span>
+              <button
+                id="switchProfileHeaderBtn"
+                type="button"
+                title="Switch User Profile"
+                aria-label="Switch User Profile"
+                class="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[#FBBF24] border border-[#D4AF37]/40 hover:border-amber-300 shadow-sm transition cursor-pointer"
+              >
+                <i data-lucide="user-round-cog" class="w-3 h-3"></i>
+                <span id="headerTraderBadge">TRADER</span>
+                <i data-lucide="chevrons-up-down" class="w-3 h-3 opacity-80"></i>
+              </button>
             </div>
             <p class="font-serifEditorial italic font-semibold tracking-wide text-sm text-slate-400 hidden sm:block mt-0.5">Let the manipulation finish. Then strike.</p>
           </div>
@@ -1145,6 +1155,72 @@
     </div>
   </div>
 
+  <!-- ==================== SWITCH USER PROFILE MODAL ==================== -->
+  <div id="switchProfileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-bgCard border border-amber-400/40 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-borderSubtle bg-bgElevated/60">
+        <div class="flex items-center gap-2.5">
+          <span class="p-2 rounded-lg bg-amber-500/15 text-amber-400">
+            <i data-lucide="users" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <h3 class="text-sm font-bold text-white">Switch Trader Profile</h3>
+            <p id="switchProfileActiveLabel" class="text-[11px] font-mono text-amber-300/90">Active: TRADER</p>
+          </div>
+        </div>
+        <button id="closeSwitchProfileModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-bgElevated transition cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="switchProfileForm" class="p-5 space-y-4">
+        <div id="recentProfilesSection" class="hidden space-y-1.5">
+          <span class="block text-[11px] font-medium text-slate-400">Quick Select Known Profile:</span>
+          <div id="recentProfilesList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <label for="switchProfileEmailInput" class="block text-xs font-medium text-slate-300 mb-1.5">Trader Email *</label>
+          <input
+            id="switchProfileEmailInput"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="Enter trader email address"
+            class="w-full bg-bgElevated border border-borderSubtle rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+          />
+        </div>
+
+        <div>
+          <label for="switchProfilePasswordInput" class="block text-xs font-medium text-slate-300 mb-1.5">Vault Password *</label>
+          <input
+            id="switchProfilePasswordInput"
+            type="password"
+            required
+            minlength="6"
+            autocomplete="current-password"
+            placeholder="Enter profile password"
+            class="w-full bg-bgElevated border border-borderSubtle rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+          />
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-borderSubtle">
+          <button id="switchProfileCreateBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-bgElevated hover:bg-slate-700 text-slate-200 border border-borderSubtle transition cursor-pointer">
+            Create New Profile
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="cancelSwitchProfileBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-bgElevated hover:bg-slate-700 text-slate-300 border border-borderSubtle transition cursor-pointer">
+              Cancel
+            </button>
+            <button id="submitSwitchProfileBtn" type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#FBBF24] to-[#D4AF37] hover:brightness-110 text-slate-950 shadow-lg shadow-amber-500/20 transition cursor-pointer">
+              Switch Profile
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
@@ -1175,6 +1251,7 @@
       'use strict';
 
       const CUSTOM_CONFIG_STORAGE_KEY = 'signet_ring_custom_firebase_config_v1';
+      const KNOWN_PROFILES_STORAGE_KEY = 'signet_ring_known_profiles_v1';
       const DEFAULT_EMBEDDED_FIREBASE_CONFIG = {
         apiKey: "AIzaSyArH2affwo0VMiZUwOGx8qeQyE0fB05fZ4",
         authDomain: "the-signet-ring.firebaseapp.com",
@@ -1680,6 +1757,10 @@
           ? currentUser.email.split('@')[0].toUpperCase()
           : 'TRADER';
 
+        if (currentUser && currentUser.email) {
+          rememberProfileEmail(currentUser.email);
+        }
+
         if (headerTraderBadge) headerTraderBadge.textContent = traderHandle;
         if (footerTraderName) footerTraderName.textContent = traderHandle;
 
@@ -1739,12 +1820,26 @@
         renderAll();
       }
 
-      function saveLocalMirror() {
+      function getKnownProfiles() {
         try {
-          localStorage.setItem('signet_ring_trades_v1', JSON.stringify(state.trades));
-          localStorage.setItem('signet_ring_capital_v1', String(state.startingCapital));
+          const raw = localStorage.getItem(KNOWN_PROFILES_STORAGE_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
         } catch (e) {
-          console.warn('Local mirror save warning:', e);
+          return [];
+        }
+      }
+
+      function rememberProfileEmail(email) {
+        if (!email) return;
+        const normalized = email.trim().toLowerCase();
+        if (!normalized) return;
+        try {
+          const existing = getKnownProfiles().filter((e) => e !== normalized);
+          existing.unshift(normalized);
+          localStorage.setItem(KNOWN_PROFILES_STORAGE_KEY, JSON.stringify(existing.slice(0, 6)));
+        } catch (e) {
+          console.warn('Could not save known profile list:', e);
         }
       }
 
@@ -3079,6 +3174,162 @@
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Update Password';
               }
+            }
+          });
+        }
+
+        // One-Click Switch User Profile Button & Modal
+        const switchProfileHeaderBtn = document.getElementById('switchProfileHeaderBtn');
+        const switchProfileModal = document.getElementById('switchProfileModal');
+        const closeSwitchProfileModalBtn = document.getElementById('closeSwitchProfileModalBtn');
+        const cancelSwitchProfileBtn = document.getElementById('cancelSwitchProfileBtn');
+        const switchProfileForm = document.getElementById('switchProfileForm');
+        const switchProfileCreateBtn = document.getElementById('switchProfileCreateBtn');
+        const switchProfileEmailInput = document.getElementById('switchProfileEmailInput');
+        const switchProfilePasswordInput = document.getElementById('switchProfilePasswordInput');
+
+        const closeSwitchProfileModal = () => {
+          if (!switchProfileModal) return;
+          switchProfileModal.classList.add('hidden');
+          switchProfileModal.classList.remove('flex');
+          if (switchProfileForm) switchProfileForm.reset();
+        };
+
+        const renderKnownProfileChips = () => {
+          const section = document.getElementById('recentProfilesSection');
+          const listEl = document.getElementById('recentProfilesList');
+          if (!section || !listEl) return;
+          const profiles = getKnownProfiles();
+          if (profiles.length === 0) {
+            section.classList.add('hidden');
+            return;
+          }
+          section.classList.remove('hidden');
+          listEl.innerHTML = profiles
+            .map((em) => {
+              const handle = em.split('@')[0].toUpperCase();
+              const isCurrent = currentUser && currentUser.email && currentUser.email.toLowerCase() === em;
+              return `
+                <button
+                  type="button"
+                  data-quick-email="${escapeHtml(em)}"
+                  class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold border transition cursor-pointer ${
+                    isCurrent
+                      ? 'bg-amber-500/20 text-amber-300 border-amber-400/50'
+                      : 'bg-bgElevated hover:bg-slate-700 text-slate-300 border-borderSubtle'
+                  }"
+                >
+                  ${escapeHtml(handle)}${isCurrent ? ' (Current)' : ''}
+                </button>
+              `;
+            })
+            .join('');
+
+          listEl.querySelectorAll('[data-quick-email]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+              if (switchProfileEmailInput) {
+                switchProfileEmailInput.value = chip.dataset.quickEmail || '';
+              }
+              if (switchProfilePasswordInput) {
+                switchProfilePasswordInput.value = '';
+                switchProfilePasswordInput.focus();
+              }
+            });
+          });
+        };
+
+        if (switchProfileHeaderBtn && switchProfileModal) {
+          switchProfileHeaderBtn.addEventListener('click', () => {
+            const activeLabel = document.getElementById('switchProfileActiveLabel');
+            if (activeLabel) {
+              activeLabel.textContent = currentUser && currentUser.email
+                ? `Active: ${currentUser.email.split('@')[0].toUpperCase()} (${currentUser.email})`
+                : 'Active: Offline / Guest';
+            }
+            renderKnownProfileChips();
+            switchProfileModal.classList.remove('hidden');
+            switchProfileModal.classList.add('flex');
+            if (switchProfileEmailInput) {
+              switchProfileEmailInput.value = '';
+              switchProfileEmailInput.focus();
+            }
+          });
+        }
+
+        if (closeSwitchProfileModalBtn) {
+          closeSwitchProfileModalBtn.addEventListener('click', closeSwitchProfileModal);
+        }
+        if (cancelSwitchProfileBtn) {
+          cancelSwitchProfileBtn.addEventListener('click', closeSwitchProfileModal);
+        }
+        if (switchProfileModal) {
+          switchProfileModal.addEventListener('click', (e) => {
+            if (e.target.id === 'switchProfileModal') closeSwitchProfileModal();
+          });
+        }
+
+        if (switchProfileForm) {
+          switchProfileForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!auth) {
+              showToast('Cloud authentication is not initialized.', 'error');
+              return;
+            }
+            const email = (switchProfileEmailInput?.value || '').trim();
+            const pass = switchProfilePasswordInput?.value || '';
+            if (!email || !pass) {
+              showToast('Enter both the profile email and password.', 'error');
+              return;
+            }
+            const submitBtn = document.getElementById('submitSwitchProfileBtn');
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = 'Switching...';
+            }
+            try {
+              await signInWithEmailAndPassword(auth, email, pass);
+              rememberProfileEmail(email);
+              closeSwitchProfileModal();
+              enterDashboardFromWelcome();
+              showToast(`Switched to ${email.split('@')[0].toUpperCase()}'s profile!`, 'success');
+            } catch (err) {
+              showToast(`Profile switch failed: ${err.message}`, 'error');
+            } finally {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Switch Profile';
+              }
+            }
+          });
+        }
+
+        if (switchProfileCreateBtn) {
+          switchProfileCreateBtn.addEventListener('click', async () => {
+            if (!auth) {
+              showToast('Cloud authentication is not initialized.', 'error');
+              return;
+            }
+            const email = (switchProfileEmailInput?.value || '').trim();
+            const pass = switchProfilePasswordInput?.value || '';
+            if (!email || pass.length < 6) {
+              showToast('Enter a valid email and a password of at least 6 characters.', 'error');
+              return;
+            }
+            switchProfileCreateBtn.disabled = true;
+            try {
+              const cred = await createUserWithEmailAndPassword(auth, email, pass);
+              if (cred.user) {
+                localStorage.setItem(`signet_seeded_${cred.user.uid}`, 'true');
+                await batchSyncTradesToCloud([...SAMPLE_TRADES], false);
+              }
+              rememberProfileEmail(email);
+              closeSwitchProfileModal();
+              enterDashboardFromWelcome();
+              showToast(`Created & switched to ${email.split('@')[0].toUpperCase()}'s profile!`, 'success');
+            } catch (err) {
+              showToast(`Profile creation failed: ${err.message}`, 'error');
+            } finally {
+              switchProfileCreateBtn.disabled = false;
             }
           });
         }
