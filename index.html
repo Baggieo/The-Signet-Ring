@@ -4,21 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE SIGNET RING — Institutional Trading Journal & Analytics</title>
-
-  <!-- Fonts: Inter, JetBrains Mono, Cinzel & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -31,90 +22,31 @@
             serifEditorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
           },
           colors: {
-            bgBase: '#0b0e14',
-            bgCard: '#151a23',
-            bgElevated: '#1c2331',
-            borderSubtle: '#232a36',
-            accentBlue: '#3b82f6',
-            accentGold: '#d4af37',
-            goldLight: '#fbbf24',
-            goldAmber: '#f59e0b',
-            profit: '#10b981',
-            loss: '#f43f5e',
-            warn: '#f59e0b',
+            bgBase: '#0b0e14', bgCard: '#151a23', bgElevated: '#1c2331', borderSubtle: '#232a36',
+            accentGold: '#d4af37', goldLight: '#fbbf24', goldAmber: '#f59e0b', profit: '#10b981', loss: '#f43f5e', warn: '#f59e0b',
           },
         },
       },
     };
   </script>
-
   <style>
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0b0e14;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #232a36;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-    .signet-crest-glow {
-      filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.35));
-      transition: filter 0.3s ease, transform 0.3s ease;
-    }
-    .signet-crest-glow:hover {
-      filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.65));
-    }
-    @keyframes signetRingSpin3D {
-      0% {
-        transform: perspective(700px) rotateY(-22deg) rotateZ(-4deg);
-      }
-      50% {
-        transform: perspective(700px) rotateY(22deg) rotateZ(4deg);
-      }
-      100% {
-        transform: perspective(700px) rotateY(-22deg) rotateZ(-4deg);
-      }
-    }
-    .signet-ring-rotate {
-      animation: signetRingSpin3D 6s ease-in-out infinite;
-      transform-style: preserve-3d;
-    }
-    .signet-ring-rotate:hover {
-      animation-duration: 2.5s;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0e14; }
+    ::-webkit-scrollbar-thumb { background: #232a36; border-radius: 9999px; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .signet-crest-glow { filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.35)); transition: filter 0.3s ease, transform 0.3s ease; }
+    .signet-crest-glow:hover { filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.65)); }
   </style>
 </head>
 <body class="bg-bgBase text-slate-200 font-sans antialiased lg:h-screen lg:overflow-hidden min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
 
   <!-- Full-Screen Welcome Cover Page -->
-  <div
-    id="welcomeLandingPage"
-    class="fixed inset-0 z-50 h-dvh w-screen bg-[#0b0e14] flex flex-col justify-end items-center transition-opacity duration-500 select-none overflow-hidden"
-  >
-    <!-- Full-Bleed Edge-to-Edge Cover Photo -->
-    <img
-      id="welcomeHeroImg"
-      src="./cover.jpg?v=6"
-      alt="The Signet Ring — Gold & BTC Trading Cover"
-      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-    />
+  <div id="welcomeLandingPage" class="fixed inset-0 z-50 h-dvh w-screen bg-[#0b0e14] flex flex-col justify-end items-center transition-opacity duration-500 select-none overflow-hidden">
+    <img id="welcomeHeroImg" src="./cover.jpg?v=6" alt="The Signet Ring Cover" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
 
-    <!-- Clickable Circular Gold Signet Ring Crest Emblem Floating Over Lower Card -->
-    <div class="relative z-10 shrink-0 pb-6 sm:pb-10 px-4 flex flex-col items-center gap-3 w-full max-w-md">
-      <!-- Multi-User Trader Vault Login Card (Appears when Crest is Clicked) -->
-      <div
-        id="welcomeVaultAuthCard"
-        class="hidden w-full bg-[#0b0e14]/95 backdrop-blur-md border border-amber-400/50 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/90 space-y-3"
-      >
+    <div class="relative z-20 shrink-0 pb-6 sm:pb-10 px-4 flex flex-col items-center gap-3 w-full max-w-md">
+      <!-- Trader Vault Login Card -->
+      <div id="welcomeVaultAuthCard" class="hidden w-full bg-[#0b0e14]/95 backdrop-blur-md border border-amber-400/50 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/90 space-y-3">
         <div class="flex items-center justify-between border-b border-borderSubtle pb-2">
           <div class="flex items-center gap-2">
             <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
@@ -122,190 +54,61 @@
           </div>
           <span class="text-[10px] font-mono text-slate-400">Private Multi-User Sync</span>
         </div>
-
         <div class="space-y-2.5">
-          <input
-            id="welcomeEmailInput"
-            type="email"
-            placeholder="Trader Email (e.g. baggieo@gmail.com)"
-            autocomplete="email"
-            class="w-full bg-[#151a23] border border-borderSubtle rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
-          />
-          <input
-            id="welcomePasswordInput"
-            type="password"
-            placeholder="Vault Password (min 6 characters)"
-            autocomplete="current-password"
-            class="w-full bg-[#151a23] border border-borderSubtle rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
-          />
+          <input id="welcomeEmailInput" type="email" placeholder="Trader Email" autocomplete="email" class="w-full bg-[#151a23] border border-borderSubtle rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <input id="welcomePasswordInput" type="password" placeholder="Vault Password (min 6 characters)" autocomplete="current-password" class="w-full bg-[#151a23] border border-borderSubtle rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
         </div>
-
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button
-            id="welcomeSignInBtn"
-            type="button"
-            class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#D4AF37] hover:brightness-110 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 transition cursor-pointer"
-          >
-            Sign In
-          </button>
-          <button
-            id="welcomeCreateAccountBtn"
-            type="button"
-            class="py-2.5 px-3 rounded-xl bg-bgElevated hover:bg-slate-700 text-slate-200 border border-borderSubtle text-xs font-semibold transition cursor-pointer"
-          >
-            Create Account
-          </button>
+          <button id="welcomeSignInBtn" type="button" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#D4AF37] hover:brightness-110 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 transition cursor-pointer">Sign In</button>
+          <button id="welcomeCreateAccountBtn" type="button" class="py-2.5 px-3 rounded-xl bg-bgElevated hover:bg-slate-700 text-slate-200 border border-borderSubtle text-xs font-semibold transition cursor-pointer">Create Account</button>
         </div>
-
         <div class="text-center pt-1">
-          <button
-            id="welcomeContinueOfflineBtn"
-            type="button"
-            class="text-[11px] text-slate-400 hover:text-amber-300 underline decoration-dotted underline-offset-4 transition cursor-pointer"
-          >
-            Continue Offline (This Device Only)
-          </button>
+          <button id="welcomeContinueOfflineBtn" type="button" onclick="window.__enterSignetOffline && window.__enterSignetOffline()" class="text-[11px] text-slate-400 hover:text-amber-300 underline decoration-dotted underline-offset-4 transition cursor-pointer">Continue Offline (This Device Only)</button>
         </div>
       </div>
 
-      <button
-        id="enterJournalBtn"
-        type="button"
-        aria-label="Enter The Signet Ring Journal"
-        title="Click Crest to Sign In"
-        class="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-[#0b0e14] border-2 border-amber-400/70 flex items-center justify-center focus:outline-none transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer signet-crest-glow"
-      >
-        <img
-          id="welcomeCrestPhoto"
-          src="./crest.jpg?v=2"
-          alt="The Signet Ring Crest"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          class="w-full h-full object-cover object-center scale-[1.48] pointer-events-none"
-        />
-        <svg viewBox="0 0 240 240" style="display:none;" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxury Fluted Baroque Dollar-B Medallion Crest">
-          <defs>
-            <linearGradient id="welcomeMedallionGold" x1="12%" y1="10%" x2="88%" y2="90%">
-              <stop offset="0%" stop-color="#FFFBEB" />
-              <stop offset="22%" stop-color="#FDE68A" />
-              <stop offset="50%" stop-color="#EAB308" />
-              <stop offset="78%" stop-color="#B48118" />
-              <stop offset="100%" stop-color="#F59E0B" />
-            </linearGradient>
-            <linearGradient id="welcomeMedallionGoldBevel" x1="88%" y1="90%" x2="12%" y2="10%">
-              <stop offset="0%" stop-color="#FEF3C7" />
-              <stop offset="40%" stop-color="#CA8A04" />
-              <stop offset="80%" stop-color="#714806" />
-              <stop offset="100%" stop-color="#FDE047" />
-            </linearGradient>
-            <radialGradient id="welcomeMatteCore" cx="42%" cy="36%" r="68%">
-              <stop offset="0%" stop-color="#1f242d" />
-              <stop offset="65%" stop-color="#11141a" />
-              <stop offset="100%" stop-color="#07090d" />
-            </radialGradient>
-            <filter id="welcomeCoinRelief" x="-15%" y="-15%" width="130%" height="130%">
-              <feDropShadow dx="1" dy="2.5" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.88" />
-            </filter>
-          </defs>
-
-          <!-- Matte Charcoal/Obsidian Medallion Base -->
-          <circle cx="120" cy="120" r="118" fill="url(#welcomeMatteCore)" />
-
-          <!-- Outer Fluted Coin Bezel -->
-          <circle cx="120" cy="120" r="113" fill="none" stroke="url(#welcomeMedallionGold)" stroke-width="2.6" />
-          <circle cx="120" cy="120" r="106.5" fill="none" stroke="url(#welcomeMedallionGold)" stroke-width="8" stroke-dasharray="1.7 2.5" />
-          <circle cx="120" cy="120" r="100.5" fill="none" stroke="url(#welcomeMedallionGoldBevel)" stroke-width="2.2" />
-
-          <!-- Baroque Acanthus Scrollwork Ring -->
-          <g fill="none" stroke="url(#welcomeMedallionGold)" stroke-linecap="round">
-            <circle cx="120" cy="120" r="90" stroke-width="1.4" stroke-dasharray="16 8" opacity="0.65" />
-            <g transform="translate(120,120)">
-              <g transform="rotate(0)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
-              <g transform="rotate(45)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
-              <g transform="rotate(90)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
-              <g transform="rotate(135)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
-              <g transform="rotate(180)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
-              <g transform="rotate(225)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
-              <g transform="rotate(270)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
-              <g transform="rotate(315)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.1" /><path d="M -16,-84 C -10,-80 -4,-82 0,-87 C 4,-82 10,-80 16,-84" stroke-width="1.3" /><circle cx="-12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /><circle cx="12" cy="-91" r="1.4" fill="url(#welcomeMedallionGold)" /></g>
-            </g>
-          </g>
-
-          <!-- Inner Double-Stepped Gold Frame -->
-          <circle cx="120" cy="120" r="80" fill="none" stroke="url(#welcomeMedallionGoldBevel)" stroke-width="2" />
-          <circle cx="120" cy="120" r="76" fill="none" stroke="url(#welcomeMedallionGold)" stroke-width="1.6" />
-
-          <!-- Sculpted Gold 'B' with Single Centered Dollar ($) Vertical Bar -->
-          <g transform="translate(120,120) rotate(-10)" filter="url(#welcomeCoinRelief)">
-            <path
-              d="M -24,-42 L 6,-42 C 23,-42 34,-33 34,-20 C 34,-10 28,-4 18,-1 C 31,2 38,10 38,21 C 38,36 25,44 7,44 L -24,44 L -24,33 L -15,33 L -15,-31 L -24,-31 Z M -2,-30 L -2,-6 L 8,-6 C 17,-6 21,-10 21,-18 C 21,-26 16,-30 7,-30 Z M -2,5 L -2,33 L 9,33 C 19,33 24,28 24,19 C 24,10 18,5 8,5 Z"
-              fill="url(#welcomeMedallionGold)"
-              stroke="#FEF9C3"
-              stroke-width="0.9"
-              stroke-linejoin="round"
-            />
-            <rect x="-1.5" y="-56" width="9" height="114" rx="2.5" fill="url(#welcomeMedallionGold)" stroke="#FEF9C3" stroke-width="0.9" />
-          </g>
+      <!-- Clickable Crest Emblem -->
+      <button id="enterJournalBtn" type="button" onclick="document.getElementById('welcomeVaultAuthCard').classList.remove('hidden'); document.getElementById('welcomeEmailInput')?.focus();" aria-label="Enter The Signet Ring Journal" title="Click Crest to Sign In" class="group relative z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-[#0b0e14] border-2 border-amber-400/70 flex items-center justify-center focus:outline-none transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer signet-crest-glow">
+        <img id="welcomeCrestPhoto" src="./crest.jpg?v=2" alt="The Signet Ring Crest" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover object-center scale-[1.48] pointer-events-none" />
+        <svg viewBox="0 0 240 240" style="display:none;" class="w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="120" cy="120" r="118" fill="#11141a" />
+          <circle cx="120" cy="120" r="110" fill="none" stroke="#EAB308" stroke-width="3" />
+          <text x="120" y="142" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="bold" font-size="88" fill="#FBBF24">₿</text>
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- Subtle Ambient Signet Ring Watermark in Workspace Background -->
-  <div class="pointer-events-none fixed inset-0 flex items-center justify-center z-0 overflow-hidden opacity-[0.035]">
-    <svg viewBox="0 0 240 240" class="w-[620px] h-[620px] max-w-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="120" cy="120" r="112" fill="none" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 4" />
-      <circle cx="120" cy="120" r="98" fill="none" stroke="#D4AF37" stroke-width="2" />
-      <path d="M 74,92 C 56,110 54,144 70,160 C 86,176 136,170 164,144 C 180,130 182,106 166,92 L 156,102 C 166,112 164,128 150,138 C 128,156 90,160 79,148 C 70,138 72,116 84,102 Z" fill="none" stroke="#FBBF24" stroke-width="2.5" />
-      <circle cx="121" cy="104" r="42" fill="none" stroke="#FBBF24" stroke-width="2.5" />
-      <text x="121" y="116" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="bold" font-size="38" fill="#FBBF24">₿</text>
-    </svg>
-  </div>
-
-  <!-- Toast Notification Container -->
+  <!-- Toast & Modals -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Confirmation Dialog Modal -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="bg-bgCard border border-borderSubtle rounded-xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-start gap-3">
-        <div class="p-2.5 rounded-lg bg-rose-500/10 text-loss shrink-0">
-          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-        </div>
+        <div class="p-2.5 rounded-lg bg-rose-500/10 text-loss shrink-0"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
         <div>
           <h3 id="confirmTitle" class="text-base font-semibold text-white">Confirm Action</h3>
           <p id="confirmMessage" class="text-sm text-slate-400 mt-1">Are you sure you want to proceed?</p>
         </div>
       </div>
       <div class="flex justify-end gap-3 mt-6">
-        <button id="confirmCancelBtn" class="px-4 py-2 rounded-lg text-sm font-medium bg-bgElevated hover:bg-slate-700 text-slate-300 border border-borderSubtle transition">
-          Cancel
-        </button>
-        <button id="confirmProceedBtn" class="px-4 py-2 rounded-lg text-sm font-medium bg-rose-600 hover:bg-rose-500 text-white transition">
-          Confirm
-        </button>
+        <button id="confirmCancelBtn" class="px-4 py-2 rounded-lg text-sm font-medium bg-bgElevated hover:bg-slate-700 text-slate-300 border border-borderSubtle">Cancel</button>
+        <button id="confirmProceedBtn" class="px-4 py-2 rounded-lg text-sm font-medium bg-rose-600 hover:bg-rose-500 text-white">Confirm</button>
       </div>
     </div>
   </div>
 
-  <!-- Full-Resolution Chart Screenshot Lightbox Modal -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
     <div class="bg-bgCard border border-borderSubtle rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-borderSubtle bg-bgElevated/60">
-        <div class="flex items-center gap-2.5">
-          <span class="p-1.5 rounded-lg bg-amber-500/15 text-[#FBBF24]">
-            <i data-lucide="image" class="w-4 h-4"></i>
-          </span>
-          <div>
-            <h3 id="lightboxTitle" class="text-sm font-bold text-white">Trade Chart Execution</h3>
-            <p id="lightboxSubtitle" class="text-[11px] font-mono text-slate-400"></p>
-          </div>
+        <div>
+          <h3 id="lightboxTitle" class="text-sm font-bold text-white">Trade Chart Execution</h3>
+          <p id="lightboxSubtitle" class="text-[11px] font-mono text-slate-400"></p>
         </div>
-        <button id="closeLightboxBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-bgElevated transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <button id="closeLightboxBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-bgElevated"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-4 bg-[#07090d] flex-1 overflow-auto flex items-center justify-center">
-        <img id="lightboxImage" src="" alt="Trade Chart Screenshot" class="max-w-full max-h-[76vh] rounded-lg border border-borderSubtle object-contain shadow-xl" />
+        <img id="lightboxImage" src="" alt="Chart" class="max-w-full max-h-[76vh] rounded-lg border border-borderSubtle object-contain" />
       </div>
     </div>
   </div>
@@ -314,87 +117,19 @@
   <header class="sticky top-0 z-30 bg-bgBase/90 backdrop-blur-md border-b border-borderSubtle shrink-0">
     <div class="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-between gap-3 py-2.5">
-        <!-- Brand -->
         <div class="flex items-center gap-3.5">
-          <button
-            id="brandLogoHomeBtn"
-            type="button"
-            title="Return to Welcome Cover Page"
-            aria-label="Return to Welcome Cover Page"
-            class="w-12 h-12 rounded-full overflow-hidden bg-[#0b0e14] border border-amber-400/70 flex items-center justify-center shrink-0 signet-crest-glow cursor-pointer hover:scale-105 active:scale-95 transition-transform focus:outline-none"
-          >
-            <img
-              id="headerCrestPhoto"
-              src="./crest.jpg?v=2"
-              alt="The Signet Ring Crest"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-              class="w-full h-full object-cover object-center scale-[1.48] pointer-events-none"
-            />
-            <svg viewBox="0 0 240 240" style="display:none;" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luxury Fluted Baroque Dollar-B Medallion Crest">
-              <defs>
-                <linearGradient id="headerMedallionGold" x1="12%" y1="10%" x2="88%" y2="90%">
-                  <stop offset="0%" stop-color="#FFFBEB" />
-                  <stop offset="22%" stop-color="#FDE68A" />
-                  <stop offset="50%" stop-color="#EAB308" />
-                  <stop offset="78%" stop-color="#B48118" />
-                  <stop offset="100%" stop-color="#F59E0B" />
-                </linearGradient>
-                <linearGradient id="headerMedallionGoldBevel" x1="88%" y1="90%" x2="12%" y2="10%">
-                  <stop offset="0%" stop-color="#FEF3C7" />
-                  <stop offset="40%" stop-color="#CA8A04" />
-                  <stop offset="80%" stop-color="#714806" />
-                  <stop offset="100%" stop-color="#FDE047" />
-                </linearGradient>
-                <radialGradient id="headerMatteCore" cx="42%" cy="36%" r="68%">
-                  <stop offset="0%" stop-color="#1f242d" />
-                  <stop offset="65%" stop-color="#11141a" />
-                  <stop offset="100%" stop-color="#07090d" />
-                </radialGradient>
-              </defs>
-
-              <circle cx="120" cy="120" r="118" fill="url(#headerMatteCore)" />
-              <circle cx="120" cy="120" r="113" fill="none" stroke="url(#headerMedallionGold)" stroke-width="2.8" />
-              <circle cx="120" cy="120" r="106.5" fill="none" stroke="url(#headerMedallionGold)" stroke-width="8" stroke-dasharray="1.8 2.6" />
-              <circle cx="120" cy="120" r="100.5" fill="none" stroke="url(#headerMedallionGoldBevel)" stroke-width="2.2" />
-
-              <g fill="none" stroke="url(#headerMedallionGold)" stroke-linecap="round">
-                <g transform="translate(120,120)">
-                  <g transform="rotate(0)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
-                  <g transform="rotate(45)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
-                  <g transform="rotate(90)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
-                  <g transform="rotate(135)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
-                  <g transform="rotate(180)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
-                  <g transform="rotate(225)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
-                  <g transform="rotate(270)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
-                  <g transform="rotate(315)"><path d="M -22,-87 C -14,-96 -4,-94 0,-88 C 4,-94 14,-96 22,-87" stroke-width="2.2" /><circle cx="-12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /><circle cx="12" cy="-91" r="1.5" fill="url(#headerMedallionGold)" /></g>
-                </g>
-              </g>
-
-              <circle cx="120" cy="120" r="80" fill="none" stroke="url(#headerMedallionGoldBevel)" stroke-width="2" />
-              <circle cx="120" cy="120" r="76" fill="none" stroke="url(#headerMedallionGold)" stroke-width="1.6" />
-
-              <g transform="translate(120,120) rotate(-10)">
-                <path
-                  d="M -24,-42 L 6,-42 C 23,-42 34,-33 34,-20 C 34,-10 28,-4 18,-1 C 31,2 38,10 38,21 C 38,36 25,44 7,44 L -24,44 L -24,33 L -15,33 L -15,-31 L -24,-31 Z M -2,-30 L -2,-6 L 8,-6 C 17,-6 21,-10 21,-18 C 21,-26 16,-30 7,-30 Z M -2,5 L -2,33 L 9,33 C 19,33 24,28 24,19 C 24,10 18,5 8,5 Z"
-                  fill="url(#headerMedallionGold)"
-                  stroke="#FEF9C3"
-                  stroke-width="0.9"
-                  stroke-linejoin="round"
-                />
-                <rect x="-1.5" y="-56" width="9" height="114" rx="2.5" fill="url(#headerMedallionGold)" stroke="#FEF9C3" stroke-width="0.9" />
-              </g>
+          <button id="brandLogoHomeBtn" type="button" title="Return to Welcome Cover Page" class="w-12 h-12 rounded-full overflow-hidden bg-[#0b0e14] border border-amber-400/70 flex items-center justify-center shrink-0 signet-crest-glow cursor-pointer hover:scale-105 transition-transform">
+            <img src="./crest.jpg?v=2" alt="Crest" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover object-center scale-[1.48] pointer-events-none" />
+            <svg viewBox="0 0 240 240" style="display:none;" class="w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="120" cy="120" r="118" fill="#11141a" />
+              <circle cx="120" cy="120" r="110" fill="none" stroke="#EAB308" stroke-width="3" />
+              <text x="120" y="142" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="bold" font-size="88" fill="#FBBF24">₿</text>
             </svg>
           </button>
           <div>
             <div class="flex items-center gap-2.5">
-              <span class="font-serifDisplay font-bold uppercase tracking-[0.14em] text-lg sm:text-xl bg-gradient-to-r from-[#FFF3B0] via-[#FBBF24] to-[#D4AF37] bg-clip-text text-transparent drop-shadow-[0_1px_8px_rgba(251,191,36,0.25)]">THE SIGNET RING</span>
-              <button
-                id="switchProfileHeaderBtn"
-                type="button"
-                title="Switch User Profile"
-                aria-label="Switch User Profile"
-                class="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[#FBBF24] border border-[#D4AF37]/40 hover:border-amber-300 shadow-sm transition cursor-pointer"
-              >
+              <span class="font-serifDisplay font-bold uppercase tracking-[0.14em] text-lg sm:text-xl bg-gradient-to-r from-[#FFF3B0] via-[#FBBF24] to-[#D4AF37] bg-clip-text text-transparent">THE SIGNET RING</span>
+              <button id="switchProfileHeaderBtn" type="button" class="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[#FBBF24] border border-[#D4AF37]/40 transition cursor-pointer">
                 <i data-lucide="user-round-cog" class="w-3 h-3"></i>
                 <span id="headerTraderBadge">TRADER</span>
                 <i data-lucide="chevrons-up-down" class="w-3 h-3 opacity-80"></i>
@@ -404,5 +139,41 @@
           </div>
         </div>
 
-        <!-- Navigation Tabs -->
-        <nav class="flex items-center gap-1 bg-bgCard p-1 rounded-xl
+        <nav class="flex items-center gap-1 bg-bgCard p-1 rounded-xl border border-borderSubtle overflow-x-auto max-w-full">
+          <button data-tab="dashboard" class="nav-tab active flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-gradient-to-r from-[#F59E0B] to-[#D4AF37] text-slate-950">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i><span>Dashboard & Analytics</span>
+          </button>
+          <button data-tab="log" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-amber-300 hover:bg-bgElevated transition whitespace-nowrap">
+            <i data-lucide="list-ordered" class="w-3.5 h-3.5 text-[#D4AF37]"></i><span>Trade Log</span>
+            <span id="navTradeCount" class="text-[11px] px-1.5 rounded-full bg-bgElevated text-slate-300">0</span>
+          </button>
+          <button data-tab="psychology" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-amber-300 hover:bg-bgElevated transition whitespace-nowrap">
+            <i data-lucide="brain-circuit" class="w-3.5 h-3.5 text-[#D4AF37]"></i><span>Strategy & Psychology</span>
+          </button>
+          <button data-tab="data" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-amber-300 hover:bg-bgElevated transition whitespace-nowrap">
+            <i data-lucide="database" class="w-3.5 h-3.5 text-[#D4AF37]"></i><span>Import / Export</span>
+          </button>
+        </nav>
+
+        <button id="openNewTradeBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D4AF37] hover:brightness-110 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-amber-500/25 cursor-pointer">
+          <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i><span>Log New Trade</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="relative z-10 flex-1 min-h-0 max-w-[1720px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col">
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel flex-1 min-h-0 flex flex-col gap-3">
+      <div class="shrink-0 flex flex-wrap items-center justify-between gap-2.5 bg-bgCard border border-borderSubtle rounded-xl px-4 py-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="dashAssetFilter" class="bg-bgElevated border border-borderSubtle text-xs text-slate-200 rounded-lg px-3 py-1.5">
+            <option value="ALL">All Asset Classes</option><option value="Stocks">Stocks</option><option value="Crypto">Crypto</option><option value="Forex">Forex</option><option value="Futures">Futures</option><option value="Options">Options</option>
+          </select>
+          <select id="dashTimeFilter" class="bg-bgElevated border border-borderSubtle text-xs text-slate-200 rounded-lg px-3 py-1.5">
+            <option value="ALL">All Time</option><option value="30D">Last 30 Days</option><option value="90D">Last 90 Days</option><option value="YTD">Year to Date</option>
+          </select>
+          <div class="flex items-center gap-2 pl-2 border-l border-borderSubtle">
+            <label for="startingCapitalInput" class="text
