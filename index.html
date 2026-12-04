@@ -40,45 +40,6 @@
 </head>
 <body class="bg-bgBase text-slate-200 font-sans antialiased lg:h-screen lg:overflow-hidden min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
 
-  <!-- Full-Screen Welcome Cover Page -->
-  <div id="welcomeLandingPage" class="fixed inset-0 z-50 h-dvh w-screen bg-[#0b0e14] flex flex-col justify-end items-center transition-opacity duration-500 select-none overflow-hidden">
-    <img id="welcomeHeroImg" src="./cover.jpg?v=6" alt="The Signet Ring Cover" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
-
-    <div class="relative z-20 shrink-0 pb-6 sm:pb-10 px-4 flex flex-col items-center gap-3 w-full max-w-md">
-      <!-- Trader Vault Login Card -->
-      <div id="welcomeVaultAuthCard" class="hidden w-full bg-[#0b0e14]/95 backdrop-blur-md border border-amber-400/50 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/90 space-y-3">
-        <div class="flex items-center justify-between border-b border-borderSubtle pb-2">
-          <div class="flex items-center gap-2">
-            <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
-            <span class="font-serifDisplay text-xs font-bold tracking-wider text-amber-300 uppercase">Trader Vault Login</span>
-          </div>
-          <span class="text-[10px] font-mono text-slate-400">Private Multi-User Sync</span>
-        </div>
-        <div class="space-y-2.5">
-          <input id="welcomeEmailInput" type="email" placeholder="Trader Email" autocomplete="email" class="w-full bg-[#151a23] border border-borderSubtle rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
-          <input id="welcomePasswordInput" type="password" placeholder="Vault Password (min 6 characters)" autocomplete="current-password" class="w-full bg-[#151a23] border border-borderSubtle rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
-        </div>
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button id="welcomeSignInBtn" type="button" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#D4AF37] hover:brightness-110 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 transition cursor-pointer">Sign In</button>
-          <button id="welcomeCreateAccountBtn" type="button" class="py-2.5 px-3 rounded-xl bg-bgElevated hover:bg-slate-700 text-slate-200 border border-borderSubtle text-xs font-semibold transition cursor-pointer">Create Account</button>
-        </div>
-        <div class="text-center pt-1">
-          <button id="welcomeContinueOfflineBtn" type="button" onclick="window.__enterSignetOffline && window.__enterSignetOffline()" class="text-[11px] text-slate-400 hover:text-amber-300 underline decoration-dotted underline-offset-4 transition cursor-pointer">Continue Offline (This Device Only)</button>
-        </div>
-      </div>
-
-      <!-- Clickable Crest Emblem -->
-      <button id="enterJournalBtn" type="button" onclick="document.getElementById('welcomeVaultAuthCard').classList.remove('hidden'); document.getElementById('welcomeEmailInput')?.focus();" aria-label="Enter The Signet Ring Journal" title="Click Crest to Sign In" class="group relative z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-[#0b0e14] border-2 border-amber-400/70 flex items-center justify-center focus:outline-none transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer signet-crest-glow">
-        <img id="welcomeCrestPhoto" src="./crest.jpg?v=2" alt="The Signet Ring Crest" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover object-center scale-[1.48] pointer-events-none" />
-        <svg viewBox="0 0 240 240" style="display:none;" class="w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="120" cy="120" r="118" fill="#11141a" />
-          <circle cx="120" cy="120" r="110" fill="none" stroke="#EAB308" stroke-width="3" />
-          <text x="120" y="142" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="bold" font-size="88" fill="#FBBF24">₿</text>
-        </svg>
-      </button>
-    </div>
-  </div>
-
   <!-- Toast & Modals -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -118,18 +79,18 @@
     <div class="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-between gap-3 py-2.5">
         <div class="flex items-center gap-3.5">
-          <button id="brandLogoHomeBtn" type="button" title="Return to Welcome Cover Page" class="w-12 h-12 rounded-full overflow-hidden bg-[#0b0e14] border border-amber-400/70 flex items-center justify-center shrink-0 signet-crest-glow cursor-pointer hover:scale-105 transition-transform">
+          <div class="w-12 h-12 rounded-full overflow-hidden bg-[#0b0e14] border border-amber-400/70 flex items-center justify-center shrink-0 signet-crest-glow">
             <img src="./crest.jpg?v=2" alt="Crest" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover object-center scale-[1.48] pointer-events-none" />
             <svg viewBox="0 0 240 240" style="display:none;" class="w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="120" cy="120" r="118" fill="#11141a" />
               <circle cx="120" cy="120" r="110" fill="none" stroke="#EAB308" stroke-width="3" />
               <text x="120" y="142" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="bold" font-size="88" fill="#FBBF24">₿</text>
             </svg>
-          </button>
+          </div>
           <div>
             <div class="flex items-center gap-2.5">
               <span class="font-serifDisplay font-bold uppercase tracking-[0.14em] text-lg sm:text-xl bg-gradient-to-r from-[#FFF3B0] via-[#FBBF24] to-[#D4AF37] bg-clip-text text-transparent">THE SIGNET RING</span>
-              <button id="switchProfileHeaderBtn" type="button" class="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[#FBBF24] border border-[#D4AF37]/40 transition cursor-pointer">
+              <button id="switchProfileHeaderBtn" type="button" title="Sign In or Switch Trader Profile" class="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[#FBBF24] border border-[#D4AF37]/40 transition cursor-pointer">
                 <i data-lucide="user-round-cog" class="w-3 h-3"></i>
                 <span id="headerTraderBadge">TRADER</span>
                 <i data-lucide="chevrons-up-down" class="w-3 h-3 opacity-80"></i>
@@ -176,4 +137,36 @@
             <option value="ALL">All Time</option><option value="30D">Last 30 Days</option><option value="90D">Last 90 Days</option><option value="YTD">Year to Date</option>
           </select>
           <div class="flex items-center gap-2 pl-2 border-l border-borderSubtle">
-            <label for="startingCapitalInput" class="text
+            <label for="startingCapitalInput" class="text-xs text-slate-400">Account Base ($):</label>
+            <input id="startingCapitalInput" type="number" step="1000" value="50000" class="w-28 bg-bgElevated border border-borderSubtle text-xs font-mono text-white rounded-lg px-2.5 py-1.5" />
+          </div>
+          <button type="button" id="cloudStatusPill" class="flex items-center gap-2 pl-2 border-l border-borderSubtle text-xs hover:text-amber-300 cursor-pointer">
+            <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="cloudStatusText" class="font-mono text-slate-300 underline decoration-dotted">Tap to Sign In (Sync Devices)</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="openChangePasswordBtn" type="button" class="hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-bgElevated hover:bg-amber-500/15 text-slate-200 border border-borderSubtle cursor-pointer">
+            <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i><span>Change Password</span>
+          </button>
+          <button id="dashboardSignOutBtn" type="button" class="hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-bgElevated hover:bg-rose-500/20 text-slate-200 border border-borderSubtle cursor-pointer">
+            <i data-lucide="log-out" class="w-3.5 h-3.5 text-amber-400"></i><span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="shrink-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="bg-bgCard border border-borderSubtle rounded-xl p-3">
+          <div class="flex items-center justify-between"><span class="text-[11px] uppercase tracking-wider text-slate-400">Net Realized P&L</span><i data-lucide="wallet" class="w-3.5 h-3.5 text-profit"></i></div>
+          <div id="kpiNetPnl" class="text-xl font-bold font-mono tabular-nums text-white mt-1.5">$0.00</div>
+          <div class="flex items-center gap-2 mt-0.5"><span id="kpiNetPnlPct" class="text-[11px] font-mono px-1.5 rounded bg-emerald-500/15 text-profit">+0.00%</span><span id="kpiTotalTrades" class="text-[11px] text-slate-400">0 trades</span></div>
+        </div>
+        <div class="bg-bgCard border border-borderSubtle rounded-xl p-3">
+          <div class="flex items-center justify-between"><span class="text-[11px] uppercase tracking-wider text-slate-400">Win Rate</span><i data-lucide="target" class="w-3.5 h-3.5 text-blue-400"></i></div>
+          <div id="kpiWinRate" class="text-xl font-bold font-mono tabular-nums text-white mt-1.5">0.0%</div>
+          <div id="kpiWinLossCount" class="text-[11px] font-mono text-slate-400 mt-0.5">0W / 0L / 0BE</div>
+        </div>
+        <div class="bg-bgCard border border-borderSubtle rounded-xl p-3">
+          <div class="flex items-center justify-between"><span class="text-[11px] uppercase tracking-wider text-slate-400">Profit Factor</span><i data-lucide="scale" class="w-3.5 h-3.5 text-indigo-400"></i></div>
+          <div id="kpiProfitFactor" class="text-xl font-
