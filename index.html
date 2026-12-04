@@ -970,7 +970,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-6 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Entry Price *</label>
             <input id="fieldEntry" type="number" step="any" min="0" placeholder="0.00" required class="w-full bg-bgElevated border border-borderSubtle rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-blue-500" />
@@ -987,13 +987,9 @@
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Stop Loss (for R)</label>
             <input id="fieldStop" type="number" step="any" min="0" placeholder="Optional" class="w-full bg-bgElevated border border-borderSubtle rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-blue-500" />
           </div>
-          <div>
+          <div class="col-span-2 sm:col-span-1">
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Fees / Comm ($)</label>
             <input id="fieldFees" type="number" step="any" min="0" value="0" class="w-full bg-bgElevated border border-borderSubtle rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-blue-500" />
-          </div>
-          <div class="col-span-2 sm:col-span-1">
-            <label class="block text-xs font-medium text-amber-300 mb-1.5" title="Leave blank to auto-calculate from Entry, Exit & Size, or type exact Net P&L">Manual Net P&L ($)</label>
-            <input id="fieldManualNetPnl" type="number" step="any" placeholder="Auto" class="w-full bg-bgElevated border border-amber-400/40 rounded-lg px-3 py-2 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
           </div>
         </div>
 
@@ -1309,7 +1305,6 @@
           quantity: 200,
           stopLoss: 135.50,
           fees: 4.00,
-          manualNetPnl: null,
           strategy: 'Breakout',
           emotion: 'Disciplined',
           rating: 5,
@@ -1328,7 +1323,6 @@
           quantity: 0.2,
           stopLoss: 90000,
           fees: 12.50,
-          manualNetPnl: null,
           strategy: 'Liquidity Sweep',
           emotion: 'Patient Entry',
           rating: 5,
@@ -1347,7 +1341,6 @@
           quantity: 100000,
           stopLoss: 1.0935,
           fees: 7.00,
-          manualNetPnl: null,
           strategy: 'Reversal',
           emotion: 'FOMO',
           rating: 2,
@@ -1366,7 +1359,6 @@
           quantity: 50,
           stopLoss: 2700.00,
           fees: 10.00,
-          manualNetPnl: null,
           strategy: 'Liquidity Sweep',
           emotion: 'Disciplined',
           rating: 5,
@@ -1385,7 +1377,6 @@
           quantity: 0.25,
           stopLoss: 95600,
           fees: 15.00,
-          manualNetPnl: null,
           strategy: 'VWAP Reclaim',
           emotion: 'Early Exit',
           rating: 3,
@@ -1404,7 +1395,6 @@
           quantity: 200,
           stopLoss: 221.80,
           fees: 2.00,
-          manualNetPnl: null,
           strategy: 'Pullback',
           emotion: 'Disciplined',
           rating: 4,
@@ -1423,7 +1413,6 @@
           quantity: 4,
           stopLoss: 20880,
           fees: 12.00,
-          manualNetPnl: null,
           strategy: 'Momentum Scalp',
           emotion: 'Revenge Trade',
           rating: 1,
@@ -1442,7 +1431,6 @@
           quantity: 200,
           stopLoss: 138.00,
           fees: 4.00,
-          manualNetPnl: null,
           strategy: 'Earnings Gap',
           emotion: 'Patient Entry',
           rating: 5,
@@ -1461,7 +1449,6 @@
           quantity: 50,
           stopLoss: 232.00,
           fees: 8.00,
-          manualNetPnl: null,
           strategy: 'Breakout',
           emotion: 'Disciplined',
           rating: 4,
@@ -1480,7 +1467,6 @@
           quantity: 100,
           stopLoss: 589.50,
           fees: 3.00,
-          manualNetPnl: null,
           strategy: 'Liquidity Sweep',
           emotion: 'Disciplined',
           rating: 5,
@@ -1499,7 +1485,6 @@
           quantity: 40,
           stopLoss: 2668.00,
           fees: 8.00,
-          manualNetPnl: null,
           strategy: 'Liquidity Sweep',
           emotion: 'Patient Entry',
           rating: 5,
@@ -1518,7 +1503,6 @@
           quantity: 200,
           stopLoss: 150.00,
           fees: 4.00,
-          manualNetPnl: null,
           strategy: 'VWAP Reclaim',
           emotion: 'Disciplined',
           rating: 4,
@@ -1537,7 +1521,6 @@
           quantity: 0.4,
           stopLoss: 94000,
           fees: 18.00,
-          manualNetPnl: null,
           strategy: 'Liquidity Sweep',
           emotion: 'Disciplined',
           rating: 5,
@@ -1555,17 +1538,9 @@
         const stop = trade.stopLoss !== null && trade.stopLoss !== undefined && trade.stopLoss !== '' ? Number(trade.stopLoss) : null;
         const isLong = trade.direction === 'Long';
 
-        const hasManualPnl =
-          trade.manualNetPnl !== null &&
-          trade.manualNetPnl !== undefined &&
-          String(trade.manualNetPnl).trim() !== '' &&
-          !Number.isNaN(Number(trade.manualNetPnl));
-
         const priceDiff = isLong ? (exit - entry) : (entry - exit);
-        const autoGrossPnl = priceDiff * qty;
-        const netPnl = hasManualPnl ? Number(trade.manualNetPnl) : (autoGrossPnl - fees);
-        const grossPnl = hasManualPnl ? (netPnl + fees) : autoGrossPnl;
-
+        const grossPnl = priceDiff * qty;
+        const netPnl = grossPnl - fees;
         const positionCost = entry * qty;
         const returnPct = positionCost > 0 ? (netPnl / positionCost) * 100 : 0;
 
@@ -1578,7 +1553,7 @@
           }
         }
 
-        return { grossPnl, netPnl, returnPct, rMultiple, isManualPnl: hasManualPnl };
+        return { grossPnl, netPnl, returnPct, rMultiple };
       }
 
       function computePortfolioStats(trades, baseCapital) {
@@ -1822,15 +1797,6 @@
             authBadge.textContent = 'Offline Storage';
             if (signOutBtn) signOutBtn.classList.add('hidden');
           }
-        }
-      }
-
-      function saveLocalMirror() {
-        try {
-          localStorage.setItem('signet_ring_trades_v1', JSON.stringify(state.trades));
-          localStorage.setItem('signet_ring_capital_v1', String(state.startingCapital));
-        } catch (e) {
-          console.warn('Local storage mirror skipped:', e);
         }
       }
 
@@ -2474,10 +2440,7 @@
                 <td class="py-3 px-3 text-right font-mono text-xs text-slate-300 whitespace-nowrap">${Number(t.quantity).toLocaleString()}</td>
                 <td class="py-3 px-3 text-right font-mono text-xs font-semibold ${rClass} whitespace-nowrap">${rText}</td>
                 <td class="py-3 px-4 text-right font-mono text-xs font-bold ${pnlClass} whitespace-nowrap">
-                  <div>
-                    ${formatCurrency(m.netPnl, true)}
-                    ${m.isManualPnl ? '<span title="Manually Edited Net P&L" class="ml-1 text-[9px] font-sans uppercase px-1 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">Edited</span>' : ''}
-                  </div>
+                  <div>${formatCurrency(m.netPnl, true)}</div>
                   <div class="text-[10px] font-normal opacity-80">${m.returnPct >= 0 ? '+' : ''}${m.returnPct.toFixed(2)}%</div>
                 </td>
                 <td class="py-3 px-3 whitespace-nowrap">
@@ -2488,7 +2451,7 @@
                 <td class="py-3 px-3 text-center whitespace-nowrap">${chartCellHtml}</td>
                 <td class="py-3 px-4 text-right whitespace-nowrap">
                   <div class="inline-flex items-center gap-1">
-                    <button type="button" data-action="edit" data-id="${escapeHtml(t.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-bgElevated transition" title="Edit Trade & P&L">
+                    <button type="button" data-action="edit" data-id="${escapeHtml(t.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-bgElevated transition" title="Edit Trade">
                       <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                     </button>
                     <button type="button" data-action="delete" data-id="${escapeHtml(t.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-loss hover:bg-rose-500/10 transition" title="Delete Trade">
@@ -2657,7 +2620,6 @@
       }
 
       function updateModalLiveTelemetry() {
-        const manualVal = document.getElementById('fieldManualNetPnl').value;
         const mockTrade = {
           direction: document.getElementById('fieldDirection').value,
           entryPrice: document.getElementById('fieldEntry').value,
@@ -2665,12 +2627,11 @@
           quantity: document.getElementById('fieldQty').value,
           stopLoss: document.getElementById('fieldStop').value,
           fees: document.getElementById('fieldFees').value,
-          manualNetPnl: manualVal !== '' ? Number(manualVal) : null,
         };
         const m = calculateTradeMetrics(mockTrade);
 
         const pnlEl = document.getElementById('liveNetPnl');
-        pnlEl.textContent = formatCurrency(m.netPnl, true) + (m.isManualPnl ? ' (Manual)' : '');
+        pnlEl.textContent = formatCurrency(m.netPnl, true);
         pnlEl.className = `text-lg font-bold font-mono tabular-nums ${
           m.netPnl > 0 ? 'text-profit' : m.netPnl < 0 ? 'text-loss' : 'text-slate-200'
         }`;
@@ -2761,10 +2722,6 @@
           document.getElementById('fieldQty').value = tradeToEdit.quantity ?? '';
           document.getElementById('fieldStop').value = tradeToEdit.stopLoss ?? '';
           document.getElementById('fieldFees').value = tradeToEdit.fees ?? 0;
-          document.getElementById('fieldManualNetPnl').value =
-            tradeToEdit.manualNetPnl !== null && tradeToEdit.manualNetPnl !== undefined
-              ? tradeToEdit.manualNetPnl
-              : '';
           document.getElementById('fieldStrategy').value = tradeToEdit.strategy || 'Breakout';
           document.getElementById('fieldEmotion').value = tradeToEdit.emotion || 'Disciplined';
           setModalRating(tradeToEdit.rating || 4);
@@ -2784,7 +2741,6 @@
           document.getElementById('fieldQty').value = '';
           document.getElementById('fieldStop').value = '';
           document.getElementById('fieldFees').value = '0';
-          document.getElementById('fieldManualNetPnl').value = '';
           document.getElementById('fieldStrategy').value = 'Liquidity Sweep';
           document.getElementById('fieldEmotion').value = 'Disciplined';
           setModalRating(5);
@@ -2847,7 +2803,7 @@
         const headers = [
           'ID', 'Date', 'Symbol', 'AssetClass', 'Direction',
           'EntryPrice', 'ExitPrice', 'Quantity', 'StopLoss', 'Fees',
-          'ManualNetPnL', 'GrossPnL', 'NetPnL', 'ReturnPct', 'RMultiple',
+          'GrossPnL', 'NetPnL', 'ReturnPct', 'RMultiple',
           'Strategy', 'Emotion', 'Rating', 'SignetSealed', 'Notes'
         ];
         const rows = state.trades.map((t) => {
@@ -2863,7 +2819,6 @@
             t.quantity,
             t.stopLoss ?? '',
             t.fees ?? 0,
-            m.isManualPnl ? Number(t.manualNetPnl).toFixed(2) : '',
             m.grossPnl.toFixed(2),
             m.netPnl.toFixed(2),
             m.returnPct.toFixed(2),
@@ -3543,7 +3498,7 @@
           btn.addEventListener('click', () => setModalRating(btn.dataset.star));
         });
 
-        ['fieldEntry', 'fieldExit', 'fieldQty', 'fieldStop', 'fieldFees', 'fieldManualNetPnl'].forEach((id) => {
+        ['fieldEntry', 'fieldExit', 'fieldQty', 'fieldStop', 'fieldFees'].forEach((id) => {
           document.getElementById(id).addEventListener('input', updateModalLiveTelemetry);
         });
 
@@ -3601,7 +3556,6 @@
           e.preventDefault();
           const existingId = document.getElementById('tradeIdField').value;
           const existingTrade = existingId ? state.trades.find((t) => t.id === existingId) : null;
-          const manualPnlRaw = document.getElementById('fieldManualNetPnl').value.trim();
 
           const tradeObj = {
             id: existingId || `trd_${Date.now()}`,
@@ -3614,7 +3568,6 @@
             quantity: Number(document.getElementById('fieldQty').value),
             stopLoss: document.getElementById('fieldStop').value ? Number(document.getElementById('fieldStop').value) : null,
             fees: Number(document.getElementById('fieldFees').value) || 0,
-            manualNetPnl: manualPnlRaw !== '' ? Number(manualPnlRaw) : null,
             strategy: document.getElementById('fieldStrategy').value.trim() || 'Breakout',
             emotion: document.getElementById('fieldEmotion').value,
             rating: Number(document.getElementById('fieldRating').value) || 4,
