@@ -452,11 +452,7 @@
         <div class="flex items-center gap-2">
           <button id="clearSampleBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            <span>Clear Sample Data</span>
-          </button>
-          <button id="restoreSampleBtn" class="hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 transition">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            <span>Load Sample Trades</span>
+            <span>Clear All Trades</span>
           </button>
           <button id="openChangePasswordBtn" type="button" class="hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-bgElevated hover:bg-amber-500/15 text-slate-200 hover:text-amber-300 border border-borderSubtle hover:border-amber-400/40 transition cursor-pointer" title="Update your profile vault password">
             <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
@@ -1269,243 +1265,6 @@
         },
       };
 
-      const SAMPLE_TRADES = [
-        {
-          id: 'trd_1001',
-          date: '2026-11-02T10:15',
-          symbol: 'NVDA',
-          assetClass: 'Stocks',
-          direction: 'Long',
-          entryPrice: 138.50,
-          exitPrice: 144.20,
-          quantity: 200,
-          stopLoss: 135.50,
-          fees: 4.00,
-          strategy: 'Breakout',
-          emotion: 'Disciplined',
-          rating: 5,
-          signetSealed: true,
-          screenshot: null,
-          notes: 'Clean opening range breakout above pre-market high with strong institutional volume confirmation.'
-        },
-        {
-          id: 'trd_1002',
-          date: '2026-11-03T14:30',
-          symbol: 'BTC/USD',
-          assetClass: 'Crypto',
-          direction: 'Long',
-          entryPrice: 91200,
-          exitPrice: 93650,
-          quantity: 0.2,
-          stopLoss: 90000,
-          fees: 12.50,
-          strategy: 'Liquidity Sweep',
-          emotion: 'Patient Entry',
-          rating: 5,
-          signetSealed: true,
-          screenshot: null,
-          notes: 'Waited for London session sweep below equal lows before entering on 15m market structure shift.'
-        },
-        {
-          id: 'trd_1003',
-          date: '2026-11-05T09:45',
-          symbol: 'EUR/USD',
-          assetClass: 'Forex',
-          direction: 'Short',
-          entryPrice: 1.0885,
-          exitPrice: 1.0942,
-          quantity: 100000,
-          stopLoss: 1.0935,
-          fees: 7.00,
-          strategy: 'Reversal',
-          emotion: 'FOMO',
-          rating: 2,
-          signetSealed: false,
-          screenshot: null,
-          notes: 'Shorted ahead of NY liquidity sweep without waiting for displacement. Lesson: let manipulation finish.'
-        },
-        {
-          id: 'trd_1004',
-          date: '2026-11-06T11:20',
-          symbol: 'XAU/USD',
-          assetClass: 'Futures',
-          direction: 'Long',
-          entryPrice: 2715.00,
-          exitPrice: 2745.50,
-          quantity: 50,
-          stopLoss: 2700.00,
-          fees: 10.00,
-          strategy: 'Liquidity Sweep',
-          emotion: 'Disciplined',
-          rating: 5,
-          signetSealed: true,
-          screenshot: null,
-          notes: 'Gold raided Asian lows at NY open, reclaimed VWAP, and expanded cleanly into daily FVG target.'
-        },
-        {
-          id: 'trd_1005',
-          date: '2026-11-09T15:10',
-          symbol: 'BTC/USD',
-          assetClass: 'Crypto',
-          direction: 'Short',
-          entryPrice: 94800,
-          exitPrice: 94620,
-          quantity: 0.25,
-          stopLoss: 95600,
-          fees: 15.00,
-          strategy: 'VWAP Reclaim',
-          emotion: 'Early Exit',
-          rating: 3,
-          signetSealed: false,
-          screenshot: null,
-          notes: 'Scratched position early before CPI volatility; thesis later played out to full 2.5R.'
-        },
-        {
-          id: 'trd_1006',
-          date: '2026-11-11T10:05',
-          symbol: 'AAPL',
-          assetClass: 'Stocks',
-          direction: 'Long',
-          entryPrice: 224.00,
-          exitPrice: 228.40,
-          quantity: 200,
-          stopLoss: 221.80,
-          fees: 2.00,
-          strategy: 'Pullback',
-          emotion: 'Disciplined',
-          rating: 4,
-          signetSealed: true,
-          screenshot: null,
-          notes: 'Textbook 20 EMA pullback on 1H timeframe with tight 1R stop.'
-        },
-        {
-          id: 'trd_1007',
-          date: '2026-11-12T13:40',
-          symbol: 'NQ',
-          assetClass: 'Futures',
-          direction: 'Long',
-          entryPrice: 20950,
-          exitPrice: 20820,
-          quantity: 4,
-          stopLoss: 20880,
-          fees: 12.00,
-          strategy: 'Momentum Scalp',
-          emotion: 'Revenge Trade',
-          rating: 1,
-          signetSealed: false,
-          screenshot: null,
-          notes: 'Re-entered immediately after initial stop out during afternoon chop.'
-        },
-        {
-          id: 'trd_1008',
-          date: '2026-11-14T10:30',
-          symbol: 'NVDA',
-          assetClass: 'Stocks',
-          direction: 'Long',
-          entryPrice: 141.00,
-          exitPrice: 147.85,
-          quantity: 200,
-          stopLoss: 138.00,
-          fees: 4.00,
-          strategy: 'Earnings Gap',
-          emotion: 'Patient Entry',
-          rating: 5,
-          signetSealed: true,
-          screenshot: null,
-          notes: 'Held full size through morning consolidation; scaled out at +2.28R.'
-        },
-        {
-          id: 'trd_1009',
-          date: '2026-11-17T11:50',
-          symbol: 'SOL/USD',
-          assetClass: 'Crypto',
-          direction: 'Long',
-          entryPrice: 238.00,
-          exitPrice: 232.00,
-          quantity: 50,
-          stopLoss: 232.00,
-          fees: 8.00,
-          strategy: 'Breakout',
-          emotion: 'Disciplined',
-          rating: 4,
-          signetSealed: false,
-          screenshot: null,
-          notes: 'Valid breakout setup that failed due to BTC dominance spike; honored hard stop at -1R.'
-        },
-        {
-          id: 'trd_1010',
-          date: '2026-11-19T09:55',
-          symbol: 'META',
-          assetClass: 'Stocks',
-          direction: 'Short',
-          entryPrice: 584.00,
-          exitPrice: 572.50,
-          quantity: 100,
-          stopLoss: 589.50,
-          fees: 3.00,
-          strategy: 'Liquidity Sweep',
-          emotion: 'Disciplined',
-          rating: 5,
-          signetSealed: true,
-          screenshot: null,
-          notes: 'Previous day high swept at 9:45 AM; entered short on bearish engulfing retest.'
-        },
-        {
-          id: 'trd_1011',
-          date: '2026-11-21T14:15',
-          symbol: 'XAU/USD',
-          assetClass: 'Futures',
-          direction: 'Long',
-          entryPrice: 2680.00,
-          exitPrice: 2708.00,
-          quantity: 40,
-          stopLoss: 2668.00,
-          fees: 8.00,
-          strategy: 'Liquidity Sweep',
-          emotion: 'Patient Entry',
-          rating: 5,
-          signetSealed: true,
-          screenshot: null,
-          notes: 'Clean NY killzone reversal off weekly discount order block.'
-        },
-        {
-          id: 'trd_1012',
-          date: '2026-11-24T10:40',
-          symbol: 'AMD',
-          assetClass: 'Stocks',
-          direction: 'Long',
-          entryPrice: 152.20,
-          exitPrice: 156.80,
-          quantity: 200,
-          stopLoss: 150.00,
-          fees: 4.00,
-          strategy: 'VWAP Reclaim',
-          emotion: 'Disciplined',
-          rating: 4,
-          signetSealed: true,
-          screenshot: null,
-          notes: 'Semiconductor relative strength leader; entered on VWAP bounce.'
-        },
-        {
-          id: 'trd_1013',
-          date: '2026-11-26T11:10',
-          symbol: 'BTC/USD',
-          assetClass: 'Crypto',
-          direction: 'Long',
-          entryPrice: 95400,
-          exitPrice: 98700,
-          quantity: 0.4,
-          stopLoss: 94000,
-          fees: 18.00,
-          strategy: 'Liquidity Sweep',
-          emotion: 'Disciplined',
-          rating: 5,
-          signetSealed: true,
-          screenshot: null,
-          notes: 'Manipulation wick took out retail stops at 95k; struck immediately on reclaim.'
-        }
-      ];
-
       function saveLocalMirror() {
         try {
           localStorage.setItem('signet_ring_trades_v1', JSON.stringify(state.trades));
@@ -1796,11 +1555,11 @@
           if (rawTrades) {
             state.trades = JSON.parse(rawTrades);
           } else {
-            state.trades = [...SAMPLE_TRADES];
+            state.trades = [];
             localStorage.setItem('signet_ring_trades_v1', JSON.stringify(state.trades));
           }
         } catch (e) {
-          state.trades = [...SAMPLE_TRADES];
+          state.trades = [];
         }
         renderAll();
       }
@@ -1899,18 +1658,7 @@
         const tradesCol = collection(db, 'artifacts', appId, 'users', user.uid, 'trades');
         unsubscribeTrades = onSnapshot(
           tradesCol,
-          async (snapshot) => {
-            if (snapshot.empty) {
-              const seededFlag = localStorage.getItem(`signet_seeded_${user.uid}`);
-              if (!seededFlag) {
-                localStorage.setItem(`signet_seeded_${user.uid}`, 'true');
-                const initialList = state.trades.length > 0 ? state.trades : [...SAMPLE_TRADES];
-                state.trades = initialList;
-                await batchSyncTradesToCloud(initialList, false);
-                renderAll();
-                return;
-              }
-            }
+          (snapshot) => {
             const cloudTrades = [];
             snapshot.forEach((docSnap) => {
               cloudTrades.push(docSnap.data());
@@ -2037,13 +1785,12 @@
         document.getElementById('kpiMaxDDPct').textContent = `${stats.maxDrawdownPct.toFixed(2)}% peak-to-trough`;
 
         const clearBtn = document.getElementById('clearSampleBtn');
-        const restoreBtn = document.getElementById('restoreSampleBtn');
-        if (state.trades.length === 0) {
-          clearBtn.classList.add('hidden');
-          restoreBtn.classList.remove('hidden');
-        } else {
-          clearBtn.classList.remove('hidden');
-          restoreBtn.classList.add('hidden');
+        if (clearBtn) {
+          if (state.trades.length === 0) {
+            clearBtn.classList.add('hidden');
+          } else {
+            clearBtn.classList.remove('hidden');
+          }
         }
 
         renderCharts(filtered, stats);
@@ -3305,7 +3052,6 @@
               const cred = await createUserWithEmailAndPassword(auth, email, pass);
               if (cred.user) {
                 localStorage.setItem(`signet_seeded_${cred.user.uid}`, 'true');
-                await batchSyncTradesToCloud([...SAMPLE_TRADES], false);
               }
               rememberProfileEmail(email);
               closeSwitchProfileModal();
@@ -3380,13 +3126,6 @@
               showToast('Journal cleared and ready for live trades.', 'info');
             }
           );
-        });
-
-        document.getElementById('restoreSampleBtn').addEventListener('click', async () => {
-          state.trades = [...SAMPLE_TRADES];
-          await batchSyncTradesToCloud(state.trades, false);
-          renderAll();
-          showToast('Sample institutional trades loaded.', 'success');
         });
 
         document.getElementById('logSearchInput').addEventListener('input', (e) => {
